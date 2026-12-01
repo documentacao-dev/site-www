@@ -126,7 +126,7 @@ void main() {
         '_Released: '.allMatches(markdown).length,
         lessThan(entries.length),
       );
-      expect(markdown, contains('### [3.9.4] [Tools] — Pub (Fixed)'));
+      expect(markdown, contains('### [3.9.4] [Tools] — Pub (Corrigido)'));
       expect(markdown, isNot(contains('<ChangelogIndex')));
     });
 

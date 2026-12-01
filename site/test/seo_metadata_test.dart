@@ -224,7 +224,7 @@ void main() {
 
       for (final stub in redirectStubs) {
         final data = _pageMap(stub);
-        expect(data['canonical'], startsWith('https://dart.dev/tools/'));
+        expect(data['canonical'], startsWith('https://dartbrasil.dev/tools/'));
         expect(data['sitemap'], isFalse);
         expect(data.containsKey('noindex'), isFalse);
       }
@@ -331,7 +331,7 @@ void main() {
         );
         expect(copyButton, isNotNull);
         expect(copyButton!.attributes['type'], 'button');
-        expect(copyButton.text, 'Copy name');
+        expect(copyButton.text, 'Copiar nome');
       },
     );
 
@@ -389,7 +389,7 @@ void main() {
           copyButton?.attributes['data-copy'],
           'prefer_iterable_whereType',
         );
-        expect(copyButton?.text, 'Copy name');
+        expect(copyButton?.text, 'Copiar nome');
       },
     );
   });
