@@ -164,6 +164,8 @@ O merge acontece sozinho quando os checks da `main` ficarem verdes (job
 configurados, o auto-merge é imediato: por isso as três condições acima são
 o portão de verdade.
 
+**Check vermelho por causa da UI traduzida** (testes de `site/` com textos em inglês, URLs `dart.dev` etc.): ajuste os testes você mesmo no PR, sem esperar decisão humana, e só então siga.
+
 Se alguma condição falhar: `gh pr edit <n> --add-label precisa-humano`, um
 comentário dizendo exatamente o que ficou pendente, e **sem** auto-merge.
 
