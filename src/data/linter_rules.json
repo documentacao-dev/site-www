@@ -324,7 +324,7 @@
   },
   {
     "name": "avoid_futureor_void",
-    "description": "Avoid using `'FutureOr<void>'` as the type of a result.",
+    "description": "Evite usar `'FutureOr<void>'` como o tipo de um resultado.",
     "categories": [
       "errorProne",
       "unintentional"
@@ -333,7 +333,7 @@
     "incompatible": [],
     "sets": [],
     "fixStatus": "noFix",
-    "details": "**AVOID** using `FutureOr<void>` as the type of a result. This type is\nproblematic because it may appear to encode that a result is either a\n`Future<void>`, or the result should be discarded (when it is `void`).\nHowever, there is no safe way to detect whether we have one or the other\ncase (because an expression of type `void` can evaluate to any object\nwhatsoever, including a future of any type).\n\nIt is also conceptually unsound to have a type whose meaning is something\nlike \"ignore this object; also, take a look because it might be a future\".\n\nAn exception is made for contravariant occurrences of the type\n`FutureOr<void>` (e.g., for the type of a formal parameter), and no\nwarning is emitted for these occurrences. The reason for this exception\nis that the type does not describe a result, it describes a constraint\non a value provided by others. Similarly, an exception is made for type\nalias declarations, because they may well be used in a contravariant\nposition (e.g., as the type of a formal parameter). Hence, in type alias\ndeclarations, only the type parameter bounds are checked.\n\nA replacement for the type `FutureOr<void>` which is often useful is\n`Future<void>?`. This type encodes that the result is either a\n`Future<void>` or it is null, and there is no ambiguity at run time\nsince no object can have both types.\n\nIt may not always be possible to use the type `Future<void>?` as a\nreplacement for the type `FutureOr<void>`, because the latter is a\nsupertype of all types, and the former is not. In this case it may be a\nuseful remedy to replace `FutureOr<void>` by the type `void`.\n\n**BAD:**\n```dart\nFutureOr<void> m() {...}\n```\n\n**GOOD:**\n```dart\nFuture<void>? m() {...}\n```\n\n**This rule is experimental.**\nIt is being evaluated, and it might be changed or removed.\nFeedback on its behavior is welcome! The primary relevant issue is\n[dart-lang/sdk#59292](https://github.com/dart-lang/sdk/issues/59232).",
+    "details": "**EVITE** usar `FutureOr<void>` como o tipo de um resultado. Esse tipo é\nproblemático porque pode parecer indicar que um resultado é um `Future<void>`\nou que o resultado deve ser descartado (quando é `void`). No entanto, não há\numa forma segura de saber qual dos dois casos vale (porque uma expressão do\ntipo `void` pode avaliar para qualquer objeto, inclusive um `future` de\nqualquer tipo).\n\nTambém é conceitualmente incorreto ter um tipo cujo significado seja algo como\n\"ignore este objeto; mas dê uma olhada, porque ele pode ser um future\".\n\nHá uma exceção para as ocorrências contravariantes do tipo `FutureOr<void>`\n(por exemplo, no tipo de um parâmetro formal), e nenhum aviso é emitido para\nelas. O motivo é que esse tipo não descreve um resultado: ele descreve uma\nrestrição sobre um valor fornecido por outros. Da mesma forma, há uma exceção\npara as declarações de alias de tipo, porque elas podem muito bem ser usadas\nem uma posição contravariante (por exemplo, como tipo de um parâmetro formal).\nPor isso, nas declarações de alias de tipo, somente os limites dos parâmetros\nde tipo são verificados.\n\nUma substituição para o tipo `FutureOr<void>` que costuma ser útil é\n`Future<void>?`. Esse tipo indica que o resultado é um `Future<void>` ou é\n`null`, e não há ambiguidade em tempo de execução, já que nenhum objeto pode\nter os dois tipos.\n\nNem sempre é possível usar `Future<void>?` no lugar de `FutureOr<void>`,\nporque o segundo é supertipo de todos os tipos, e o primeiro não. Nesse caso,\npode ser útil substituir `FutureOr<void>` pelo tipo `void`.\n\n**RUIM:**\n```dart\nFutureOr<void> m() {...}\n```\n\n**BOM:**\n```dart\nFuture<void>? m() {...}\n```\n\n**Esta regra é experimental.**\nEla está em avaliação e pode ser alterada ou removida.\nFeedback sobre o comportamento dela é bem-vindo! A principal issue relacionada\né a [dart-lang/sdk#59292](https://github.com/dart-lang/sdk/issues/59232).",
     "sinceDartSdk": "3.6"
   },
   {
@@ -627,7 +627,7 @@
   },
   {
     "name": "avoid_type_to_string",
-    "description": "Avoid `<Type>.toString()` in production code since results may be minified.",
+    "description": "Evite `<Type>.toString()` em código de produção, já que os resultados podem ser minificados.",
     "categories": [
       "unintentional"
     ],
@@ -635,7 +635,7 @@
     "incompatible": [],
     "sets": [],
     "fixStatus": "noFix",
-    "details": "**DO** avoid calls to `<Type>.toString()` in production code, since it does not\ncontractually return the user-defined name of the Type (or underlying class).\nDevelopment-mode compilers where code size is not a concern use the full name,\nbut release-mode compilers often choose to minify these symbols.\n\n**BAD:**\n```dart\nvoid bar(Object other) {\n  if (other.runtimeType.toString() == 'Bar') {\n    doThing();\n  }\n}\n\nObject baz(Thing myThing) {\n  return getThingFromDatabase(key: myThing.runtimeType.toString());\n}\n```\n\n**GOOD:**\n```dart\nvoid bar(Object other) {\n  if (other is Bar) {\n    doThing();\n  }\n}\n\nclass Thing {\n  String get thingTypeKey => ...\n}\n\nObject baz(Thing myThing) {\n  return getThingFromDatabase(key: myThing.thingTypeKey);\n}\n```",
+    "details": "**EVITE** chamadas a `<Type>.toString()` em código de produção, já que, por\ncontrato, ele não retorna o nome definido pelo usuário do tipo (ou da classe\nsubjacente). Compiladores do modo de desenvolvimento, em que o tamanho do código\nnão é uma preocupação, usam o nome completo, mas compiladores do modo release\ncostumam minificar esses símbolos.\n\n**RUIM:**\n```dart\nvoid bar(Object other) {\n  if (other.runtimeType.toString() == 'Bar') {\n    doThing();\n  }\n}\n\nObject baz(Thing myThing) {\n  return getThingFromDatabase(key: myThing.runtimeType.toString());\n}\n```\n\n**BOM:**\n```dart\nvoid bar(Object other) {\n  if (other is Bar) {\n    doThing();\n  }\n}\n\nclass Thing {\n  String get thingTypeKey => ...\n}\n\nObject baz(Thing myThing) {\n  return getThingFromDatabase(key: myThing.thingTypeKey);\n}\n```",
     "sinceDartSdk": "2.12"
   },
   {
