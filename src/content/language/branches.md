@@ -21,7 +21,7 @@ Você também pode manipular o fluxo de controle em Dart usando:
 - [Loops][loops], como `for` e `while`
 - [Exceções][exceptions], como `try`, `catch` e `throw`
 
-## If {:#if}
+## If
 
 O Dart suporta instruções `if` com cláusulas `else` opcionais.
 A condição entre parênteses após `if` deve ser
@@ -41,7 +41,7 @@ if (isRaining()) {
 Para aprender como usar `if` em um contexto de expressão,
 confira [Expressões condicionais][conditional expressions].
 
-### If-case {:#if-case}
+### If-case
 
 As instruções `if` do Dart suportam cláusulas `case` seguidas de um [pattern][pattern]:
 

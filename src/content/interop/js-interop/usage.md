@@ -335,7 +335,7 @@ a mesma API JS só para omitir argumentos `null`.
 Se você declarar um parâmetro com um valor padrão explícito,
 o compilador avisa que ele ignora esse valor.
 
-## `@JS()` {:#js}
+## `@JS()`
 
 A anotação [`@JS()`][`@JS()`] informa ao compilador que uma declaração é
 um membro ou tipo de interop JS e, opcionalmente, a renomeia ou a coloca em um namespace no JS:

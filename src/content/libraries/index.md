@@ -145,12 +145,12 @@ siga o [guia para migrar para `package:web`][migrate-to-web].
 {:.table .table-striped}
 
 :::warning
-These legacy web libraries are deprecated and no longer actively maintained.
-A future Dart release will remove them and
-code that uses them will no longer compile.
+Essas bibliotecas web legadas estão obsoletas e não são mais mantidas ativamente.
+Uma futura versão do Dart as removerá, e
+o código que as usa deixará de compilar.
 
-To prepare for their removal,
-[migrate to `package:web` and `dart:js_interop`][migrate-to-web].
+Para se preparar para a remoção,
+[migre para `package:web` e `dart:js_interop`][migrate-to-web].
 :::
 
 [migrate-to-web]: /interop/js-interop/package-web

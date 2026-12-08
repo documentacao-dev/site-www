@@ -32,7 +32,7 @@ ele tem sua própria memória isolada e seu próprio event loop.
 O event loop é o que torna a programação assíncrona e
 concorrente possível em Dart.
 
-## Event Loop {:#event-loop}
+## Event Loop
 
 O modelo de runtime do Dart é baseado em um event loop.
 O event loop é responsável por executar o código do seu programa,
@@ -94,7 +94,7 @@ então você pode pular para a [seção de isolates][isolates section].
 
 [isolates section]: #isolates
 
-### Futures {:#futures}
+### Futures
 
 Um `Future` representa o resultado de uma operação assíncrona que eventualmente
 será concluída com um valor ou um erro.
@@ -182,7 +182,7 @@ Uma vez que `readAsString()` retorna um valor, a execução do código Dart é r
 
 ![Flowchart-like figure showing app code executing from start to exit, waiting for native I/O in between](/assets/img/language/concurrency/basics-await.png){:.diagram-wrap}
 
-### Streams {:#streams}
+### Streams
 
 O Dart também suporta código assíncrono na forma de streams. Streams
 fornecem valores no futuro e repetidamente ao longo do tempo. Uma promessa de fornecer uma
@@ -220,7 +220,7 @@ Se você quiser aprender mais sobre como usar `async`, `await`, `Stream`s e
 
 [asynchronous programming tutorial]: /libraries/async/async-await
 
-## Isolates {:#isolates}
+## Isolates
 
 O Dart suporta concorrência via isolates, além de [APIs assíncronas](#asynchronous-programming).
 A maioria dos dispositivos modernos tem CPUs
@@ -339,7 +339,7 @@ Há duas maneiras de trabalhar com isolates em Dart, dependendo do caso de uso:
 Na maioria dos casos, `Isolate.run` é a API recomendada
 para executar processos em background.
 
-#### `Isolate.run()` {:#isolate-run}
+#### `Isolate.run()`
 
 O método estático `Isolate.run()` requer um argumento: um callback que será
 executado no isolate recém-criado.
