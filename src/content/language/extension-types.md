@@ -332,8 +332,8 @@ então um tipo de representação não pode ser usado de forma intercambiável
 onde o extension type é exigido.
 :::
 
-<a id="transparency" aria-hidden="true"></a>
-<a id="1-provide-an-extended-interface-to-an-existing-type" aria-hidden="true"></a>
+<FragmentTarget id="transparency" />
+<FragmentTarget id="1-provide-an-extended-interface-to-an-existing-type" />
 
 ### 1. Fornecer uma interface *estendida* para um tipo existente {: #provide-extended-interface}
 
@@ -382,7 +382,7 @@ um tipo que seja supertipo do tipo de representação.
 Por exemplo, se o tipo de representação é privado, mas o seu supertipo
 define a parte da interface que importa para os clientes.
 
-<a id="2-provide-a-different-interface-to-an-existing-type" aria-hidden="true"></a>
+<FragmentTarget id="2-provide-a-different-interface-to-an-existing-type" />
 
 ### 2. Fornecer uma interface *diferente* para um tipo existente {:#provide-different-interface}
 

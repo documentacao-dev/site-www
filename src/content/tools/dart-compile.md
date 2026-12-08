@@ -188,7 +188,7 @@ Execute seu executável compilado:
 $ /tmp/myapp
 ```
 
-<a id="cross-compilation" aria-hidden="true"></a>
+<FragmentTarget id="cross-compilation" />
 
 #### Cross-compilation {: #cross-compilation-exe }
 

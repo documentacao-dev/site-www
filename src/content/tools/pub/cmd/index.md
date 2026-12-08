@@ -1,166 +1,173 @@
 ---
 title: dart pub
 description: >-
-  A interface de linha de comando do pub, uma ferramenta de gerenciamento de pacotes para Dart.
-ia-translate: true
+  The command-line interface for pub, a package management tool for Dart.
 ---
 
-O [gerenciador de pacotes pub](/tools/pub/packages) tem uma interface de linha de comando
-que funciona com a
-[ferramenta `flutter`][flutter-cli] ou a [ferramenta `dart`][dart-cli].
-Com qualquer uma das ferramentas, adicione o comando `pub` seguido de
-um subcomando como `get`:
+The [pub package manager](/tools/pub/packages) has a command-line interface
+that works with either the
+[`flutter` tool][flutter-cli] or the [`dart` tool][dart-cli].
+With either tool, add the `pub` command followed by
+a subcommand such as `get`:
 
 ```console
 $ dart pub get    # Gets dependencies for a non-Flutter package
 $ flutter pub get # Gets dependencies for a Flutter package
 ```
 
-Este site usa `dart pub <subcommand>` para seus exemplos,
-mas se o seu diretório atual contém um app Flutter
-ou outro código específico do Flutter,
-use `flutter pub <subcommand>` em vez disso.
-Para mais informações, veja
+This site uses `dart pub <subcommand>` for its examples,
+but if your current directory holds a Flutter app
+or other Flutter-specific code,
+use `flutter pub <subcommand>` instead.
+For more information, see
 [Using packages]({{site.flutter-docs}}/development/packages-and-plugins/using-packages)
-no [site do Flutter]({{site.flutter}}).
+on the [Flutter website]({{site.flutter}}).
 
 [flutter-cli]: {{site.flutter-docs}}/reference/flutter-cli
 [dart-cli]: /tools/dart-tool
 
 :::version-note
-O comando `dart pub` estreou no Dart 2.10.
-Embora você ainda possa encontrar exemplos de
-uso do comando `pub` autônomo em vez de
-`dart pub` ou `flutter pub`,
-o comando `pub` autônomo foi removido.
+The `dart pub` command debuted in Dart 2.10.
+Although you might still find examples of
+using the standalone `pub` command instead of
+`dart pub` or `flutter pub`,
+the standalone `pub` command has been removed.
 :::
 
-Se você encontrar problemas ao usar a ferramenta pub,
-veja [Troubleshooting Pub](/tools/pub/troubleshoot).
+If you encounter problems using the pub tool,
+see [Troubleshooting Pub](/tools/pub/troubleshoot).
 
 
-## Lista de subcomandos {:#list-of-subcommands}
+## List of subcommands
 
-Documentação detalhada existe para cada um dos seguintes subcomandos do pub:
+Detailed documentation exists for each of the following pub subcommands:
 
 {% render 'pub-subcommands.md' %}
 
-## Visão geral dos subcomandos {:#overview-of-subcommands}
+## Overview of subcommands
 
-Os subcomandos do Pub se enquadram nas seguintes categorias:
+Pub's subcommands fall into the following categories:
 
-* [Gerenciando dependências de pacotes](#managing-package-dependencies)
-* [Executando apps de linha de comando](#running-command-line-apps)
-* [Implantando pacotes e apps](#deploying-packages-and-apps)
+* [Managing package dependencies](#managing-package-dependencies)
+* [Running command-line apps](#running-command-line-apps)
+* [Deploying packages and apps](#deploying-packages-and-apps)
 
 
-<a id="managing-apps"></a>
-### Gerenciando dependências de pacotes {:#managing-package-dependencies}
+<FragmentTarget id="managing-apps" />
 
-O Pub fornece vários subcomandos para gerenciar os
-[pacotes dos quais seu código depende](/tools/pub/dependencies).
+### Managing package dependencies
 
-Neste grupo, os subcomandos mais usados são `get` e
-`upgrade`, que recuperam ou atualizam dependências usadas por um pacote.
-Toda vez que você modificar um arquivo pubspec,
-execute `dart pub get` ou `flutter pub get`
-para garantir que as dependências estejam atualizadas. Algumas IDEs
-executam esta etapa automaticamente na criação de um projeto,
-ou qualquer modificação do pubspec.
+Pub provides a number of subcommands for managing the
+[packages your code depends on](/tools/pub/dependencies).
+
+In this group, the most commonly used subcommands are `get` and
+`upgrade`, which retrieve or upgrade dependencies used by a package.
+Every time you modify a pubspec file,
+run `dart pub get` or `flutter pub get`
+to make sure the dependencies are up to date. Some IDEs
+perform this step automatically on the creation of a project,
+or any modification of the pubspec.
 
 [`cache`](/tools/pub/cmd/pub-cache)
-: Gerencia o cache de pacotes local do pub. Use este subcomando para adicionar pacotes
-  ao seu cache, ou para realizar uma reinstalação limpa de todos os pacotes no
-  seu cache.
+: Manages pub's local package cache. Use this subcommand to add packages
+  to your cache, or to perform a clean reinstall of all packages in
+  your cache.
 
 [`deps`](/tools/pub/cmd/pub-deps)
-: Lista todas as dependências usadas pelo pacote atual.
+: Lists all dependencies used by the current package.
 
 [`downgrade`](/tools/pub/cmd/pub-downgrade)
-: Recupera as versões mais baixas de todos os pacotes que estão
-  listados como dependências usadas pelo pacote atual. Usado para testar
-  a faixa inferior das dependências do seu pacote.
+: Retrieves the lowest versions of all the packages that are
+  listed as dependencies used by the current package. Used for testing
+  the lower range of your package's dependencies.
 
 [`get`](/tools/pub/cmd/pub-get)
-: Recupera os pacotes que estão listados como dependências para
-  o pacote atual.
-  Se um arquivo `pubspec.lock` já existir, busca a versão
-  de cada dependência (se possível) conforme listado no arquivo de bloqueio.
-  Cria ou atualiza o arquivo de bloqueio, conforme necessário.
+: Retrieves the packages that are listed as the dependencies for
+  the current package.
+  If a `pubspec.lock` file already exists, fetches the version
+  of each dependency (if possible) as listed in the lock file.
+  Creates or updates the lock file, as needed.
 
 [`outdated`](/tools/pub/cmd/pub-outdated)
-: Examina cada pacote do qual o pacote atual depende,
-  determina quais dependências de pacotes estão desatualizadas,
-  e oferece conselhos sobre como atualizá-las.
-  Use este subcomando quando quiser atualizar dependências de pacotes.
+: Looks at every package that the current package depends on,
+  determines which package dependencies are out of date,
+  and gives you advice on how to update them.
+  Use this subcommand when you want to update package dependencies.
 
 [`upgrade`](/tools/pub/cmd/pub-upgrade)
-: Recupera a versão mais recente de cada pacote listado
-  como dependências usadas pelo pacote atual. Se um arquivo `pubspec.lock`
-  existir, ignora as versões listadas no arquivo de bloqueio e busca
-  as versões mais recentes que respeitam as restrições no pubspec.
-  Cria ou atualiza o arquivo de bloqueio, conforme necessário.
+: Retrieves the latest version of each package listed
+  as dependencies used by the current package. If a `pubspec.lock`
+  file exists, ignores the versions listed in the lock file and fetches
+  the newest versions that honor the constraints in the pubspec.
+  Creates or updates the lock file, as needed.
 
 
-### Executando apps de linha de comando {:#running-command-line-apps}
+### Running command-line apps
 
-O subcomando [`global`](/tools/pub/cmd/pub-global) permite que você
-torne um pacote globalmente disponível,
-para que você possa executar scripts do diretório `bin` desse pacote.
-Para executar scripts globalmente disponíveis, você deve
-[adicionar o diretório `bin` do cache do sistema ao seu path][add-path].
+The legacy [`global`][] subcommand makes a package
+globally available so you can run scripts from that package's `bin` directory.
 
-[add-path]: /tools/pub/cmd/pub-global#running-a-script-from-your-path
+Instead, use [`dart install`][] to install command-line tools globally
+as standalone native executables,
+or [`dart run <package>@`][remote-run] to run
+remote package executables without installing them.
 
-### Implantando pacotes e apps {:#deploying-packages-and-apps}
+### Deploying packages and apps
 
-Com o pub você pode publicar pacotes e apps de linha de comando.
+With pub you can publish packages and command-line apps.
 
-#### Pacotes {:#packages}
+#### Packages
 
-Para compartilhar seus pacotes Dart com o mundo, você pode
-usar o subcomando [`publish`](/tools/pub/cmd/pub-lish) para fazer upload do
-pacote para o [site pub.dev]({{site.pub}}).
-Para informações sobre como permitir que outros usuários
-modifiquem e façam upload de novas versões do seu pacote,
-veja [Uploaders](/tools/pub/publishing#uploaders).
-
-
-#### Apps de linha de comando {:#command-line-apps}
-
-Para qualquer pacote que contenha scripts (qualquer coisa sob o diretório `bin/`),
-considere adicionar a tag `executables` ao arquivo pubspec.
-Quando um script está listado em `executables`, os usuários podem executar
-[`dart pub global activate`](/tools/pub/cmd/pub-global#activating-a-package)
-para torná-lo diretamente disponível na linha de comando.
+To share your Dart packages with the world, you can
+use the [`publish`](/tools/pub/cmd/pub-lish) subcommand to upload the
+package to the [pub.dev site]({{site.pub}}).
+For information on allowing other users 
+to modify and upload new versions of your package,
+see [Uploaders](/tools/pub/publishing#uploaders).
 
 
-## Opções globais {:#global-options}
+#### Command-line apps
 
-Várias opções de linha de comando funcionam com todos os subcomandos do pub.
-Estas incluem:
+For any package that defines command-line tools under the `bin/` directory,
+add an [`executables`][] section to the `pubspec.yaml` file.
+When you list a script under `executables`,
+users can install it globally using [`dart install`][]
+or run it directly using [`dart run <package>@`][remote-run].
+For details, refer to [Packaging and distributing Dart CLI tools][].
 
-### `--help` ou `-h` {:#help-or-h}
 
-Imprime informações de uso.
+## Global options
+
+Several command-line options work with all of the pub subcommands.
+These include:
+
+### `--help` or `-h`
+
+Prints usage information.
 
 ### `--trace`
 
-Imprime informações de depuração quando ocorre um erro.
+Prints debugging information when an error occurs.
 
-### `--verbose` ou `-v` {:#verbose-or-v}
+### `--verbose` or `-v`
 
-Equivalente a `--verbosity=all`.
+Equivalent to `--verbosity=all`.
 
-### `--directory=<dir>` ou `-C <dir>` {:#directorydir-or-c-dir}
+### `--directory=<dir>` or `-C <dir>`
 
-Executa o comando no diretório especificado.
+Runs the command in the specified directory.
 
 ### `--[no-]color`
 
-Adiciona cor à saída para ênfase (`--color`).
-O padrão depende se você está usando este comando em um terminal.
-Em um terminal, `--color` é o padrão,
-caso contrário, `--no-color` é o padrão.
-Use `--no-color` para desabilitar cor em todos os ambientes.
+Adds color to the output for emphasis (`--color`).
+The default depends on whether you're using this command at a terminal.
+At a terminal, `--color` is the default,
+otherwise, `--no-color` is the default.
+Use `--no-color` to disable color in all environments.
+
+[`global`]: /tools/pub/cmd/pub-global
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[`executables`]: /tools/pub/pubspec#executables
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 

@@ -1,126 +1,125 @@
 ---
-ia-translate: true
-title: O arquivo pubspec
-shortTitle: Arquivo pubspec
-description: Guia de referência para os campos do pubspec.yaml.
+title: The pubspec file
+shortTitle: Pubspec file
+description: Reference guide for the fields in pubspec.yaml.
 ---
 
-Todo [pacote pub](/tools/pub/packages) precisa de alguns metadados para poder especificar suas
-[dependências](/resources/glossary#dependency). Os pacotes pub compartilhados com
-outras pessoas também precisam fornecer outras informações para que os usuários possam encontrá-los.
-Todos esses metadados ficam no _pubspec_ do pacote:
-um arquivo chamado `pubspec.yaml`, escrito na linguagem
-[YAML](https://yaml.org/).
+Every [pub package](/tools/pub/packages) needs some metadata so it can specify its
+[dependencies](/resources/glossary#dependency). Pub packages that are shared with
+others also need to provide some other information so users can discover them.
+All of this metadata goes in the package's _pubspec:_
+a file named `pubspec.yaml` that's written in the
+[YAML](https://yaml.org/) language.
 
 {% comment %}
 PENDING: acknowledge the existence of pubspec.lock files.
 {% endcomment %}
 
 
-## Campos suportados {:#supported-fields}
+## Supported fields
 
-Um pubspec pode ter os seguintes campos:
+A pubspec can have the following fields:
 
 `name`
-: Obrigatório para todos os pacotes.
-  [_Saiba mais._](#name)
+: Required for every package.
+  [_Learn more._](#name)
 
 `version`
-: Obrigatório para pacotes hospedados no site pub.dev.
-  [_Saiba mais._](#version)
+: Required for packages that are hosted on the pub.dev site.
+  [_Learn more._](#version)
 
 `description`
-: Obrigatório para pacotes hospedados no site pub.dev.
-  [_Saiba mais._](#description)
+: Required for packages that are hosted on the pub.dev site.
+  [_Learn more._](#description)
 
 `homepage`
-: Opcional. URL que aponta para a homepage do pacote (ou para o repositório de código-fonte).
-  [_Saiba mais._](#homepage)
+: Optional. URL pointing to the package's homepage (or source code repository).
+  [_Learn more._](#homepage)
 
 `repository`
-: Opcional. URL que aponta para o repositório de código-fonte do pacote.
-  [_Saiba mais._](#repository)
+: Optional. URL pointing to the package's source code repository.
+  [_Learn more._](#repository)
 
 `issue_tracker`
-: Opcional. URL que aponta para um rastreador de issues do pacote.
-  [_Saiba mais._](#issue-tracker)
+: Optional. URL pointing to an issue tracker for the package.
+  [_Learn more._](#issue-tracker)
 
 `documentation`
-: Opcional. URL que aponta para a documentação do pacote.
-  [_Saiba mais._](#documentation)
+: Optional. URL pointing to documentation for the package.
+  [_Learn more._](#documentation)
 
 `dependencies`
-: Pode ser omitido se o seu pacote não tiver dependências.
-  [_Saiba mais._](#dependencies)
+: Can be omitted if your package has no dependencies.
+  [_Learn more._](#dependencies)
 
 `dev_dependencies`
-: Pode ser omitido se o seu pacote não tiver dependências de desenvolvimento.
-  [_Saiba mais._](#dependencies)
+: Can be omitted if your package has no dev dependencies.
+  [_Learn more._](#dependencies)
 
 `dependency_overrides`
-: Pode ser omitido se você não precisar sobrescrever nenhuma dependência.
-  [_Saiba mais._](#dependencies)
+: Can be omitted if you do not need to override any dependencies.
+  [_Learn more._](#dependencies)
 
 `environment`
-: Obrigatório a partir do Dart 2.
-  [_Saiba mais._](#sdk-constraints)
+: Required as of Dart 2.
+  [_Learn more._](#sdk-constraints)
 
 `executables`
-: Opcional. Usado para colocar os executáveis de um pacote no seu PATH.
-  [_Saiba mais._](#executables)
+: Optional. Used to put a package's executables on your PATH.
+  [_Learn more._](#executables)
 
 `platforms`
-: Opcional. Usado para declarar explicitamente as plataformas suportadas
-  no site pub.dev.
-  [_Saiba mais._](#platforms)
+: Optional. Used to explicitly declare supported platforms
+  on the pub.dev site.
+  [_Learn more._](#platforms)
 
 `publish_to`
-: Opcional. Especifica onde publicar um pacote.
-  [_Saiba mais._](#publish_to)
+: Optional. Specify where to publish a package.
+  [_Learn more._](#publish_to)
 
 `funding`
-: Opcional. Lista de URLs onde os usuários podem patrocinar o desenvolvimento do pacote.
-  [_Saiba mais._](#funding)
+: Optional. List of URLs where users can sponsor development of the package.
+  [_Learn more._](#funding)
 
 `false_secrets`
-: Opcional. Especifica arquivos a serem ignorados durante a busca prévia à publicação
-  por possíveis vazamentos de segredos.
-  [_Saiba mais._](#false_secrets)
+: Optional. Specify files to ignore when conducting a pre-publishing search
+  for potential leaks of secrets.
+  [_Learn more._](#false_secrets)
   
 `screenshots`
-: Opcional. Especifica uma lista de arquivos de captura de tela para exibir
-  no [site pub.dev]({{site.pub}}).
-  [_Saiba mais._](#screenshots)
+: Optional. Specify a list of screenshot files to display 
+  on the [pub.dev site]({{site.pub}}).
+  [_Learn more._](#screenshots)
 
 `topics`
-: Opcional. Lista de tópicos do pacote.
-  [_Saiba mais._](#topics)
+: Optional. List of topics for the package.
+  [_Learn more._](#topics)
 
 `ignored_advisories`
-: Opcional. Lista de alertas de segurança ignorados.
-  [_Saiba mais._](#ignored_advisories)
+: Optional. List of ignored security advisories.
+  [_Learn more._](#ignored_advisories)
 
 `hooks`
-: Opcional. Configura hooks específicos do pacote, como hooks de build nativo ou de link.
-  [_Saiba mais._](#hooks)
+: Optional. Configure package-specific hooks, such as native build or link hooks.
+  [_Learn more._](#hooks)
 
-O pub ignora todos os outros campos.
+Pub ignores all other fields.
 
 :::flutter-note
-Os pubspecs de [aplicativos Flutter]({{site.flutter}}) podem ter
-[campos adicionais]({{site.flutter-docs}}/development/tools/pubspec)
-para configurar o ambiente e gerenciar assets.
+Pubspecs for [Flutter apps]({{site.flutter}}) can have
+[additional fields]({{site.flutter-docs}}/development/tools/pubspec)
+for configuring the environment and managing assets.
 :::
 
-Se você adicionar um campo personalizado, dê a ele um nome único
-que não entre em conflito com futuros campos do pubspec.
-Por exemplo, em vez de adicionar `bugs`,
-você pode adicionar um campo chamado `my_pkg_bugs`.
+If you add a custom field, give it a unique name
+that won't clash with future pubspec fields.
+For example, instead of adding `bugs`,
+you might add a field named `my_pkg_bugs`.
 
 
-## Exemplo {:#example}
+## Example
 
-Um pubspec simples, mas completo, fica mais ou menos assim:
+A simple but complete pubspec looks something like the following:
 
 ```yaml
 name: newtify
@@ -145,116 +144,116 @@ dev_dependencies:
 ```
 
 
-## Detalhes {:#details}
+## Details
 
-Esta seção traz mais informações sobre cada um dos campos do pubspec.
+This section has more information about each of the pubspec fields.
 
-### Nome {:#name}
+### Name
 
-Todo pacote precisa de um nome. É assim que outros pacotes se referem ao seu,
-e é como ele aparece para o mundo, caso você o publique.
+Every package needs a name.  It's how other packages refer to yours,
+and how it appears to the world, should you publish it.
 
-O nome deve estar todo em minúsculas, com underlines para separar as palavras,
-`assim_mesmo`. Use apenas letras latinas básicas e dígitos arábicos:
-`[a-z0-9_]`. Além disso, garanta que o nome seja um identificador Dart válido, ou seja, que
-não comece com dígitos e não seja uma
-[palavra reservada](/language/keywords).
+The name should be all lowercase, with underscores to separate words,
+`just_like_this`. Use only basic Latin letters and Arabic digits:
+`[a-z0-9_]`. Also, make sure the name is a valid Dart identifier—that it
+doesn't start with digits and isn't a
+[reserved word](/language/keywords).
 
-Tente escolher um nome claro, curto e que ainda não esteja em uso.
-Recomenda-se fazer uma busca rápida de pacotes no
-[site pub.dev]({{site.pub-pkg}})
-para garantir que nenhum outro pacote esteja usando o seu nome.
+Try to pick a name that is clear, terse, and not already in use.
+A quick search of packages on the
+[pub.dev site]({{site.pub-pkg}})
+to make sure that nothing else is using your name is recommended.
 
-### Versão {:#version}
+### Version
 
-Todo pacote tem uma versão. Um número de versão é obrigatório para hospedar seu pacote
-no site pub.dev, mas pode ser omitido em pacotes apenas locais. Se você omiti-lo,
-seu pacote é versionado implicitamente como `0.0.0`.
+Every package has a version. A version number is required to host your package
+on the pub.dev site, but can be omitted for local-only packages. If you omit
+it, your package is implicitly versioned `0.0.0`.
 
-O versionamento é necessário para reutilizar código enquanto ele evolui rapidamente. Um
-número de versão é formado por três números separados por pontos, como `0.2.43`. Ele também pode
-ter, opcionalmente, um sufixo de build (`+1`, `+2`, `+hotfix.oopsie`) ou de prerelease
-(`-dev.4`, `-alpha.12`, `-beta.7`, `-rc.5`).
+Versioning is necessary for reusing code while letting it evolve quickly. A
+version number is three numbers separated by dots, like `0.2.43`. It can also
+optionally have a build ( `+1`, `+2`, `+hotfix.oopsie`) or prerelease
+(`-dev.4`, `-alpha.12`, `-beta.7`, `-rc.5`) suffix.
 
-Cada vez que você publica seu pacote, você o publica em uma versão específica.
-Depois disso, considere-a hermeticamente selada: você não pode mais alterá-la.
-Para fazer mais mudanças, você precisará de uma nova versão.
+Each time you publish your package, you publish it at a specific version.
+Once that's been done, consider it hermetically sealed: you can't touch it
+anymore. To make more changes, you'll need a new version.
 
-Ao escolher uma versão, siga o [versionamento semântico.][semantic versioning]
+When you select a version, follow [semantic versioning.][semantic versioning]
 
 [semantic versioning]: https://semver.org/spec/v2.0.0-rc.1.html
 
-### Descrição {:#description}
+### Description
 
-Isso é opcional para seus pacotes pessoais, mas, se você pretende
-publicar seu pacote, deve fornecer uma descrição, que deve estar em inglês.
-A descrição deve ser relativamente curta, entre 60 e 180 caracteres, e
-dizer a um leitor casual o que ele pode querer saber sobre o seu pacote.
+This is optional for your own personal packages, but if you intend to
+publish your package you must provide a description, which should be in English.
+The description should be relatively short—60 to 180 characters—and
+tell a casual reader what they might want to know about your package.
 
-Pense na descrição como o discurso de vendas do seu pacote. Os usuários a veem
-quando [navegam pelos pacotes.]({{site.pub-pkg}})
-A descrição é texto puro: sem markdown ou HTML.
+Think of the description as the sales pitch for your package. Users see it
+when they [browse for packages.]({{site.pub-pkg}})
+The description is plain text: no markdown or HTML.
 
-### Homepage {:#homepage}
+### Homepage
 
-Deve ser uma URL que aponte para o site do seu pacote.
-Para [pacotes hospedados](/tools/pub/dependencies#hosted-packages),
-essa URL é linkada a partir da página do pacote.
-Embora fornecer uma `homepage` seja opcional, *por favor, forneça-a* ou `repository`
-(ou ambos). Isso ajuda os usuários a entender de onde o seu pacote vem.
+This should be a URL pointing to the website for your package.
+For [hosted packages](/tools/pub/dependencies#hosted-packages),
+this URL is linked from the package's page.
+While providing a `homepage` is optional, *please provide* it or `repository`
+(or both). It helps users understand where your package is coming from.
 
-### Repositório {:#repository}
+### Repository
 
-O campo opcional `repository` deve conter a URL do repositório de código-fonte do seu pacote,
-por exemplo, `https://github.com/<user>/<repository>`.
-Se você publicar seu pacote no site pub.dev, a página do pacote
-exibe a URL do repositório.
-Embora fornecer um `repository` seja opcional, *por favor, forneça-o* ou `homepage`
-(ou ambos). Isso ajuda os usuários a entender de onde o seu pacote vem.
+The optional `repository` field should contain the URL for your package's source
+code repository—for example, `https://github.com/<user>/<repository>`.
+If you publish your package to the pub.dev site, then your package's page
+displays the repository URL.
+While providing a `repository` is optional, *please provide* it or `homepage`
+(or both). It helps users understand where your package is coming from.
 
-### Rastreador de issues {:#issue-tracker}
+### Issue tracker
 
-O campo opcional `issue_tracker` deve conter uma URL para o rastreador de issues do pacote,
-onde os bugs existentes podem ser vistos e novos bugs podem ser reportados.
-O site pub.dev tenta exibir um link para o rastreador de issues de cada pacote,
-usando o valor desse campo. Se `issue_tracker` estiver ausente, mas
-`repository` estiver presente e apontar para o GitHub, então o site pub.dev usa o
-rastreador de issues padrão (`https://github.com/<user>/<repository>/issues`).
+The optional `issue_tracker` field should contain a URL for the package's
+issue tracker, where existing bugs can be viewed and new bugs can be filed.
+The pub.dev site attempts to display a link to each package's issue
+tracker, using the value of this field. If `issue_tracker` is missing but
+`repository` is present and points to GitHub, then the pub.dev site uses the
+default issue tracker (`https://github.com/<user>/<repository>/issues`).
 
-### Documentação {:#documentation}
+### Documentation
 
-Alguns pacotes têm um site que hospeda a documentação, separado da homepage principal
-e da referência da API gerada pelo Pub.
-Se o seu pacote tiver documentação adicional, adicione um campo `documentation:`
-com essa URL; o pub mostra um link para essa documentação na página do seu pacote.
+Some packages have a site that hosts documentation, separate from the main
+homepage and from the Pub-generated API reference.
+If your package has additional documentation, add a `documentation:` field
+with that URL; pub shows a link to this documentation on your package's page.
 
-### Dependências {:#dependencies}
+### Dependencies
 
-As [dependências](/resources/glossary#dependency) são a razão de ser do pubspec.
-Nesta seção, você lista cada pacote de que o seu pacote precisa para funcionar.
+[Dependencies](/resources/glossary#dependency) are the pubspec's *raison d'être*.
+In this section you list each package that your package needs in order to work.
 
-As dependências se dividem em dois tipos. _Dependências regulares_ são listadas
-em `dependencies:` — são pacotes de que qualquer pessoa que use o seu pacote
-também vai precisar. Dependências necessárias apenas na fase de desenvolvimento do
-próprio pacote são listadas em `dev_dependencies`.
+Dependencies fall into one of two types. _Regular dependencies_ are listed
+under `dependencies:`—these are packages that anyone using your package
+will also need. Dependencies that are only needed in the development phase of
+the package itself are listed under `dev_dependencies`.
 
-Durante o processo de desenvolvimento, você pode precisar sobrescrever temporariamente
-uma dependência. Você pode fazer isso usando `dependency_overrides`.
+During the development process, you might need to temporarily override
+a dependency.  You can do so using `dependency_overrides`.
 
-Para mais informações, consulte [Dependências de pacotes](/tools/pub/dependencies).
+For more information, see [Package dependencies](/tools/pub/dependencies).
 
-### Executáveis {:#executables}
+### Executables
 
-Um pacote pode expor um ou mais de seus scripts como executáveis que
-podem ser executados diretamente pela linha de comando. Para tornar um script
-disponível publicamente, liste-o no campo `executables`.
-As entradas são listadas como pares chave/valor:
+A package might expose one or more of its scripts as executables that
+can be run directly from the command line. To make a script publicly
+available, list it under the `executables` field.
+Entries are listed as key/value pairs:
 
 ```plaintext
 <name-of-executable>: <Dart-script-from-bin>
 ```
 
-Por exemplo, a entrada a seguir do pubspec lista dois scripts:
+For example, the following pubspec entry lists two scripts:
 
 ```yaml
 executables:
@@ -262,26 +261,32 @@ executables:
   fvm:
 ```
 
-Depois que o pacote for ativado com `dart pub global activate`,
-digitar `slidy` executa `bin/main.dart`.
-Digitar `fvm` executa `bin/fvm.dart`.
-Se você não especificar o valor, ele é inferido a partir da chave.
+After you install the package globally using [`dart install`][],
+typing `slidy` executes `bin/main.dart` and
+typing `fvm` executes `bin/fvm.dart`.
+You can also run declared executables directly
+without installing the package using [`dart run <package>@`][remote-run].
+If you don't specify the value, it is inferred from the key.
 
-Para mais informações, consulte
-[pub global](/tools/pub/cmd/pub-global#running-a-script-from-your-path).
+For more information, refer to
+[Packaging and distributing Dart CLI tools][].
+
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 
 
-### Plataformas {:#platforms}
+### Platforms
 
-Quando você [publica um pacote][publish a package], o pub.dev detecta automaticamente
-as plataformas que o pacote suporta.
-Se essa lista de suporte a plataformas estiver incorreta,
-use `platforms` para declarar explicitamente
-quais plataformas o seu pacote suporta.
+When you [publish a package][], pub.dev automatically 
+detects the platforms that the package supports.
+If this platform-support list is incorrect,
+use `platforms` to explicitly declare
+which platforms your package supports.
 
-Por exemplo, a entrada `platforms` a seguir faz com que o pub.dev
-liste o pacote como compatível com
-Android, iOS, Linux, macOS, Web e Windows:
+For example, the following `platforms` entry causes pub.dev
+to list the package as supporting
+Android, iOS, Linux, macOS, Web, and Windows:
 
 ```yaml
 # This package supports all platforms listed below.
@@ -294,8 +299,8 @@ platforms:
   windows:
 ```
 
-Veja um exemplo de declaração de que o pacote suporta
-apenas Linux e macOS (e não, por exemplo, Windows):
+Here is an example of declaring that the package supports
+only Linux and macOS (and not, for example, Windows):
 
 ```yaml
 # This package supports only Linux and macOS.
@@ -304,40 +309,40 @@ platforms:
   macos:
 ```
 
-:::note Se você usa Flutter
-O suporte a plataformas dos plugins Flutter é derivado, por padrão, das
-[declarações do plugin][plugin declarations].
+:::note If you use Flutter
+Flutter plugins platform support is by default derived from the
+[plugin declarations][].
 
-Se houver uma discrepância entre a declaração do plugin e o suporte real
-às plataformas, ainda é possível usar uma declaração `platforms` no nível superior, que
-tem precedência sobre a declaração do plugin Flutter na decisão do suporte a plataformas.
+If there is a discrepancy between the plugin declaration and the actual platform
+support, a top-level `platforms` declaration can still be used and takes
+precedence over the Flutter plugin declaration when deciding platform support.
 :::
 
 :::version-note
-O suporte à entrada `platforms` foi adicionado no Dart 2.16.
+Support for the `platforms` entry was added in Dart 2.16.
 :::
 
 [publish a package]: /tools/pub/publishing
 [plugin declarations]: {{site.flutter-docs}}/development/packages-and-plugins/developing-packages#plugin-platforms
 
 
-### Publish_to {:#publish_to}
+### Publish_to
 
-O padrão usa o [site pub.dev.]({{site.pub}}) Especifique `none` para impedir
-que um pacote seja publicado. Essa configuração pode ser usada para especificar um
-[servidor de pacotes pub personalizado](/tools/pub/custom-package-repositories)
-para publicação.
+The default uses the [pub.dev site.]({{site.pub}}) Specify `none` to prevent
+a package from being published. This setting can be used to specify a
+[custom pub package server](/tools/pub/custom-package-repositories)
+to publish.
 
 ```yaml
 publish_to: none
 ```
 
 
-### Funding {:#funding}
+### Funding
 
-Os autores de pacotes podem usar a propriedade `funding` para especificar uma lista de URLs que
-fornecem informações sobre como os usuários podem ajudar a financiar o desenvolvimento do pacote.
-Por exemplo:
+Package authors can use the `funding` property to specify a list of URLs that
+provide information on how users can help fund the development of the package.
+For example:
 
 ```yaml
 funding:
@@ -345,31 +350,31 @@ funding:
  - https://www.patreon.com/some-account
 ```
 
-Se publicados no [pub.dev]({{site.pub}}), os links são exibidos na
-página do pacote. O objetivo é ajudar os usuários a financiar o desenvolvimento
-de suas dependências.
+If published to [pub.dev]({{site.pub}}) the links are displayed on the
+package page. This aims to help users fund the development
+of their dependencies.
 
 
-### False_secrets {:#false_secrets}
+### False_secrets
 
-Quando você tenta [publicar um pacote][publish a package],
-o pub faz uma busca por possíveis vazamentos de
-credenciais secretas, chaves de API ou chaves criptográficas.
-Se o pub detectar um possível vazamento em um arquivo que seria publicado,
-ele avisa você e se recusa a publicar o pacote.
+When you try to [publish a package][],
+pub conducts a search for potential leaks of
+secret credentials, API keys, or cryptographic keys.
+If pub detects a potential leak in a file that would be published,
+then pub warns you and refuses to publish the package.
 
-A detecção de vazamentos não é perfeita.
-Para evitar falsos positivos,
-você pode dizer ao pub para não procurar vazamentos em determinados arquivos,
-criando uma lista de permissão
-usando [padrões `gitignore`][`gitignore` patterns] em
-`false_secrets` no pubspec.
+Leak detection isn't perfect.
+To avoid false positives,
+you can tell pub not to search for leaks in certain files,
+by creating an allowlist
+using [`gitignore` patterns][] under
+`false_secrets` in the pubspec.
 
 [`gitignore` patterns]: https://git-scm.com/docs/gitignore#_pattern_format
 
-Por exemplo, a entrada a seguir faz com que o pub não procure vazamentos no
-arquivo `lib/src/hardcoded_api_key.dart`
-e em todos os arquivos `.pem` do diretório `test/localhost_certificates/`:
+For example, the following entry causes pub not to look for leaks in
+the file `lib/src/hardcoded_api_key.dart`
+and in all `.pem` files in the `test/localhost_certificates/` directory:
 
 [publish a package]: /tools/pub/publishing
 
@@ -379,35 +384,35 @@ false_secrets:
  - /test/localhost_certificates/*.pem
 ```
 
-Começar um padrão `gitignore` com barra (`/`) garante que o
-padrão seja considerado relativo ao diretório raiz do pacote.
+Starting a `gitignore` pattern with slash (`/`) ensures that
+the pattern is considered relative to the package's root directory.
 
 :::warning
-**Não dependa da detecção de vazamentos.**
-Ela usa um conjunto limitado de padrões
-para detectar erros comuns.
-Você é responsável por gerenciar suas credenciais,
-evitar vazamentos acidentais e
-revogar as credenciais que vazarem por acidente.
+**Don't rely on leak detection.**
+It uses a limited set of patterns
+to detect common mistakes.
+You're responsible for managing your credentials,
+preventing accidental leaks, and
+revoking credentials that are accidentally leaked.
 :::
 
 :::version-note
-O Dart 2.15 adicionou suporte ao campo `false_secrets`.
+Dart 2.15 added support for the `false_secrets` field.
 :::
 
-### Screenshots {:#screenshots}
+### Screenshots
 
-Os pacotes podem mostrar seus widgets ou outros elementos visuais
-usando capturas de tela exibidas na página deles no pub.dev.
-Para especificar as capturas de tela que o pacote vai exibir,
-use o campo `screenshots`.
+Packages can showcase their widgets or other visual elements
+using screenshots displayed on their pub.dev page. 
+To specify screenshots for the package to display,
+use the `screenshots` field.
 
-Um pacote pode listar até 10 capturas de tela no campo `screenshots`.
-Não inclua logos ou outras imagens de marca nesta seção.
-Cada captura de tela inclui uma `description` e um `path`.
-A `description` explica o que a captura de tela mostra em
-no máximo 160 caracteres.
-Por exemplo:
+A package can list up to 10 screenshots under the `screenshots` field.
+Don't include logos or other branding imagery in this section.
+Each screenshot includes one `description` and one `path`. 
+The `description` explains what the screenshot depicts in
+no more than 160 characters. 
+For example:
 
 ```yaml
 screenshots:
@@ -419,26 +424,26 @@ screenshots:
     path: path/to/image/in/package.png
 ```
 
-O pub.dev limita as capturas de tela às seguintes especificações:
+Pub.dev limits screenshots to the following specifications:
 
-- Tamanho do arquivo: máximo de 4 MB por imagem.
-- Tipos de arquivo: `png`, `jpg`, `gif` ou `webp`.
-- Imagens estáticas e animadas são permitidas.
+- File size: max 4 MB per image.
+- File types: `png`, `jpg`, `gif`, or `webp`. 
+- Static and animated images are both allowed.
 
-Mantenha os arquivos de captura de tela pequenos.
-Cada download do pacote inclui todos os arquivos de captura de tela.
+Keep screenshot files small.
+Each download of the package includes all screenshot files.
 
-O pub.dev gera a miniatura do pacote a partir da primeira captura de tela. Se
-essa captura usar animação, o pub.dev usa o primeiro quadro dela.
+Pub.dev generates the package's thumbnail image from the first screenshot. If 
+this screenshot uses animation, pub.dev uses its first frame.
+ 
+### Topics
 
-### Tópicos {:#topics}
+Package authors can use the `topics` field to categorize their package. Topics
+can be used to assist discoverability during search with filters on pub.dev.
+Pub.dev displays the topics on the package page as well as in the search
+results.
 
-Os autores de pacotes podem usar o campo `topics` para categorizar o pacote. Os tópicos
-podem ser usados para facilitar a descoberta durante a busca, com filtros no pub.dev.
-O pub.dev exibe os tópicos na página do pacote, bem como nos
-resultados de busca.
-
-O campo consiste em uma lista de nomes. Por exemplo:
+The field consists of a list of names. For example:
 
 ```yaml
 topics:
@@ -446,39 +451,39 @@ topics:
   - http
 ```
 
-O pub.dev exige que os tópicos sigam estas especificações:
+Pub.dev requires topics to follow these specifications:
 
-- Marque cada pacote com no máximo 5 tópicos.
-- Escreva o nome do tópico seguindo estes requisitos:
-  - Use entre 2 e 32 caracteres.
-  - Use apenas caracteres alfanuméricos minúsculos ou hífens (`a-z`, `0-9`, `-`).
-  - Não use dois hífens consecutivos (`--`).
-  - Comece o nome com letras minúsculas (`a-z`).
-  - Termine com caracteres alfanuméricos (`a-z` ou `0-9`).
+- Tag each package with at most 5 topics.
+- Write the topic name following these requirements:
+  - Use between 2 and 32 characters.
+  - Use only lowercase alphanumeric characters or hyphens (`a-z`, `0-9`, `-`).
+  - Don't use two consecutive hyphens (`--`).
+  - Start the name with lowercase alphabet characters (`a-z`).
+  - End with alphanumeric characters (`a-z` or `0-9`).
 
-Ao escolher tópicos, veja se os [tópicos existentes]({{site.pub}}/topics)
-são relevantes. Marcar com tópicos existentes ajuda os usuários a descobrir o seu pacote.
+When choosing topics, consider if [existing topics]({{site.pub}}/topics)
+are relevant. Tagging with existing topics helps users discover your package.
 
 :::note
-O pub.dev unifica grafias diferentes de um tópico em um tópico canônico para
-evitar duplicação e melhorar a descoberta por tópico.
+Pub.dev merges different spellings of a topic into a canonical topic to
+avoid duplication and improve discovery by topic.
 
-Você pode contribuir com a lista de tópicos canônicos e seus aliases
-abrindo um pull request que edite o [arquivo `topics.yaml`][`topics.yaml` file] no GitHub.
+You can contribute to the list of canonical topics and their aliases
+by opening a pull request that edits the [`topics.yaml` file][] on GitHub.
 :::
 
 [`topics.yaml` file]: {{site.repo.dart.org}}/pub-dev/blob/master/doc/topics.yaml
 
-### Ignored_advisories {:#ignored_advisories}
+### Ignored_advisories
 
-Se um pacote tiver uma dependência afetada por um alerta de segurança,
-o pub avisa sobre o alerta durante a resolução de dependências.
-Os autores de pacotes podem usar o campo `ignored_advisories` como uma lista de permissão
-de alertas disparados que não são relevantes para o pacote.
+If a package has a dependency that is affected by a security advisory,
+pub warns about the advisory during dependency resolution.
+Package authors can use the `ignored_advisories` field as an allowlist
+of triggered advisories that are not relevant for the package.
 
-Para suprimir o aviso sobre um alerta,
-adicione o identificador do alerta à lista `ignored_advisories`.
-Por exemplo:
+To suppress the warning about an advisory,
+add the advisory identifier to the `ignored_advisories` list.
+For example:
 
 ```yaml
 name: myapp
@@ -488,16 +493,17 @@ ignored_advisories:
  - GHSA-4rgh-jx4f-qfcq
 ```
 
-Para mais informações, confira
-[Alertas de segurança](/tools/pub/security-advisories).
+For more information, check out
+[Security advisories](/tools/pub/security-advisories).
 
-### Hooks {:#hooks}
+### Hooks
 
-Para configurar hooks específicos do pacote, como hooks de build nativo ou de link,
-use o campo `hooks`.
-Em `hooks`, configure os parâmetros que personalizam como os hooks são executados.
+To configure package-specific hooks, such as native build or link hooks,
+use the `hooks` field.
+Under the `hooks` field,
+configure parameters that customize how hooks run.
 
-Por exemplo:
+For example:
 
 ```yaml
 hooks:
@@ -506,47 +512,47 @@ hooks:
       enable_experimental: true
 ```
 
-Para saber mais sobre como configurar hooks,
-confira [Configuração de hooks][Hook configuration].
+To learn more about configuring hooks,
+check out [Hook configuration][].
 
 [Hook configuration]: /tools/hooks#hook-configuration
 
-### Restrições do SDK {:#sdk-constraints}
+### SDK constraints
 
-Um pacote pode indicar quais versões de suas dependências ele suporta, mas
-pacotes têm outra dependência implícita: a própria plataforma Dart.
-A plataforma Dart evolui com o tempo, e um pacote pode funcionar apenas com
-certas versões da plataforma.
+A package can indicate which versions of its dependencies it supports, but
+packages have another implicit dependency: the Dart platform itself.
+The Dart platform evolves over time, and a package might only work with certain
+versions of the platform.
 
-Um pacote pode especificar essas versões usando uma *restrição de SDK*. Essa
-restrição fica dentro de um campo `environment` separado, no nível superior do pubspec,
-e usa a mesma sintaxe de
-[restrição de versão](/tools/pub/dependencies#version-constraints) das
-dependências.
+A package can specify those versions using an *SDK constraint*. This
+constraint goes inside a separate top-level `environment` field in the pubspec
+and uses the same
+[version constraint](/tools/pub/dependencies#version-constraints) syntax as
+dependencies.
 
 :::version-note
-Para que um pacote use um recurso introduzido após a versão 2.0,
-o pubspec dele deve ter um limite inferior que seja pelo menos
-a versão em que o recurso foi introduzido.
-Para detalhes, confira [Versionamento da linguagem][Language versioning].
+For a package to use a feature introduced after 2.0,
+its pubspec must have a lower constraint that's at least
+the version when the feature was introduced.
+For details, check out [Language versioning][].
 :::
 
 [Language versioning]: /language/versioning
 
-Por exemplo, a restrição a seguir diz que este pacote
-funciona com qualquer Dart SDK na versão 3.0.0 ou superior:
+For example, the following constraint says that this package
+works with any Dart SDK that's version 3.0.0 or higher:
 
 ```yaml
 environment:
   sdk: ^3.0.0
 ```
 
-O pub tenta encontrar a versão mais recente de um pacote cuja restrição de SDK
-funcione com a versão do Dart SDK que você tem instalada.
+Pub tries to find the latest version of a package whose SDK constraint works
+with the version of the Dart SDK that you have installed.
 
-Omitir a restrição de SDK é um erro.
-Quando o pubspec não tem restrição de SDK,
-`dart pub get` falha com uma mensagem como a seguinte:
+Omitting the SDK constraint is an error.
+When the pubspec has no SDK constraint,
+`dart pub get` fails with a message like the following:
 
 ```plaintext
 pubspec.yaml has no lower-bound SDK constraint.
@@ -559,18 +565,18 @@ See https://dart.dev/go/sdk-constraint
 ```
 
 :::version-note
-Antes do Dart 2.19, o pub não permitia a sintaxe caret nas restrições de SDK.
-Em versões anteriores, forneça um intervalo completo,
-como `'>=2.12.0 <3.0.0'`.
-Para mais informações, confira
-a documentação sobre [sintaxe caret](/tools/pub/dependencies#caret-syntax).
+Before Dart 2.19, pub disallowed caret syntax in SDK constraints.
+In earlier versions, provide a complete range,
+such as `'>=2.12.0 <3.0.0'`.
+For more information, check out
+the [Caret syntax](/tools/pub/dependencies#caret-syntax) documentation.
 :::
 
 
-#### Restrições do SDK do Flutter {:#flutter-sdk-constraints}
+#### Flutter SDK constraints
 
-O pub oferece suporte à especificação de restrições do SDK do Flutter
-no campo `environment:`:
+Pub supports specifying Flutter SDK constraints
+under the `environment:` field:
 
 ```yaml
 environment:
@@ -578,21 +584,21 @@ environment:
   flutter: '>=3.22.0'
 ```
 
-Uma restrição do SDK do Flutter só é satisfeita se o pub estiver sendo executado no
-contexto do executável `flutter`, e o arquivo `version` do SDK do Flutter
-atender ao limite inferior da restrição de versão. Caso contrário,
-o pacote não será selecionado.
+A Flutter SDK constraint is satisfied only if pub is running in the
+context of the `flutter` executable, and the Flutter SDK's
+`version` file meets the version constraint's lower bound. Otherwise,
+the package won't be selected.
 
 :::note
-O SDK do Flutter só aplica o limite inferior da restrição flutter.
-Para saber mais, confira
-a [issue #95472](https://github.com/flutter/flutter/issues/95472)
-no repositório `flutter/flutter`.
+The Flutter SDK only enforces the lower bound of the flutter constraint.
+To learn more, check out
+[issue #95472](https://github.com/flutter/flutter/issues/95472)
+in the `flutter/flutter` repository.
 :::
 
-Para publicar um pacote com uma restrição do SDK do Flutter,
-você deve especificar uma restrição do Dart SDK com uma versão mínima de
-pelo menos 1.19.0, para garantir que versões mais antigas do pub não
-instalem pacotes que precisam do Flutter por acidente.
+To publish a package with a Flutter SDK constraint,
+you must specify a Dart SDK constraint with a minimum version of
+at least 1.19.0, to ensure that older versions of pub won't
+accidentally install packages that need Flutter.
 
 [pubsite]: {{site.pub}}

@@ -13,7 +13,7 @@ com detalhes sobre o que essas mensagens significam e como você pode corrigir
 o seu código. Para mais informações sobre o analisador, veja
 [Personalizando a análise estática](/tools/analysis).
 
-<a id="diagnostics" aria-hidden="true"></a>
+<FragmentTarget id="diagnostics" />
 
 ## Índice de diagnósticos {:#diagnostic-index}
 

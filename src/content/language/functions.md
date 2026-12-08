@@ -1,22 +1,21 @@
 ---
-ia-translate: true
-title: Funções
-description: Tudo sobre funções em Dart.
+title: Functions
+description: Everything about functions in Dart.
 prevpage:
   url: /language/error-handling
-  title: Tratamento de erros
+  title: Error handling
 nextpage:
   url: /language/metadata
-  title: Metadados
+  title: Metadata
 ---
 
-Dart é uma linguagem verdadeiramente orientada a objetos, portanto até as funções são objetos
-e têm um tipo, [Function.][Function API reference].
-Isso significa que funções podem ser atribuídas a variáveis ou passadas como argumentos
-para outras funções. Você também pode chamar uma instância de uma classe Dart como se
-fosse uma função. Para detalhes, veja [Objetos chamáveis][Callable objects].
+Dart is a true object-oriented language, so even functions are objects
+and have a type, [Function.][Function API reference]
+This means that functions can be assigned to variables or passed as arguments
+to other functions. You can also call an instance of a Dart class as if
+it were a function. For details, see [Callable objects][].
 
-Aqui está um exemplo de implementação de uma função:
+Here's an example of implementing a function:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (function)"?>
 ```dart
@@ -25,9 +24,9 @@ bool isNoble(int atomicNumber) {
 }
 ```
 
-Embora o Effective Dart recomende
-[anotações de tipo para APIs públicas][type annotations for public APIs],
-a função ainda funciona se você omitir os tipos:
+Although Effective Dart recommends
+[type annotations for public APIs][],
+the function still works if you omit the types:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (function-omitting-types)"?>
 ```dart
@@ -36,57 +35,57 @@ isNoble(atomicNumber) {
 }
 ```
 
-Para funções que contêm apenas uma expressão, você pode usar uma sintaxe
-abreviada:
+For functions that contain just one expression, you can use a shorthand
+syntax:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (function-shorthand)"?>
 ```dart
 bool isNoble(int atomicNumber) => _nobleGases[atomicNumber] != null;
 ```
 
-A sintaxe <code>=> <em>expr</em></code> é uma abreviação para
-<code>{ return <em>expr</em>; }</code>. A notação `=>`
-às vezes é chamada de sintaxe _arrow_.
+The <code>=> <em>expr</em></code> syntax is a shorthand for
+<code>{ return <em>expr</em>; }</code>. The `=>` notation
+is sometimes referred to as _arrow_ syntax.
 
 :::note
-Apenas _expressões_ podem aparecer entre a seta (`=>`) e o ponto e vírgula (`;`).
-Expressões são avaliadas para valores.
-Isso significa que você não pode escrever uma instrução onde o Dart espera um valor.
-Por exemplo,
-você pode usar uma [expressão condicional][conditional expression], mas não uma [instrução if][if statement].
-No exemplo anterior,
-`_nobleGases[atomicNumber] != null;` retorna um valor booleano.
-A função então retorna um valor booleano
-que indica se o `atomicNumber` está na faixa dos gases nobres.
+Only _expressions_ can appear between the arrow (`=>`) and the semicolon (`;`).
+Expressions evaluate to values.
+This means that you can't write a statement where Dart expects a value.
+For example,
+you could use a [conditional expression][] but not an [if statement][].
+In the previous example,
+`_nobleGases[atomicNumber] != null;` returns a boolean value.
+The function then returns a boolean value
+that indicates whether the `atomicNumber` falls into the noble gas range.
 :::
 
-## Parâmetros {:#parameters}
+## Parameters
 
-Uma função pode ter qualquer número de parâmetros _posicionais obrigatórios_. Eles podem ser
-seguidos por parâmetros _nomeados_ ou por parâmetros _posicionais opcionais_
-(mas não por ambos).
+A function can have any number of _required positional_ parameters. These can be
+followed either by _named_ parameters or by _optional positional_ parameters
+(but not both).
 
 :::note
-Algumas APIs, notavelmente os construtores de widget do [Flutter][Flutter], usam apenas parâmetros
-nomeados, mesmo para parâmetros obrigatórios. Veja a próxima seção para
-detalhes.
+Some APIs—notably [Flutter][] widget constructors—use only named
+parameters, even for parameters that are mandatory. See the next section for
+details.
 :::
 
-Você pode usar [vírgulas finais][trailing commas] ao passar argumentos para uma função
-ou ao definir parâmetros de função.
+You can use [trailing commas][] when you pass arguments to a function
+or when you define function parameters.
 
-### Parâmetros nomeados {:#named-parameters}
+### Named parameters
 
-Parâmetros nomeados são opcionais,
-a menos que estejam explicitamente marcados como `required`.
+Named parameters are optional
+unless they're explicitly marked as `required`.
 
-Ao definir uma função, use
+When defining a function, use
 <code>{<em>param1</em>, <em>param2</em>, …}</code>
-para especificar parâmetros nomeados.
-Se você não fornecer um valor padrão
-nem marcar um parâmetro nomeado como `required`,
-seus tipos devem ser anuláveis,
-pois o valor padrão será `null`:
+to specify named parameters.
+If you don't provide a default value
+or mark a named parameter as `required`,
+their types must be nullable
+as their default value will be `null`:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (specify-named-parameters)"?>
 ```dart
@@ -96,21 +95,22 @@ void enableFlags({bool? bold, bool? hidden}) {
 }
 ```
 
-Ao chamar uma função,
-você pode especificar argumentos nomeados usando
+When calling a function,
+you can specify named arguments using
 <code><em>paramName</em>: <em>value</em></code>.
-Por exemplo:
+For example:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (use-named-parameters)"?>
 ```dart
 enableFlags(bold: true, hidden: false);
 ```
 
-<a id="default-parameters"></a>
-Para definir um valor padrão para um parâmetro nomeado diferente de `null`,
-use `=` para especificar um valor padrão.
-O valor especificado deve ser uma constante em tempo de compilação.
-Por exemplo:
+<FragmentTarget id="default-parameters" />
+
+To define a default value for a named parameter besides `null`,
+use `=` to specify a default value.
+The specified value must be a compile-time constant.
+For example:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (named-parameter-default-values)"?>
 ```dart
@@ -123,21 +123,21 @@ void enableFlags({bool bold = false, bool hidden = false}) {
 enableFlags(bold: true);
 ```
 
-Se você preferir que um parâmetro nomeado seja obrigatório,
-exigindo que quem chama forneça um valor para ele,
-anote-o com `required`:
+If you instead want a named parameter to be mandatory,
+requiring callers to provide a value for the parameter,
+annotate them with `required`:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (required-named-parameters)" replace="/required/[!$&!]/g"?>
 ```dart
 const Scrollbar({super.key, [!required!] Widget child});
 ```
 
-Se alguém tentar criar um `Scrollbar`
-sem especificar o argumento `child`,
-o analisador reporta um problema.
+If someone tries to create a `Scrollbar`
+without specifying the `child` argument,
+then the analyzer reports an issue.
 
 :::note
-Um parâmetro marcado como `required` ainda pode ser anulável:
+A parameter marked as `required` can still be nullable:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (required-named-parameters-nullable)" replace="/Widget\?/[!$&!]/g; /ScrollbarTwo/Scrollbar/g;"?>
 ```dart
@@ -146,10 +146,10 @@ const Scrollbar({super.key, required [!Widget?!] child});
 
 :::
 
-Você pode querer colocar os argumentos posicionais primeiro,
-mas o Dart não exige isso.
-O Dart permite que argumentos nomeados sejam colocados em qualquer lugar da
-lista de argumentos quando isso se adequa à sua API:
+You might want to place positional arguments first,
+but Dart doesn't require it.
+Dart allows named arguments to be placed anywhere in the
+argument list when it suits your API:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (named-arguments-anywhere)"?>
 ```dart
@@ -158,13 +158,13 @@ repeat(times: 2, () {
 });
 ```
 
-### Parâmetros posicionais opcionais {:#optional-positional-parameters}
+### Optional positional parameters
 
-Envolver um conjunto de parâmetros de função em `[]`
-marca esses parâmetros como posicionais opcionais.
-Se você não fornecer um valor padrão,
-seus tipos devem ser anuláveis,
-pois o valor padrão será `null`:
+Wrapping a set of function parameters in `[]`
+marks them as optional positional parameters.
+If you don't provide a default value,
+their types must be nullable
+as their default value will be `null`:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (optional-positional-parameters)"?>
 ```dart
@@ -177,15 +177,15 @@ String say(String from, String msg, [String? device]) {
 }
 ```
 
-Aqui está um exemplo de chamada desta função
-sem o parâmetro opcional:
+Here's an example of calling this function
+without the optional parameter:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (call-without-optional-param)"?>
 ```dart
 assert(say('Bob', 'Howdy') == 'Bob says Howdy');
 ```
 
-E aqui está um exemplo de chamada desta função com o terceiro parâmetro:
+And here's an example of calling this function with the third parameter:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (call-with-optional-param)"?>
 ```dart
@@ -195,10 +195,10 @@ assert(
 );
 ```
 
-Para definir um valor padrão para um parâmetro posicional opcional diferente de `null`,
-use `=` para especificar um valor padrão.
-O valor especificado deve ser uma constante em tempo de compilação.
-Por exemplo:
+To define a default value for an optional positional parameter besides `null`,
+use `=` to specify a default value.
+The specified value must be a compile-time constant.
+For example:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (optional-positional-param-default)"?>
 ```dart
@@ -210,27 +210,27 @@ String say(String from, String msg, [String device = 'carrier pigeon']) {
 assert(say('Bob', 'Howdy') == 'Bob says Howdy with a carrier pigeon');
 ```
 
-<a id="the-main-function" aria-hidden="true"></a>
+<FragmentTarget id="the-main-function" />
 
-### Modificadores de parâmetro {:#parameter-modifiers}
+### Parameter modifiers
 
-Os modificadores de parâmetro `final` e `var` são reservados exclusivamente para
-[construtores primários][primary constructors], que os usam para declarar campos de instância.
-Usá-los em parâmetros formais de qualquer outra declaração gera um
-erro em tempo de compilação (`extraneous_modifier`).
-Para exemplos de código e passos de migração, veja
-[Restrições de modificadores de parâmetro][Parameter modifier restrictions].
+The `final` and `var` parameter modifiers are reserved exclusively for
+[primary constructors][] to declare instance fields.
+Using them on formal parameters in any other declaration produces
+a compile-time error (`extraneous_modifier`).
+For code examples and migration steps, see
+[Parameter modifier restrictions][].
 
-Para exigir que parâmetros não sejam reatribuídos, como escolha de estilo,
-use a regra de lint [`parameter_assignments`][] no lugar.
+To enforce non-reassignable parameters as a style choice,
+use the [`parameter_assignments`][] lint rule instead.
 
-## A função main() {:#main}
+## The main() function {:#main}
 
-Toda aplicação deve ter uma função `main()` de nível superior, que serve como
-ponto de entrada da aplicação. A função `main()` retorna `void` e tem um
-parâmetro opcional `List<String>` para argumentos.
+Every app must have a top-level `main()` function, which serves as the
+entrypoint to the app. The `main()` function returns `void` and has an
+optional `List<String>` parameter for arguments.
 
-Aqui está uma função `main()` simples:
+Here's a simple `main()` function:
 
 <?code-excerpt "misc/test/samples_test.dart (hello-world)"?>
 ```dart
@@ -239,8 +239,8 @@ void main() {
 }
 ```
 
-Aqui está um exemplo da função `main()` para uma aplicação de linha de comando que
-recebe argumentos:
+Here's an example of the `main()` function for a command-line app that
+takes arguments:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (main-args)"?>
 ```dart title="args.dart"
@@ -254,12 +254,12 @@ void main(List<String> arguments) {
 }
 ```
 
-Você pode usar a [biblioteca args]({{site.pub-pkg}}/args) para
-definir e analisar argumentos de linha de comando.
+You can use the [args library]({{site.pub-pkg}}/args) to
+define and parse command-line arguments.
 
-## Funções como objetos de primeira classe {:#functions-as-first-class-objects}
+## Functions as first-class objects
 
-Você pode passar uma função como parâmetro para outra função. Por exemplo:
+You can pass a function as a parameter to another function. For example:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (function-as-param)"?>
 ```dart
@@ -273,7 +273,7 @@ var list = [1, 2, 3];
 list.forEach(printElement);
 ```
 
-Você também pode atribuir uma função a uma variável, como:
+You can also assign a function to a variable, such as:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (function-as-var)"?>
 ```dart
@@ -281,16 +281,16 @@ var loudify = (msg) => '!!! ${msg.toUpperCase()} !!!';
 assert(loudify('hello') == '!!! HELLO !!!');
 ```
 
-Este exemplo usa uma função anônima.
-Mais sobre elas na próxima seção.
+This example uses an anonymous function.
+More about those in the next section.
 
-## Tipos de função {:#function-types}
+## Function types
 
-Você pode especificar o tipo de uma função, que é conhecido como _tipo de função_.
-Um tipo de função é obtido de um cabeçalho de declaração de função
-substituindo o nome da função pela keyword `Function`.
-Além disso, você pode omitir os nomes dos parâmetros posicionais, mas
-os nomes dos parâmetros nomeados não podem ser omitidos. Por exemplo:
+You can specify the type of a function, which is known as a _function type_.
+A function type is obtained from a function declaration header by
+replacing the function name by the keyword `Function`.
+Moreover, you are allowed to omit the names of positional parameters, but
+the names of named parameters can't be omitted. For example:
 
 <?code-excerpt "misc/lib/language_tour/functions.dart (function-type)"?>
 ```dart
@@ -303,28 +303,28 @@ g('Dash', greeting: 'Howdy');
 ```
 
 :::note
-Em Dart, funções são objetos de primeira classe,
-o que significa que podem ser atribuídas a variáveis,
-passadas como argumentos e retornadas de outras funções.
+In Dart, functions are first-class objects,
+meaning they can be assigned to variables,
+passed as arguments, and returned from other functions.
 
-Você pode usar uma declaração [`typedef`][] para nomear explicitamente tipos de função,
-o que pode ser útil para clareza e reutilização.
+You can use a [`typedef`][] declaration to explicitly name function types,
+which can be useful for clarity and reusability.
 :::
 
 [`typedef`]: /language/typedefs
 
-## Funções anônimas {:#anonymous-functions}
+## Anonymous functions
 
-Embora você dê nome à maioria das funções, como `main()` ou `printElement()`,
-também pode criar funções sem nome.
-Essas funções são chamadas de _funções anônimas_, _lambdas_ ou _closures_.
+Though you name most functions, such as `main()` or `printElement()`,
+you can also create functions without names.
+These functions are called _anonymous functions_, _lambdas_, or _closures_.
 
-Uma função anônima se assemelha a uma função nomeada, pois tem:
+An anonymous function resembles a named function as it has:
 
-- Zero ou mais parâmetros, separados por vírgula
-- Anotações de tipo opcionais entre parênteses.
+- Zero or more parameters, comma-separated
+- Optional type annotations between parentheses.
 
-O bloco de código a seguir contém o corpo da função:
+The following code block contains the function's body:
 
 ```dart
 ([[Type] param1[, ...]]) {
@@ -332,12 +332,12 @@ O bloco de código a seguir contém o corpo da função:
 }
 ```
 
-O exemplo a seguir passa uma função anônima
-com um parâmetro sem tipo, `item`,
-para a função `map`.
-A função `map`, invocada para cada item da lista,
-converte cada string para maiúsculas.
-Depois, um laço `for-in` imprime cada string convertida com o seu comprimento.
+The following example passes an anonymous function
+with an untyped parameter, `item`,
+to the `map` function.
+The `map` function, invoked for each item in the list,
+converts each string to uppercase.
+Then, a `for-in` loop prints each converted string with its length.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (anonymous-function)"?>
 ```dart
@@ -353,7 +353,7 @@ for (var item in uppercaseList) {
 }
 ```
 
-Clique em **Run** para executar o código.
+Click **Run** to execute the code.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (anonymous-function-main)"?>
 ```dartpad
@@ -371,23 +371,23 @@ void main() {
 }
 ```
 
-Se a função contém apenas uma expressão ou instrução return,
-você pode encurtá-la usando a notação arrow.
-Cole a linha a seguir no DartPad e clique em **Run**
-para verificar que ela é funcionalmente equivalente.
+If the function contains only a single expression or return statement,
+you can shorten it using arrow notation.
+Paste the following line into DartPad and click **Run**
+to verify that it is functionally equivalent.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (anon-func)"?>
 ```dart
 var uppercaseList = list.map((item) => item.toUpperCase()).toList();
 ```
 
-## Escopo léxico {:#lexical-scope}
+## Lexical scope
 
-O Dart determina o escopo das variáveis com base na estrutura do código.
-Uma linguagem de programação com esse recurso é chamada de linguagem com escopo léxico.
-Você pode "seguir as chaves para fora" para ver se uma variável está no escopo.
+Dart determines the scope of variables based on the layout of its code.
+A programming language with this feature is termed a lexically scoped language.
+You can "follow the curly braces outwards" to see if a variable is in scope.
 
-**Exemplo:** uma série de funções aninhadas, com variáveis em cada nível de escopo:
+**Example:** A series of nested functions with variables at each scope level:
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (nested-functions)"?>
 ```dart
@@ -411,17 +411,17 @@ void main() {
 }
 ```
 
-O método `nestedFunction()` pode usar variáveis de todos os níveis,
-até o nível superior.
+The `nestedFunction()` method can use variables from every level,
+all the way up to the top level.
 
-## Closures léxicos {:#lexical-closures}
+## Lexical closures
 
-Um objeto de função que pode acessar variáveis do seu escopo léxico
-quando a função está fora desse escopo é chamado de _closure_.
+A function object that can access variables in its lexical scope
+when the function sits outside that scope is called a _closure_.
 
-Funções podem capturar variáveis definidas em escopos ao redor. No
-exemplo a seguir, `makeAdder()` captura a variável `addBy`. Para onde quer que a
-função retornada vá, ela se lembra de `addBy`.
+Functions can close over variables defined in surrounding scopes. In the
+following example, `makeAdder()` captures the variable `addBy`. Wherever the
+returned function goes, it remembers `addBy`.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (function-closure)"?>
 ```dart
@@ -443,14 +443,14 @@ void main() {
 }
 ```
 
-## Tear-offs {:#tear-offs}
+## Tear-offs
 
-Quando você se refere a uma função, método ou construtor nomeado sem parênteses,
-o Dart cria um _tear-off_. Trata-se de um closure que recebe os mesmos
-parâmetros da função e invoca a função subjacente quando você a chama.
-Se o seu código precisa de um closure que invoque uma função nomeada com os mesmos
-parâmetros que o closure aceita, não envolva a chamada em um lambda.
-Use um tear-off.
+When you refer to a function, method, or named constructor without parentheses,
+Dart creates a _tear-off_. This is a closure that takes the same
+parameters as the function and invokes the underlying function when you call it.
+If your code needs a closure that invokes a named function with the same
+parameters as the closure accepts, don't wrap the call in a lambda.
+Use a tear-off.
 
 <?code-excerpt "misc/lib/language_tour/tear_offs.dart (variables)" ?>
 ```dart
@@ -480,10 +480,10 @@ charCodes.forEach((code) {
 });
 ```
 
-## Testando funções quanto à igualdade {:#testing-functions-for-equality}
+## Testing functions for equality
 
-Aqui está um exemplo de teste de igualdade entre funções de nível superior, métodos estáticos e
-métodos de instância:
+Here's an example of testing top-level functions, static methods, and
+instance methods for equality:
 
 <?code-excerpt "misc/lib/language_tour/function_equality.dart"?>
 ```dart
@@ -521,10 +521,10 @@ void main() {
 }
 ```
 
-## Valores de retorno {:#return-values}
+## Return values
 
-Todas as funções retornam um valor. Se nenhum valor de retorno for especificado, a
-instrução `return null;` é implicitamente anexada ao corpo da função.
+All functions return a value. If no return value is specified, the
+statement `return null;` is implicitly appended to the function body.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (implicit-return-null)"?>
 ```dart
@@ -533,7 +533,7 @@ foo() {}
 assert(foo() == null);
 ```
 
-Para retornar múltiplos valores de uma função, agregue-os em um [record][].
+To return multiple values in a function, aggregate the values in a [record][].
 
 ```dart
 (String, int) foo() {
@@ -543,35 +543,35 @@ Para retornar múltiplos valores de uma função, agregue-os em um [record][].
 
 [record]: /language/records#multiple-returns
 
-## Getters e setters {:#getters-and-setters}
+## Getters and setters
 
-Todo acesso a propriedade (de nível superior, estática ou de instância) é uma invocação
-de um getter ou de um setter. Uma variável cria implicitamente um getter
-e, se for mutável, um setter. É por isso que, ao acessar uma propriedade,
-você está na verdade chamando uma pequena função por trás dos panos. Ler uma
-propriedade chama uma função getter, e escrever nela chama uma função setter,
-mesmo nos casos em que a propriedade é declarada como variável.
+Every property access (top-level, static, or instance) is an invocation
+of a getter or a setter. A variable implicitly creates a getter
+and, if it's mutable, a setter. This is why when you access a property,
+you're actually calling a small function in the background. Reading a
+property calls a getter function, and writing one calls a setter function,
+even in cases where the property is declared a variable.
 
-No entanto, você também pode declarar getters e setters explicitamente com
-as keywords `get` e `set`, respectivamente.
-Isso permite que o valor de uma propriedade seja calculado quando é lido ou escrito.
+However, you can also declare getters and setters explicitly with
+the `get` and `set` keywords respectively.
+This allows a property's value to be computed when it's read or written.
 
-O propósito de usar getters e setters é criar uma separação clara
-entre o cliente (o código que usa a propriedade) e
-o provedor (a classe ou biblioteca que a define). O cliente pede ou
-define um valor sem precisar saber se esse valor está armazenado em uma
-variável simples ou calculado na hora. Isso dá ao provedor
-a liberdade de mudar como a propriedade funciona.
+The purpose of using getters and setters is to create a clear
+separation between the client (the code that uses the property) and
+the provider (the class or library that defines it). The client asks for or
+sets a value without needing to know if that value is stored in a
+simple variable or calculated on the spot. This gives the provider
+the freedom to change how the property works.
 
-Por exemplo, como o valor da propriedade pode não estar armazenado em lugar nenhum,
-ele pode ser calculado toda vez que o getter é chamado. Outro exemplo
-é quando um valor é armazenado em uma variável privada e o acesso público
-é permitido apenas por meio de um getter ou de um setter.
+For example, because the value of the property might not be stored anywhere,
+it could be computed each time the getter is called. Another example
+is that when a value is stored in a private variable, and public access
+is only allowed by calling a getter or a setter.
 
-O exemplo a seguir mostra isso,
-com o getter e o setter `secret` dando
-acesso indireto à variável privada `_secret`, com
-suas próprias manipulações dos valores atribuídos e recuperados.
+The following example showcases this,
+with the `secret` getter and setter providing
+indirect access to the private variable `_secret` with
+its own manipulations on the assigned and retrieved values.
 
 <?code-excerpt "language/lib/functions/getters_setters.dart"?>
 ```dart highlightLines=3,7-10,14-20,24,33
@@ -621,18 +621,18 @@ void main() {
 }
 ```
 
-## Geradores {:#generators}
+## Generators
 
-Quando você precisa produzir uma sequência de valores de forma preguiçosa (lazy),
-considere usar uma _função geradora_.
-O Dart tem suporte nativo para dois tipos de funções geradoras:
+When you need to lazily produce a sequence of values,
+consider using a _generator function_.
+Dart has built-in support for two kinds of generator functions:
 
-- Geradora **síncrona**: retorna um objeto [`Iterable`].
-- Geradora **assíncrona**: retorna um objeto [`Stream`].
+- **Synchronous** generator: Returns an [`Iterable`] object.
+- **Asynchronous** generator: Returns a [`Stream`] object.
 
-Para implementar uma função geradora **síncrona**,
-marque o corpo da função como `sync*`
-e use instruções `yield` para entregar os valores:
+To implement a **synchronous** generator function,
+mark the function body as `sync*`,
+and use `yield` statements to deliver values:
 
 <?code-excerpt "misc/test/language_tour/async_test.dart (sync-generator)"?>
 ```dart
@@ -642,9 +642,9 @@ Iterable<int> naturalsTo(int n) sync* {
 }
 ```
 
-Para implementar uma função geradora **assíncrona**,
-marque o corpo da função como `async*`
-e use instruções `yield` para entregar os valores:
+To implement an **asynchronous** generator function,
+mark the function body as `async*`,
+and use `yield` statements to deliver values:
 
 <?code-excerpt "misc/test/language_tour/async_test.dart (async-generator)"?>
 ```dart
@@ -654,8 +654,8 @@ Stream<int> asynchronousNaturalsTo(int n) async* {
 }
 ```
 
-Se o seu gerador é recursivo,
-você pode melhorar o desempenho usando `yield*`:
+If your generator is recursive,
+you can improve its performance by using `yield*`:
 
 <?code-excerpt "misc/test/language_tour/async_test.dart (recursive-generator)"?>
 ```dart
@@ -670,27 +670,27 @@ Iterable<int> naturalsDownFrom(int n) sync* {
 [`Iterable`]: {{site.dart-api}}/dart-core/Iterable-class.html
 [`Stream`]: {{site.dart-api}}/dart-async/Stream-class.html
 
-## Funções externas {:#external}
+## External functions {:#external}
 
-Uma função externa é uma função cujo corpo é implementado separadamente da
-sua declaração. Inclua a keyword `external` antes de uma declaração de função, assim:
+An external function is a function whose body is implemented separately from its
+declaration. Include the `external` keyword before a function declaration, like so:
 
 ```dart
 external void someFunc(int i);
 ```
 
-A implementação de uma função externa pode vir de outra biblioteca Dart
-ou, mais comumente, de outra linguagem. Em contextos de interoperabilidade, `external`
-introduz informações de tipo para funções ou valores estrangeiros,
-tornando-os utilizáveis em Dart. A implementação e o uso são
-altamente específicos da plataforma, então consulte a documentação de interoperabilidade sobre, por exemplo,
-[C][] ou [JavaScript][] para saber mais.
+An external function's implementation can come from another Dart library,
+or, more commonly, from another language. In interop contexts, `external`
+introduces type information for foreign functions or values,
+making them usable in Dart. Implementation and usage is
+heavily platform specific, so check out the interop docs on, for example,
+[C][] or [JavaScript][] to learn more.
 
-Funções externas podem ser funções de nível superior, [métodos de instância][instance methods],
-getters ou setters, ou [construtores não redirecionados][non-redirecting constructors].
-Uma [variável de instância][instance variable] também pode ser `external`,
-o que equivale a um getter externo e (se a variável
-não for `final`) a um setter externo.
+External functions can be top-level functions, [instance methods][],
+getters or setters, or [non-redirecting constructors][].
+An [instance variable][] can be `external` too,
+which is equivalent to an external getter and (if the variable
+is not `final`) an external setter.
 
 [instance methods]: /language/methods#instance-methods
 [non-redirecting constructors]: /language/constructors#redirecting-constructors
@@ -707,3 +707,5 @@ não for `final`) a um setter externo.
 [primary constructors]: /language/primary-constructors
 [`parameter_assignments`]: /tools/linter-rules/parameter_assignments
 [Parameter modifier restrictions]: /language/primary-constructors#parameter-modifier-restrictions
+
+

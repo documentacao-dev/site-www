@@ -1,243 +1,211 @@
 ---
-ia-translate: true
 title: dart install
-description: Instalar ferramentas CLI Dart para uso global.
+description: Install Dart CLI tools for global use.
 ---
 
 :::version-note
-O suporte para `dart install` foi introduzido no Dart 3.10.
+Dart 3.10 introduced `dart install`.
+Dart 3.12 introduced `@<descriptor>` package descriptor syntax.
 :::
 
-O comando `dart install` instala ferramentas CLI Dart para uso global.
-É uma alternativa mais recente ao `dart pub global activate`.
+The `dart install` command compiles and installs Dart CLI tools
+for global use as standalone native executables.
+It replaces the legacy `dart pub global activate` command.
 
-## Instalar um pacote {:#install-a-package}
+To run an executable from a remote package without installing it globally,
+use [`dart run <package>@`][remote-run] instead.
 
-Existem algumas maneiras de instalar um pacote. Para saber mais,
-consulte as seções a seguir.
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 
-### Instalar um pacote geral {:#install-a-general-package}
+<FragmentTarget id="install-a-general-package" />
 
-O seguinte comando instala todos os executáveis especificados na
-seção [executables][] do `pubspec.yaml` de um pacote no
-PATH.
+## Install a package
 
-```console
-$ dart install [arguments] <package> [version-constraint]
+To install a package, pass its name and an optional [package descriptor][]
+after an `@` symbol:
+
+```plaintext
+dart install <package>[@<descriptor>] [options]
 ```
 
-Por exemplo:
+This command compiles every executable declared in the package's
+`pubspec.yaml` [`executables`][] section and places installed executables
+in your [`$DART_DATA_HOME/install/bin` directory](#add-installed-tools-to-your-path).
+If the same package is already installed,
+`dart install` replaces the previous installation.
+
+[`executables`]: /tools/pub/pubspec#executables
+
+<FragmentTarget id="install-a-pubdev-package" />
+
+### Install from pub.dev
+
+To install the latest compatible stable release of a package from [pub.dev][],
+pass the package name:
 
 ```console
 $ dart install markdown
 ```
 
-### Instalar um pacote do pub.dev {:#install-a-pub-dev-package}
-
-O seguinte comando especifica um pacote no site pub.dev
-para instalar.
-
-```console
-$ dart install <pub.dev package>
-```
-
-Por exemplo:
+To target a specific version or version constraint,
+append `@` followed by a [version constraint][].
+Double-quote constraints that contain spaces or shell operators
+such as `^`, `<`, or `>`:
 
 ```console
-$ dart install markdown
+$ dart install "markdown@^7.0.0"
+$ dart install "markdown@>=7.0.0 <8.0.0"
 ```
 
-### Instalar um pacote Git {:#install-a-git-package}
+[pub.dev]: {{site.pub}}
+[version constraint]: /tools/pub/dependencies#version-constraints
 
-Os seguintes comandos podem ser usados para instalar um pacote
-em um repositório Git.
+### Install from a custom package server
+
+To install a package from a custom package repository,
+pass a hosted [package descriptor][] in flow-style YAML.
+Double-quote YAML descriptors so your shell passes them as a single argument
+across macOS, Linux, and Windows:
 
 ```console
-$ dart install <Git URL>
+$ dart install "my_package@{hosted: https://dart-packages.example.com, version: ^1.0.0}"
 ```
 
-O seguinte exemplo instala o pacote `async_await` do
-[GitHub][]:
+<FragmentTarget id="install-a-git-package" />
+
+### Install from a Git repository
+
+To install a package hosted in a Git repository,
+pass a Git [package descriptor][]:
 
 ```console
-$ dart install https://github.com/dart-lang/async_await.git
+$ dart install "my_package@{git: https://git.example.com/example_org/my_package.git}"
 ```
 
-Pub espera encontrar o pacote na raiz do repositório Git.
-Para especificar um local diferente, use a opção `--git-path` com
-um caminho relativo à raiz do repositório:
+To target a specific branch, tag, commit, or subdirectory,
+include `ref` or `path` keys in the descriptor:
 
 ```console
-$ dart install \
-  https://github.com/dart-lang/http.git \
-  --git-path pkgs/http/
+$ dart install "my_package@{git: {url: https://git.example.com/example_org/my_repo.git, ref: main, path: pkgs/my_package}}"
 ```
 
-Pub usa o branch padrão do repositório Git. Para especificar um
-branch ou commit diferente, use a opção `--git-ref`:
+### Install from a local path
+
+To install a package from a local directory on your machine,
+pass a path [package descriptor][]:
 
 ```console
-$ dart install \
-  https://github.com/dart-lang/http.git \
-  --git-ref 36f98e900347335af2338a0e087538009b7de2f9
+$ dart install "my_package@{path: ../my_package}"
 ```
 
-## Referência de comandos {:#command-reference}
+:::note
+Dart 3.12 introduced `@<descriptor>` syntax to align `dart install`
+with `dart run`, `dart pub add`, and `dart pub unpack`.
+Older positional forms and flags
+(`--git-path`, `--git-ref`, `--hosted-url`, and space-separated
+version constraints) remain accepted for backward compatibility,
+but prefer `@<descriptor>` for new commands and scripts.
+:::
 
-Os seguintes comandos são úteis para instalar,
-desinstalar e verificar o estado de instalação de uma
-ferramenta CLI Dart.
+## Add installed tools to your PATH
+
+`dart install` places installed executables in `$DART_DATA_HOME/install/bin`.
+When `DART_DATA_HOME` isn't set,
+Dart uses the following default directories:
+
+| Platform | Default path |
+| :--- | :--- |
+| **macOS** | `$HOME/Library/Application Support/Dart/install/bin` |
+| **Linux** | `$HOME/.local/state/Dart/install/bin` (or `$XDG_STATE_HOME/Dart/install/bin`) |
+| **Windows** | `%LOCALAPPDATA%\Dart\install\bin` |
+
+Add this directory to your `PATH` environment variable
+so you can run installed executables by name from any directory.
+
+On macOS, add the following line to your shell configuration file
+(such as `~/.zshrc`):
+
+```bash
+export PATH="$HOME/Library/Application Support/Dart/install/bin:$PATH"
+```
+
+On Linux, add the following line to your shell configuration file
+(such as `~/.bashrc` or `~/.zshrc`):
+
+```bash
+export PATH="$HOME/.local/state/Dart/install/bin:$PATH"
+```
+
+On Windows, add `%LOCALAPPDATA%\Dart\install\bin` to your user `Path`
+environment variable.
+
+:::tip Avoid shadowing from legacy `pub global` executables
+Place the `dart install` `bin` directory ahead of your pub cache `bin`
+directory on `PATH`, or remove legacy activations by running
+`dart pub global deactivate <package>`.
+:::
+
+## Command reference
+
+Use the following commands to install, inspect,
+and remove global Dart CLI tools.
+Run `dart help` to view global options that apply to all `dart` commands.
+
+<FragmentTarget id="options-for-the-dart-install-command" />
+<FragmentTarget id="overwrite" />
 
 ### dart install
 
-Instala um pacote para Dart.
+Installs or upgrades a Dart CLI tool for global use.
 
-```console
-$ dart install [arguments] <package> [version-constraint]
+```plaintext
+dart install <package>[@<descriptor>] [options]
 ```
 
-| Argumentos             | Descrição                                                                                              |
-| :--------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`--git-path`**       | Caminho do pacote git dentro do repositório. Isso se aplica apenas ao usar uma URL git para `<package>`. |
-| **`--git-ref`**        | O branch ou commit git específico a recuperar. Isso se aplica apenas ao usar uma URL git para `<package>`. |
-| **`--overwrite`**      | Permite sobrescrever executáveis de outros pacotes que tenham o mesmo nome.                            |
-| **`-u, --hosted-url`** | Uma URL de servidor pub personalizada para o pacote. Isso se aplica apenas ao usar um nome de pacote para `<package>`.  |
+| Option | Description |
+| :--- | :--- |
+| `-h, --help` | Prints usage information for `dart install`. |
+| `--overwrite` | Overwrites executables with the same name installed by other packages. |
 
-No exemplo a seguir, o pacote markdown é instalado
-sem argumentos ou restrições de versão:
-
-```console
-$ dart install markdown
-```
-
-### dart uninstall
-
-Desinstalar um pacote para Dart.
-
-```console
-$ dart uninstall <package>
-```
-
-Por exemplo:
-
-```console
-$ dart uninstall markdown
-```
-
-### dart installed
-
-Verificar quais pacotes estão instalados
-
-```console
-$ dart installed
-```
-
-## Opções para o comando dart install {:#options-for-the-dart-install-command}
-
-Essas opções podem ser usadas para o comando `dart install`.
-Para opções que se aplicam a todos os comandos pub, consulte
-[Global options][].
-
-### -h, --help
-
-Use a opção `-h` ou `--help` para obter ajuda para um comando específico.
-Por exemplo, os seguintes comandos produzem uma visão geral e lista
-de argumentos disponíveis para `dart install`:
-
-```console
-$ dart install --help
-```
-
-```console
-$ dart install -h
-```
-
-### --git-path
-
-Use a opção `--git-path` para especificar o caminho do
-pacote no repositório Git.
-
-```console
-$ dart install --git-path <path>
-```
-
-Por exemplo:
-
-```console
-$ dart install --git-path https://github.com/dart-lang/async_await.git
-```
-
-### --git-ref
-
-Use a opção `--git-ref` para especificar o branch ou commit Git
-a ser recuperado.
-
-```console
-$ dart install --git-ref <ref>
-```
-
-Por exemplo:
-
-```console
-$ dart install --git-ref tmpfixes
-```
-
-### --overwrite
-
-Use a opção `--overwrite` para sobrescrever quaisquer
-executáveis globais previamente instalados com o mesmo nome. Se você não especificar
-esta flag, o executável preexistente não será substituído.
-
-```console
-$ dart install <package> --overwrite
-```
-
-Por exemplo:
+For example, the following command installs `package:markdown`
+and overwrites any conflicting executable from another package:
 
 ```console
 $ dart install markdown --overwrite
 ```
 
-### --hosted-url
+### dart installed
 
-Use a opção `--hosted-url` para especificar uma URL de servidor pub
-personalizada para o pacote. Isso se aplica apenas ao usar um nome de pacote
-para `<package>`.
+Lists globally installed Dart CLI tools.
 
-```console
-$ dart install --hosted-url <url>
+```plaintext
+dart installed [options]
 ```
 
-Por exemplo:
+| Option | Description |
+| :--- | :--- |
+| `-h, --help` | Prints usage information for `dart installed`. |
+| `-a, --[no-]all` | Includes inactive installed packages that have no executables on `PATH`. |
+
+For example, the following command lists active installed tools:
 
 ```console
-$ dart install --hosted-url https://dart-packages.example.com/
+$ dart installed
 ```
 
-### [version-constraint]
+### dart uninstall
 
-Use a opção `version-constraint` para especificar uma versão específica
-do pacote.
+Deletes all installed versions of a package
+and removes its executables from `PATH`.
+
+```plaintext
+dart uninstall <package> [options]
+```
+
+For example, the following command removes `package:markdown`:
 
 ```console
-$ dart install <package> [version-constraint]
+$ dart uninstall markdown
 ```
 
-Por exemplo, o seguinte comando
-puxa a versão 0.6.0 do pacote `markdown`:
-
-```console
-$ dart install markdown 0.6.0
-```
-
-Se você especificar um intervalo, pub escolhe a melhor versão que atende essa
-restrição. Por exemplo:
-
-```console
-$ dart install foo <3.0.0
-```
-
-[pub tool]: /tools/pub/cmd
-[executables]: https://dart.dev/tools/pub/pubspec#executables
-[GitHub]: https://github.com/
-[Global options]: /tools/pub/cmd#global-options
+[package descriptor]: /tools/pub/dependencies#package-descriptors

@@ -107,7 +107,7 @@ switch (list) {
 
 Você pode usar patterns em vários lugares na linguagem Dart:
 
-<a id="pattern-uses"></a>
+<FragmentTarget id="pattern-uses" />
 
 - [Declarações](#variable-declaration) e [atribuições](#variable-assignment) de variáveis locais
 - [Loops for e for-in][for]
@@ -183,7 +183,7 @@ switch (obj) {
 }
 ```
 
-<a id="or-pattern-switch"></a>
+<FragmentTarget id="or-pattern-switch" />
 
 [Patterns logical-or][logical-or] são úteis para ter múltiplos cases compartilhando um
 corpo em switch expressions ou statements:

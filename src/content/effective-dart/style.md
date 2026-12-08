@@ -1,44 +1,43 @@
 ---
-ia-translate: true
-title: "Effective Dart: Estilo"
+title: "Effective Dart: Style"
 breadcrumb: Style
-description: Regras de formatação e nomenclatura para um código consistente e legível.
+description: Formatting and naming rules for consistent, readable code.
 nextpage:
   url: /effective-dart/documentation
-  title: Documentação
+  title: Documentation
 prevpage:
   url: /effective-dart
-  title: Visão geral
+  title: Overview
 ---
 <?code-excerpt plaster="none"?>
 <?code-excerpt path-base="misc/lib/effective_dart"?>
 
-Uma parte surpreendentemente importante de um bom código é um bom estilo. Nomes,
-ordenação e formatação consistentes fazem com que códigos que *são* iguais também
-*pareçam* iguais. Isso aproveita o poderoso hardware de reconhecimento de padrões
-que a maioria de nós tem em seus sistemas visuais.  Se usarmos um estilo consistente
-em todo o ecossistema Dart, fica mais fácil para todos nós aprender com o código
-dos outros e contribuir para ele.
+A surprisingly important part of good code is good style. Consistent naming,
+ordering, and formatting helps code that *is* the same *look* the same. It takes
+advantage of the powerful pattern-matching hardware most of us have in our
+ocular systems.  If we use a consistent style across the entire Dart ecosystem,
+it makes it easier for all of us to learn from and contribute to each others'
+code.
 
-## Identificadores {:#identifiers}
+## Identifiers
 
-Identificadores vêm em três variações no Dart.
+Identifiers come in three flavors in Dart.
 
-* Nomes `UpperCamelCase` colocam em maiúscula a primeira letra de cada palavra,
-  incluindo a primeira.
+* `UpperCamelCase` names capitalize the first letter of each word, including
+  the first.
 
-* Nomes `lowerCamelCase` colocam em maiúscula a primeira letra de cada palavra, *exceto*
-  a primeira, que é sempre minúscula, mesmo que seja uma sigla.
+* `lowerCamelCase` names capitalize the first letter of each word, *except*
+  the first which is always lowercase, even if it's an acronym.
 
-* Nomes `lowercase_with_underscores` usam apenas letras minúsculas,
-  mesmo para siglas, e separam as palavras com `_`.
+* `lowercase_with_underscores` names use only lowercase letters,
+  even for acronyms, and separate words with `_`.
 
-### FAÇA nomear tipos usando `UpperCamelCase` {:#do-name-types-using-uppercamelcase}
+### DO name types using `UpperCamelCase`
 
 {% render 'linter-rule-mention.md', rules:'camel_case_types' %}
 
-Classes, tipos enum, typedefs e parâmetros de tipo devem colocar em maiúscula a primeira
-letra de cada palavra (incluindo a primeira palavra), e não usar separadores.
+Classes, enum types, typedefs, and type parameters should capitalize the first
+letter of each word (including the first word), and use no separators.
 
 <?code-excerpt "style_good.dart (type-names)"?>
 ```dart tag=good
@@ -53,7 +52,7 @@ class HttpRequest {
 typedef Predicate<T> = bool Function(T value);
 ```
 
-Isso inclui até classes pensadas para serem usadas em anotações de metadados.
+This even includes classes intended to be used in metadata annotations.
 
 <?code-excerpt "style_good.dart (annotation-type-names)"?>
 ```dart tag=good
@@ -72,8 +71,8 @@ class B {
 }
 ```
 
-Se o construtor da classe de anotação não recebe parâmetros, você pode querer
-criar uma constante `lowerCamelCase` separada para ela.
+If the annotation class's constructor takes no parameters, you might want to
+create a separate `lowerCamelCase` constant for it.
 
 <?code-excerpt "style_good.dart (annotation-const)"?>
 ```dart tag=good
@@ -85,13 +84,13 @@ class C {
 }
 ```
 
-### FAÇA nomear extensões usando `UpperCamelCase` {:#do-name-extensions-using-uppercamelcase}
+### DO name extensions using `UpperCamelCase`
 
 {% render 'linter-rule-mention.md', rules:'camel_case_extensions' %}
 
-Assim como os tipos, [extensões][extensions] devem colocar em maiúscula a primeira
-letra de cada palavra (incluindo a primeira palavra),
-e não usar separadores.
+Like types, [extensions][] should capitalize the first letter of each word
+(including the first word),
+and use no separators.
 
 <?code-excerpt "style_good.dart (extension-names)"?>
 ```dart tag=good
@@ -106,15 +105,17 @@ extension SmartIterable<T> on Iterable<T> {
 
 [extensions]: /language/extension-methods
 
-<a id="do-name-libraries-and-source-files-using-lowercase_with_underscores"></a>
-### FAÇA nomear pacotes, diretórios e arquivos-fonte usando `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
+<FragmentTarget id="do-name-libraries-and-source-files-using-lowercase_with_underscores" />
+
+### DO name packages, directories, and source files using `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
 
 {% render 'linter-rule-mention.md', rules:'file_names, package_names' %}
 
-Alguns sistemas de arquivos não diferenciam maiúsculas de minúsculas, então muitos projetos exigem
-que os nomes de arquivo sejam todos em minúsculas. Usar um caractere separador permite que os nomes
-continuem legíveis nessa forma. Usar underscores como separador garante que o nome continue sendo
-um identificador Dart válido, o que pode ser útil caso a linguagem venha a suportar imports simbólicos.
+Some file systems are not case-sensitive, so many projects require filenames to
+be all lowercase. Using a separating character allows names to still be readable
+in that form. Using underscores as the separator ensures that the name is still
+a valid Dart identifier, which may be helpful if the language later supports
+symbolic imports.
 
 ```plaintext tag=good
 my_package
@@ -131,7 +132,7 @@ mypackage
 ```
 
 
-### FAÇA nomear prefixos de import usando `lowercase_with_underscores` {:#do-name-import-prefixes-using-lowercase_with_underscores}
+### DO name import prefixes using `lowercase_with_underscores`
 
 {% render 'linter-rule-mention.md', rules:'library_prefixes' %}
 
@@ -152,13 +153,13 @@ import 'package:web/web.dart' as Web;
 ```
 
 
-### FAÇA nomear os demais identificadores usando `lowerCamelCase` {:#do-name-other-identifiers-using-lowercamelcase}
+### DO name other identifiers using `lowerCamelCase`
 
 {% render 'linter-rule-mention.md', rules:'non_constant_identifier_names' %}
 
-Membros de classe, definições de nível superior, variáveis, parâmetros e parâmetros nomeados
-devem colocar em maiúscula a primeira letra de cada palavra *exceto* a primeira
-palavra, e não usar separadores.
+Class members, top-level definitions, variables, parameters, and named
+parameters should capitalize the first letter of each word *except* the first
+word, and use no separators.
 
 <?code-excerpt "style_good.dart (misc-names)"?>
 ```dart tag=good
@@ -172,11 +173,11 @@ void align(bool clearItems) {
 ```
 
 
-### PREFIRA usar `lowerCamelCase` para nomes de constantes {:#prefer-using-lowercamelcase-for-constant-names}
+### PREFER using `lowerCamelCase` for constant names
 
 {% render 'linter-rule-mention.md', rules:'constant_identifier_names' %}
 
-Em código novo, use `lowerCamelCase` para variáveis constantes, incluindo valores de enum.
+In new code, use `lowerCamelCase` for constant variables, including enum values.
 
 <?code-excerpt "style_good.dart (const-names)"?>
 ```dart tag=good
@@ -200,43 +201,43 @@ class Dice {
 }
 ```
 
-Você pode usar `SCREAMING_CAPS` por consistência com o código existente,
-como nos seguintes casos:
+You may use `SCREAMING_CAPS` for consistency with existing code,
+as in the following cases:
 
-* Ao adicionar código a um arquivo ou biblioteca que já usa `SCREAMING_CAPS`.
-* Ao gerar código Dart que é paralelo a código Java, por exemplo,
-  em tipos enumerados gerados a partir de [protobufs.][]
+* When adding code to a file or library that already uses `SCREAMING_CAPS`.
+* When generating Dart code that's parallel to Java code—for example, 
+  in enumerated types generated from [protobufs.][]
 
 :::note
-Inicialmente usamos o estilo `SCREAMING_CAPS` do Java para constantes. Mudamos
-por alguns motivos:
+We initially used Java's `SCREAMING_CAPS` style for constants. We
+changed for a few reasons:
 
-* `SCREAMING_CAPS` fica ruim em muitos casos,
-  principalmente em valores de enum para coisas como cores CSS.
-* Constantes frequentemente são trocadas por variáveis `final` não const,
-  o que exigiria uma mudança de nome.
-* A propriedade `values` definida em um tipo enum é const e em minúsculas.
+* `SCREAMING_CAPS` looks bad for many cases,
+  particularly enum values for things like CSS colors.
+* Constants are often changed to final non-const variables,
+  which would necessitate a name change.
+* The `values` property defined on an enum type is const and lowercase.
 
 :::
 
 [protobufs.]: {{site.pub-pkg}}/protobuf
 
 
-### FAÇA escrever com maiúscula siglas e abreviações com mais de duas letras, como palavras {:#do-capitalize-acronyms-and-abbreviations-longer-than-two-letters-like-words}
+### DO capitalize acronyms and abbreviations longer than two letters like words
 
-Siglas em maiúsculas podem ser difíceis de ler,
-e várias siglas adjacentes podem gerar nomes ambíguos.
-Por exemplo, dado o identificador `HTTPSFTP`,
-o leitor não consegue saber se ele se refere a `HTTPS` `FTP` ou a `HTTP` `SFTP`.
-Para evitar isso,
-escreva a maioria das siglas e abreviações com maiúscula inicial, como palavras comuns.
-Esse identificador seria `HttpsFtp` se se referisse ao primeiro caso,
-ou `HttpSftp` para o segundo.
+Capitalized acronyms can be hard to read,
+and multiple adjacent acronyms can lead to ambiguous names.
+For example, given an identifier `HTTPSFTP`,
+the reader can't tell if it refers to `HTTPS` `FTP` or `HTTP` `SFTP`.
+To avoid this,
+capitalize most acronyms and abbreviations like regular words.
+This identifier would be `HttpsFtp` if referring to the former
+or `HttpSftp` for the latter.
 
-Siglas e abreviações de duas letras são a exceção.
-Se as duas letras são maiúsculas em inglês,
-elas devem continuar maiúsculas quando usadas em um identificador.
-Caso contrário, escreva como uma palavra.
+Two-letter abbreviations and acronyms are the exception.
+If both letters are capitalized in English,
+then they should both stay capitalized when used in an identifier.
+Otherwise, capitalize it like a word.
 
 ```dart tag=good
 // Longer than two letters, so always like a word:
@@ -273,8 +274,8 @@ ST // "street"
 RD // "road"
 ```
 
-Quando qualquer forma de abreviação vem no início de um identificador `lowerCamelCase`,
-a abreviação deve ficar toda em minúsculas:
+When any form of abbreviation comes at the beginning
+of a `lowerCamelCase` identifier, the abbreviation should be all lowercase:
 
 ```dart
 var httpConnection = connect();
@@ -282,14 +283,14 @@ var tvSet = Television();
 var mrRogers = 'hello, neighbor';
 ```
 
-<a id="prefer-using-_-__-etc-for-unused-callback-parameters" aria-hidden="true"></a>
+<FragmentTarget id="prefer-using-_-__-etc-for-unused-callback-parameters" />
 
-### PREFIRA usar curingas para parâmetros de callback não usados {:#prefer-using-wildcards-for-unused-callback-parameters}
+### PREFER using wildcards for unused callback parameters
 
-Às vezes a assinatura de tipo de uma função de callback exige um parâmetro,
-mas a implementação do callback não *usa* esse parâmetro.
-Nesse caso, é idiomático nomear o parâmetro não usado como `_`,
-o que declara uma [variável curinga][wildcards] que não faz vínculo.
+Sometimes the type signature of a callback function requires a parameter,
+but the callback implementation doesn't _use_ the parameter.
+In this case, it's idiomatic to name the unused parameter `_`,
+which declares a [wildcard variable][wildcards] that is non-binding.
 
 <?code-excerpt "style_good.dart (unused-callback-param)"?>
 ```dart tag=good
@@ -298,8 +299,8 @@ futureOfVoid.then((_) {
 });
 ```
 
-Como variáveis curinga não fazem vínculo,
-você pode nomear vários parâmetros não usados como `_`.
+Because wildcard variables are non-binding,
+you can name multiple unused parameters `_`.
 
 <?code-excerpt "style_good.dart (unused-callback-params-multiple)"?>
 ```dart tag=good
@@ -308,24 +309,24 @@ você pode nomear vários parâmetros não usados como `_`.
 });
 ```
 
-Esta diretriz vale apenas para funções que são, ao mesmo tempo, *anônimas e locais*.
-Essas funções geralmente são usadas imediatamente em um contexto em que
-fica claro o que o parâmetro não usado representa.
-Em contraste, funções de nível superior e declarações de método não têm esse contexto,
-então seus parâmetros devem ser nomeados para que fique claro para que serve cada um,
-mesmo que não sejam usados.
+This guideline is only for functions that are both *anonymous and local*.
+These functions are usually used immediately in a context where it's
+clear what the unused parameter represents.
+In contrast, top-level functions and method declarations don't have that context,
+so their parameters must be named so that it's clear what each parameter is for,
+even if it isn't used.
 
 :::version-note
-Declarar [variáveis curinga][wildcards] que não fazem vínculo exige
-uma [versão da linguagem][language version] de pelo menos 3.7.
+Declaring non-binding [wildcard variables][wildcards] requires
+a [language version][] of at least 3.7.
 
-Em versões anteriores da linguagem, use underscores adicionais para
-contornar colisões de nome, como `__` e `___`.
-Para impedir o uso deles e simplificar a migração para curingas depois,
-ative a regra [`no_wildcard_variable_uses`][].
+In earlier language versions, use additional underscores to
+work around name collisions, such as `__` and `___`.
+To enforce not using them and simplify the migration to wildcards later on,
+enable the [`no_wildcard_variable_uses`][] lint.
 
-Para ajudar a migrar dessa convenção para variáveis curinga,
-ative a regra [`unnecessary_underscores`][].
+To help migrate from this convention to wildcard variables,
+enable the [`unnecessary_underscores`][] lint.
 :::
 
 [wildcards]: /language/variables#wildcard-variables
@@ -333,24 +334,25 @@ ative a regra [`unnecessary_underscores`][].
 [`no_wildcard_variable_uses`]: /tools/linter-rules/no_wildcard_variable_uses
 [`unnecessary_underscores`]: /tools/linter-rules/unnecessary_underscores
 
-### NÃO use underscore inicial em identificadores que não são privados {:#dont-use-a-leading-underscore-for-identifiers-that-arent-private}
+### DON'T use a leading underscore for identifiers that aren't private
 
-O Dart usa um underscore inicial em um identificador para marcar membros e declarações
-de nível superior como privados. Isso ensina os usuários a associar um underscore inicial
-a um desses tipos de declaração. Eles veem "_" e pensam "privado".
+Dart uses a leading underscore in an identifier to mark members and top-level
+declarations as private. This trains users to associate a leading underscore
+with one of those kinds of declarations. They see "_" and think "private".
 
-Não existe o conceito de "privado" para variáveis locais, parâmetros, funções locais
-ou prefixos de biblioteca. Quando um desses tem um nome que começa com underscore, ele envia
-um sinal confuso para o leitor. Para evitar isso, não use underscores iniciais nesses nomes.
+There is no concept of "private" for local variables, parameters, local
+functions, or library prefixes. When one of those has a name that starts with an
+underscore, it sends a confusing signal to the reader. To avoid that, don't use
+leading underscores in those names.
 
 
-### NÃO use letras de prefixo {:#dont-use-prefix-letters}
+### DON'T use prefix letters
 
-A [notação húngara](https://en.wikipedia.org/wiki/Hungarian_notation) e
-outros esquemas surgiram na época do BCPL, quando o compilador não fazia muito para
-ajudar você a entender seu código. Como o Dart consegue informar o tipo, o escopo,
-a mutabilidade e outras propriedades das suas declarações, não há motivo para
-codificar essas propriedades nos nomes dos identificadores.
+[Hungarian notation](https://en.wikipedia.org/wiki/Hungarian_notation) and
+other schemes arose in the time of BCPL, when the compiler didn't do much to
+help you understand your code. Because Dart can tell you the type, scope,
+mutability, and other properties of your declarations, there's no reason to
+encode those properties in identifier names.
 
 ```dart tag=good
 defaultTimeout
@@ -360,16 +362,16 @@ defaultTimeout
 kDefaultTimeout
 ```
 
-### NÃO nomeie bibliotecas explicitamente {:#dont-explicitly-name-libraries}
+### DON'T explicitly name libraries
 
-Acrescentar um nome à diretiva `library` é tecnicamente possível,
-mas é um recurso legado e desencorajado.
+Appending a name to the `library` directive is technically possible,
+but is a legacy feature and discouraged. 
 
-O Dart gera uma tag única para cada biblioteca
-com base no seu caminho e nome de arquivo.
-Nomear bibliotecas substitui essa URI gerada.
-Sem a URI, fica mais difícil para as ferramentas encontrarem
-o arquivo principal da biblioteca em questão.
+Dart generates a unique tag for each library
+based on its path and filename.
+Naming libraries overrides this generated URI.
+Without the URI, it can be harder for tools to find
+the main library file in question. 
 
 <?code-excerpt "usage_bad.dart (library-dir)"?>
 ```dart tag=bad
@@ -383,16 +385,16 @@ library my_library;
 library;
 ```
 
-## Ordenação {:#ordering}
+## Ordering
 
-Para manter o cabeçalho do seu arquivo organizado, temos uma ordem prescrita em que
-as diretivas devem aparecer. Cada "seção" deve ser separada por uma linha em branco.
+To keep the preamble of your file tidy, we have a prescribed order that
+directives should appear in. Each "section" should be separated by a blank line.
 
-Uma única regra do linter cuida de todas as diretrizes de ordenação:
+A single linter rule handles all the ordering guidelines:
 [directives_ordering.](/tools/linter-rules/directives_ordering)
 
 
-### FAÇA colocar imports `dart:` antes dos outros imports {:#do-place-dart-imports-before-other-imports}
+### DO place `dart:` imports before other imports
 
 {% render 'linter-rule-mention.md', rules:'directives_ordering' %}
 
@@ -406,7 +408,7 @@ import 'package:foo/foo.dart';
 ```
 
 
-### FAÇA colocar imports `package:` antes dos imports relativos {:#do-place-package-imports-before-relative-imports}
+### DO place `package:` imports before relative imports
 
 {% render 'linter-rule-mention.md', rules:'directives_ordering' %}
 
@@ -419,7 +421,7 @@ import 'util.dart';
 ```
 
 
-### FAÇA especificar exports em uma seção separada, depois de todos os imports {:#do-specify-exports-in-a-separate-section-after-all-imports}
+### DO specify exports in a separate section after all imports
 
 {% render 'linter-rule-mention.md', rules:'directives_ordering' %}
 
@@ -439,7 +441,7 @@ import 'src/foo_bar.dart';
 ```
 
 
-### FAÇA ordenar as seções em ordem alfabética {:#do-sort-sections-alphabetically}
+### DO sort sections alphabetically
 
 {% render 'linter-rule-mention.md', rules:'directives_ordering' %}
 
@@ -462,78 +464,80 @@ import 'foo.dart';
 ```
 
 
-## Formatação {:#formatting}
+## Formatting
 
-Como muitas linguagens, o Dart ignora espaços em branco. No entanto, *as pessoas* não ignoram.
-Ter um estilo consistente de espaçamento ajuda a garantir que os leitores humanos vejam o código
-da mesma forma que o compilador.
+Like many languages, Dart ignores whitespace. However, *humans* don't. Having a
+consistent whitespace style helps ensure that human readers see code the same
+way the compiler does.
 
 
-### FAÇA formatar seu código usando `dart format` {:#do-format-your-code-using-dart-format}
+### DO format your code using `dart format`
 
-Formatar é um trabalho tedioso e especialmente demorado durante
-refatorações. Felizmente, você não precisa se preocupar com isso. Fornecemos um formatador de código
-automatizado sofisticado chamado [`dart format`][] que faz isso por você. As regras oficiais de
-espaçamento do Dart são
-*o que quer que o `dart format` produza*. A [FAQ do formatador][formatter FAQ] pode dar mais
-detalhes sobre as escolhas de estilo que ele impõe.
+Formatting is tedious work and is particularly time-consuming during
+refactoring. Fortunately, you don't have to worry about it. We provide a
+sophisticated automated code formatter called [`dart format`][] that does it for
+you. The official whitespace-handling rules for Dart are
+*whatever `dart format` produces*. The [formatter FAQ][] can provide more insight
+into the style choices it enforces.
 
-As demais diretrizes de formatação são para as poucas coisas que o `dart format` não consegue
-corrigir para você.
+The remaining formatting guidelines are for the few things `dart format` cannot
+fix for you.  
 
 [`dart format`]: /tools/dart-format
 [formatter FAQ]: {{site.repo.dart.org}}/dart_style/wiki/FAQ
 
-### CONSIDERE mudar seu código para torná-lo mais amigável ao formatador {:#consider-changing-your-code-to-make-it-more-formatter-friendly}
+### CONSIDER changing your code to make it more formatter-friendly
 
-O formatador faz o melhor que pode com o código que você entrega, mas
-não consegue fazer milagres. Se o seu código tem identificadores especialmente longos, expressões
-muito aninhadas, uma mistura de diferentes tipos de operadores etc., a saída formatada
-pode continuar difícil de ler.
+The formatter does the best it can with whatever code you throw at it, but it
+can't work miracles. If your code has particularly long identifiers, deeply
+nested expressions, a mixture of different kinds of operators, etc. the
+formatted output may still be hard to read.
 
-Quando isso acontecer, reorganize ou simplifique seu código. Considere encurtar um nome de variável
-local ou extrair uma expressão para uma nova variável local. Em outras
-palavras, faça os mesmos tipos de modificação que faria se estivesse formatando o código
-à mão e tentando torná-lo mais legível. Pense no `dart format` como uma parceria em que vocês
-trabalham juntos, às vezes de forma iterativa,
-para produzir código bonito.
+When that happens, reorganize or simplify your code. Consider shortening a local
+variable name or hoisting out an expression into a new local variable. In other
+words, make the same kinds of modifications that you'd make if you were
+formatting the code by hand and trying to make it more readable. Think of
+`dart format` as a partnership where you work together, sometimes iteratively, 
+to produce beautiful code.
 
-<a id="avoid-lines-longer-than-80-characters"></a>
-### PREFIRA linhas com 80 caracteres ou menos {:#prefer-lines-80-characters-or-fewer}
+<FragmentTarget id="avoid-lines-longer-than-80-characters" />
+
+### PREFER lines 80 characters or fewer
 
 {% render 'linter-rule-mention.md', rules:'lines_longer_than_80_chars' %}
 
-Estudos de legibilidade mostram que linhas longas de texto são mais difíceis de ler, porque o seu
-olho precisa percorrer uma distância maior ao voltar para o início da linha seguinte. É por isso que
-jornais e revistas usam várias colunas de texto.
+Readability studies show that long lines of text are harder to read because your
+eye has to travel farther when moving to the beginning of the next line. This is
+why newspapers and magazines use multiple columns of text.
 
-Se você realmente sente que precisa de linhas com mais de 80 caracteres, nossa
-experiência mostra que seu código provavelmente está verboso demais e poderia ser um pouco mais
-compacto. O principal culpado costuma ser `VeryLongCamelCaseClassNames`. Pergunte
-a si mesmo: "Cada palavra desse nome de tipo me diz algo essencial ou evita uma colisão de nomes?"
-Se não, considere omiti-la.
+If you really find yourself wanting lines longer than 80 characters, our
+experience is that your code is likely too verbose and could be a little more
+compact. The main offender is usually `VeryLongCamelCaseClassNames`. Ask
+yourself, "Does each word in that type name tell me something critical or
+prevent a name collision?" If not, consider omitting it.
 
-Observe que o `dart format` usa 80 caracteres ou menos por padrão, embora você possa
-[configurar][configure] esse padrão.
-Ele não quebra literais de string longos para caber em 80 colunas,
-então você precisa fazer isso manualmente.
+Note that `dart format` defaults to 80 characters or fewer, though you can
+[configure][] the default. 
+It does not split long string literals to fit in 80 columns, 
+so you have to do that manually.
 
-**Exceção:** quando uma URI ou caminho de arquivo aparece em um comentário ou string (geralmente em
-um import ou export), ele pode permanecer inteiro mesmo que faça a linha passar de
-80 caracteres. Isso facilita buscar o caminho nos arquivos-fonte.
+**Exception:** When a URI or file path occurs in a comment or string (usually in
+an import or export), it may remain whole even if it causes the line to go over
+80 characters. This makes it easier to search source files for a path.
 
-**Exceção:** strings multilinha podem conter linhas com mais de 80 caracteres,
-porque as quebras de linha são significativas dentro da string, e dividi-las em linhas
-menores pode alterar o programa.
+**Exception:** Multi-line strings can contain lines longer than 80 characters
+because newlines are significant inside the string and splitting the lines into
+shorter ones can alter the program.
 
 [configure]: /tools/dart-format#page-width
 
-<a id="do-use-curly-braces-for-all-flow-control-structures"></a>
-### FAÇA usar chaves em todas as estruturas de controle de fluxo {:#do-use-curly-braces-for-all-flow-control-statements}
+<FragmentTarget id="do-use-curly-braces-for-all-flow-control-structures" />
+
+### DO use curly braces for all flow control statements
 
 {% render 'linter-rule-mention.md', rules:'curly_braces_in_flow_control_structures' %}
 
-Isso evita o problema do [*else* pendente][dangling else].
+Doing so avoids the [dangling else][] problem.
 
 [dangling else]: https://en.wikipedia.org/wiki/Dangling_else
 
@@ -546,15 +550,15 @@ if (isWeekDay) {
 }
 ```
 
-**Exceção:** quando você tem um `if` sem cláusula `else` e
-a instrução `if` inteira cabe em uma linha, você pode omitir as chaves, se preferir:
+**Exception:** When you have an `if` statement with no `else` clause and the
+whole `if` statement fits on one line, you can omit the braces if you prefer:
 
 <?code-excerpt "style_good.dart (one-line-if)"?>
 ```dart tag=good
 if (arg == null) return defaultValue;
 ```
 
-Se o corpo quebrar para a linha seguinte, porém, use chaves:
+If the body wraps to the next line, though, use braces:
 
 <?code-excerpt "style_good.dart (one-line-if-wrap)"?>
 ```dart tag=good

@@ -1,8 +1,7 @@
 ---
-ia-translate: true
-title: O sistema de tipos do Dart
-shortTitle: Sistema de tipos
-description: Por que e como escrever código Dart sound.
+title: The Dart type system
+shortTitle: Type system
+description: Why and how to write sound Dart code.
 prevpage:
   url: /language/typedefs
   title: Typedefs
@@ -13,22 +12,22 @@ nextpage:
 <?code-excerpt replace="/ *\/\/\s+ignore_for_file:[^\n]+\n//g; /([A-Z]\w*)\d\b/$1/g; /\b(main)\d\b/$1/g; /(^|\n) *\/\/\s+ignore:[^\n]+\n/$1/g; /(\n[^\n]+) *\/\/\s+ignore:[^\n]+\n/$1\n/g"?>
 <?code-excerpt path-base="type_system"?>
 
-A linguagem Dart é type safe: ela usa uma combinação de verificação estática de tipos e
-[verificações em tempo de execução](#runtime-checks) para
-garantir que o valor de uma variável sempre corresponda ao tipo estático da variável,
-algo às vezes chamado de tipagem sound.
-Embora os _tipos_ sejam obrigatórios, as _anotações_ de tipo são opcionais
-por causa da [inferência de tipos](#type-inference).
+The Dart language is type safe: it uses a combination of static type checking
+and [runtime checks](#runtime-checks) to
+ensure that a variable's value always matches the variable's static type,
+sometimes referred to as sound typing.
+Although _types_ are mandatory, type _annotations_ are optional
+because of [type inference](#type-inference).
 
-Um dos benefícios da verificação estática de tipos é a capacidade de encontrar bugs
-em tempo de compilação usando o [analisador estático][analysis] do Dart.
+One benefit of static type checking is the ability to find bugs
+at compile time using Dart's [static analyzer.][analysis]
 
-Você pode corrigir a maioria dos erros de análise estática adicionando anotações de tipo a
-classes genéricas. As classes genéricas mais comuns são os tipos de coleção
-`List<T>` e `Map<K,V>`.
+You can fix most static analysis errors by adding type annotations to generic
+classes. The most common generic classes are the collection types
+`List<T>` and `Map<K,V>`.
 
-Por exemplo, no código a seguir a função `printInts()` imprime uma lista de inteiros,
-e `main()` cria uma lista e a passa para `printInts()`.
+For example, in the following code the `printInts()` function prints an integer list,
+and `main()` creates a list and passes it to `printInts()`.
 
 <?code-excerpt "lib/strong_analysis.dart (opening-example)" replace="/list(?=\))/[!$&!]/g"?>
 ```dart tag=fails-sa
@@ -42,26 +41,26 @@ void main() {
 }
 ```
 
-O código anterior resulta em um erro de tipo em `list` (destacado
-acima) na chamada de `printInts(list)`:
+The preceding code results in a type error on `list` (highlighted
+above) at the call of `printInts(list)`:
 
 <?code-excerpt "analyzer-results-stable.txt" retain="/strong_analysis.*List.*argument_type_not_assignable/" replace="/-(.*?):(.*?):(.*?)-/-/g; /. • (lib|test)\/\w+\.dart:\d+:\d+//g"?>
 ```plaintext
 error - The argument type 'List<dynamic>' can't be assigned to the parameter type 'List<int>'. - argument_type_not_assignable
 ```
 
-O erro destaca uma conversão implícita não sound de `List<dynamic>` para `List<int>`.
-A variável `list` tem o tipo estático `List<dynamic>`. Isso acontece porque a
-declaração de inicialização `var list = []` não fornece ao analisador
-informação suficiente para inferir um argumento de tipo mais específico que `dynamic`.
-A função `printInts()` espera um parâmetro do tipo `List<int>`,
-o que causa uma incompatibilidade de tipos.
+The error highlights an unsound implicit cast from `List<dynamic>` to `List<int>`.
+The `list` variable has static type `List<dynamic>`. This is because the
+initializing declaration `var list = []` doesn't provide the analyzer with
+enough information for it to infer a type argument more specific than `dynamic`.
+The `printInts()` function expects a parameter of type `List<int>`,
+causing a mismatch of types.
 
-Ao adicionar uma anotação de tipo (`<int>`) na criação da lista
-(destacada abaixo), o analisador reclama que
-um argumento string não pode ser atribuído a um parâmetro `int`.
-Remover as aspas em `list.add('2')` resulta em código
-que passa na análise estática e roda sem erros ou avisos.
+When adding a type annotation (`<int>`) on creation of the list
+(highlighted below) the analyzer complains that
+a string argument can't be assigned to an `int` parameter. 
+Removing the quotes in `list.add('2')` results in code
+that passes static analysis and runs with no errors or warnings.
 
 <?code-excerpt "test/strong_test.dart (opening-example)" replace="/<int.(?=\[)|2/[!$&!]/g"?>
 ```dart tag=passes-sa
@@ -75,67 +74,68 @@ void main() {
 }
 ```
 
-[Experimente no DartPad]({{site.dartpad}}/?id=25074a51a00c71b4b000f33b688dedd0).
+[Try it in DartPad]({{site.dartpad}}/?id=25074a51a00c71b4b000f33b688dedd0).
 
-## O que é soundness? {:#what-is-soundness}
+## What is soundness?
 
-*Soundness* trata de garantir que seu programa não consiga chegar a certos estados
-inválidos. Um *sistema de tipos* sound significa que você nunca pode chegar a um
-estado em que uma expressão avalia para um valor que não corresponde ao
-tipo estático da expressão. Por exemplo, se o tipo estático de uma expressão for
-`String`, em tempo de execução você tem a garantia de obter apenas uma string
-quando avaliá-la.
+*Soundness* is about ensuring your program can't get into certain
+invalid states. A sound *type system* means you can never get into
+a state where an expression evaluates to a value that doesn't match
+the expression's static type. For example, if an expression's static
+type is `String`, at runtime you are guaranteed to only get a string
+when you evaluate it.
 
-O sistema de tipos do Dart, assim como os sistemas de tipos de Java e C#, é sound. Ele
-garante essa soundness usando uma combinação de verificação estática
-(erros em tempo de compilação) e verificações em tempo de execução. Por exemplo, atribuir uma `String`
-a um `int` é um erro em tempo de compilação. Converter um objeto para `String`
-usando `as String` falha com um erro em tempo de execução se o objeto não for uma `String`.
-
-
-## Os benefícios da soundness {:#the-benefits-of-soundness}
-
-Um sistema de tipos sound tem vários benefícios:
-
-* Revelar bugs relacionados a tipos em tempo de compilação.<br>
-  Um sistema de tipos sound força o código a ser inequívoco sobre seus tipos,
-  então bugs relacionados a tipos que seriam difíceis de encontrar em tempo de execução
-  são revelados em tempo de compilação.
-
-* Código mais legível.<br>
-  O código é mais fácil de ler porque você pode confiar que um valor realmente tem
-  o tipo especificado. Em Dart sound, os tipos não mentem.
-
-* Código mais fácil de manter.<br>
-  Com um sistema de tipos sound, quando você muda um trecho de código, o
-  sistema de tipos pode avisar sobre os outros trechos
-  de código que acabaram de quebrar.
-
-* Melhor compilação antecipada (AOT).<br>
-  Embora a compilação AOT seja possível sem tipos, o código
-  gerado é bem menos eficiente.
+Dart's type system, like the type systems in Java and C#, is sound. It
+enforces that soundness using a combination of static checking
+(compile-time errors) and runtime checks. For example, assigning a `String`
+to `int` is a compile-time error. Casting an object to a `String` using
+`as String` fails with a runtime error if the object isn't a `String`.
 
 
-## Dicas para passar na análise estática {:#tips-for-passing-static-analysis}
+## The benefits of soundness
 
-A maioria das regras para tipos estáticos é fácil de entender.
-Aqui estão algumas das regras menos óbvias:
+A sound type system has several benefits:
 
-* Use tipos de retorno sound ao sobrescrever métodos.
-* Use tipos de parâmetro sound ao sobrescrever métodos.
-* Não use uma lista dinâmica como se fosse uma lista tipada.
+* Revealing type-related bugs at compile time.<br>
+  A sound type system forces code to be unambiguous about its types,
+  so type-related bugs that might be tricky to find at runtime are
+  revealed at compile time.
 
-Vamos ver essas regras em detalhe, com exemplos que usam a
-seguinte hierarquia de tipos:
+* More readable code.<br>
+  Code is easier to read because you can rely on a value actually having
+  the specified type. In sound Dart, types can't lie.
+
+* More maintainable code.<br>
+  With a sound type system, when you change one piece of code, the
+  type system can warn you about the other pieces
+  of code that just broke.
+
+* Better ahead of time (AOT) compilation.<br>
+  While AOT compilation is possible without types, the generated
+  code is much less efficient.
+
+
+## Tips for passing static analysis
+
+Most of the rules for static types are easy to understand.
+Here are some of the less obvious rules:
+
+* Use sound return types when overriding methods.
+* Use sound parameter types when overriding methods.
+* Don't use a dynamic list as a typed list.
+
+Let's see these rules in detail, with examples that use the following
+type hierarchy:
 
 <img src="/assets/img/language/type-hierarchy.png" class="diagram-wrap" alt="a hierarchy of animals where the supertype is Animal and the subtypes are Alligator, Cat, and HoneyBadger. Cat has the subtypes of Lion and MaineCoon">
 
-<a name="use-proper-return-types"></a>
-### Use tipos de retorno sound ao sobrescrever métodos {:#use-sound-return-types-when-overriding-methods}
+<FragmentTarget id="use-proper-return-types" />
 
-O tipo de retorno de um método em uma subclasse deve ser o mesmo tipo ou um
-subtipo do tipo de retorno do método na superclasse.
-Considere o método getter na classe `Animal`:
+### Use sound return types when overriding methods
+
+The return type of a method in a subclass must be the same type or a
+subtype of the return type of the method in the superclass. 
+Consider the getter method in the `Animal` class:
 
 <?code-excerpt "lib/animal.dart (Animal)" replace="/Animal get.*/[!$&!]/g"?>
 ```dart
@@ -147,9 +147,9 @@ class Animal {
 }
 ```
 
-O método getter `parent` retorna um `Animal`. Na subclasse `HoneyBadger`,
-você pode substituir o tipo de retorno do getter por `HoneyBadger`
-(ou qualquer outro subtipo de `Animal`), mas um tipo não relacionado não é permitido.
+The `parent` getter method returns an `Animal`. In the `HoneyBadger` subclass,
+you can replace the getter's return type with `HoneyBadger` 
+(or any other subtype of `Animal`), but an unrelated type is not allowed.
 
 <?code-excerpt "lib/animal.dart (HoneyBadger)" replace="/(\w+)(?= get)/[!$&!]/g"?>
 ```dart tag=passes-sa
@@ -177,20 +177,21 @@ class HoneyBadger extends Animal {
 }
 ```
 
-<a name="use-proper-param-types"></a>
-### Use tipos de parâmetro sound ao sobrescrever métodos {:#use-sound-parameter-types-when-overriding-methods}
+<FragmentTarget id="use-proper-param-types" />
 
-O parâmetro de um método sobrescrito deve ter o mesmo tipo
-ou um supertipo do parâmetro correspondente na superclasse.
-Não "restrinja" o tipo do parâmetro substituindo-o por um
-subtipo do parâmetro original.
+### Use sound parameter types when overriding methods
+
+The parameter of an overridden method must have either the same type
+or a supertype of the corresponding parameter in the superclass.
+Don't "tighten" the parameter type by replacing the type with a
+subtype of the original parameter.
 
 :::note
-Se você tiver um motivo válido para usar um subtipo, pode usar a
-[keyword `covariant`](/language/type-system#covariant-keyword).
+If you have a valid reason to use a subtype, you can use the
+[`covariant` keyword](/language/type-system#covariant-keyword).
 :::
 
-Considere o método `chase(Animal)` da classe `Animal`:
+Consider the `chase(Animal)` method for the `Animal` class:
 
 <?code-excerpt "lib/animal.dart (Animal)" replace="/void chase.*/[!$&!]/g"?>
 ```dart
@@ -202,8 +203,8 @@ class Animal {
 }
 ```
 
-O método `chase()` recebe um `Animal`. Um `HoneyBadger` persegue qualquer coisa.
-É aceitável sobrescrever o método `chase()` para receber qualquer coisa (`Object`).
+The `chase()` method takes an `Animal`. A `HoneyBadger` chases anything.
+It's OK to override the `chase()` method to take anything (`Object`).
 
 <?code-excerpt "lib/animal.dart (chase-Object)" replace="/Object/[!$&!]/g"?>
 ```dart tag=passes-sa
@@ -218,8 +219,8 @@ class HoneyBadger extends Animal {
 }
 ```
 
-O código a seguir restringe o parâmetro do método `chase()`
-de `Animal` para `Mouse`, uma subclasse de `Animal`.
+The following code tightens the parameter on the `chase()` method
+from `Animal` to `Mouse`, a subclass of `Animal`.
 
 <?code-excerpt "lib/incorrect_animal.dart (chase-mouse)" replace="/Mouse/[!$&!]/g"?>
 ```dart tag=fails-sa
@@ -235,8 +236,8 @@ class Cat extends Animal {
 }
 ```
 
-Esse código não é type safe, porque seria possível definir
-um gato e mandá-lo atrás de um crocodilo:
+This code is not type safe because it would then be possible to define
+a cat and send it after an alligator:
 
 <?code-excerpt "lib/incorrect_animal.dart (would-not-be-type-safe)" replace="/Alligator/[!$&!]/g"?>
 ```dart
@@ -244,16 +245,16 @@ Animal a = Cat();
 a.chase([!Alligator!]()); // Not type safe or feline safe.
 ```
 
-### Não use uma lista dinâmica como lista tipada {:#dont-use-a-dynamic-list-as-a-typed-list}
+### Don't use a dynamic list as a typed list
 
-Uma lista `dynamic` é útil quando você quer uma lista com
-coisas de tipos diferentes. No entanto, você não pode usar uma
-lista `dynamic` como se fosse uma lista tipada.
+A `dynamic` list is good when you want to have a list with
+different kinds of things in it. However, you can't use a
+`dynamic` list as a typed list.
 
-Essa regra também se aplica a instâncias de tipos genéricos.
+This rule also applies to instances of generic types.
 
-O código a seguir cria uma lista `dynamic` de `Dog` e a atribui a
-uma lista do tipo `Cat`, o que gera um erro durante a análise estática.
+The following code creates a `dynamic` list of `Dog`, and assigns it to
+a list of type `Cat`, which generates an error during static analysis.
 
 <?code-excerpt "lib/incorrect_animal.dart (invalid-dynamic-list)" replace="/(<dynamic\x3E)(.*?)Error/[!$1!]$2Error/g"?>
 ```dart tag=fails-sa
@@ -263,13 +264,13 @@ void main() {
 }
 ```
 
-## Verificações em tempo de execução {:#runtime-checks}
+## Runtime checks
 
-Verificações em tempo de execução lidam com problemas de type safety
-que não podem ser detectados em tempo de compilação.
+Runtime checks deal with type safety issues
+that can't be detected at compile time.
 
-Por exemplo, o código a seguir lança uma exceção em tempo de execução
-porque é um erro converter uma lista de cachorros em uma lista de gatos:
+For example, the following code throws an exception at runtime
+because it's an error to cast a list of dogs to a list of cats:
 
 <?code-excerpt "test/strong_test.dart (runtime-checks)" replace="/animals as[^;]*/[!$&!]/g"?>
 ```dart tag=runtime-fail
@@ -279,12 +280,12 @@ void main() {
 }
 ```
 
-### Downcasts implícitos a partir de `dynamic` {:#implicit-downcasts-from-dynamic}
+### Implicit downcasts from `dynamic`
 
-Expressões com tipo estático `dynamic` podem ser
-convertidas implicitamente para um tipo mais específico.
-Se o tipo real não corresponder, a conversão lança um erro em tempo de execução.
-Considere o método `assumeString` a seguir:
+Expressions with a static type of `dynamic` can be
+implicitly cast to a more specific type.
+If the actual type doesn't match, the cast throws an error at run time.
+Consider the following `assumeString` method:
 
 <?code-excerpt "lib/strong_analysis.dart (downcast-check)" replace="/string = object/[!$&!]/g"?>
 ```dart tag=passes-sa
@@ -294,9 +295,9 @@ int assumeString(dynamic object) {
 }
 ```
 
-Neste exemplo, se `object` for uma `String`, a conversão funciona.
-Se não for um subtipo de `String`, como um `int`,
-um `TypeError` é lançado:
+In this example, if `object` is a `String`, the cast succeeds.
+If it's not a subtype of `String`, such as `int`,
+a `TypeError` is thrown:
 
 <?code-excerpt "lib/strong_analysis.dart (fail-downcast-check)" replace="/1/[!$&!]/g"?>
 ```dart tag=runtime-fail
@@ -304,8 +305,8 @@ final length = assumeString([!1!]);
 ```
 
 :::tip
-Para evitar downcasts implícitos a partir de `dynamic` e esse problema,
-considere habilitar o modo _strict casts_ do analisador.
+To prevent implicit downcasts from `dynamic` and avoid this issue,
+consider enabling the analyzer's _strict casts_ mode.
 
 ```yaml title="analysis_options.yaml" highlightLines=3
 analyzer:
@@ -313,65 +314,65 @@ analyzer:
     strict-casts: true
 ```
 
-Para saber mais sobre como personalizar o comportamento do analisador,
-confira [Personalizando a análise estática](/tools/analysis).
+To learn more about customizing the analyzer's behavior,
+check out [Customizing static analysis](/tools/analysis).
 :::
 
-## Inferência de tipos {:#type-inference}
+## Type inference
 
-O analisador consegue inferir tipos de campos, métodos, variáveis locais
-e a maioria dos argumentos de tipo genéricos.
-Quando o analisador não tem informação suficiente para inferir
-um tipo específico, ele usa o tipo `dynamic`.
+The analyzer can infer types for fields, methods, local variables,
+and most generic type arguments.
+When the analyzer doesn't have enough information to infer
+a specific type, it uses the `dynamic` type.
 
-Aqui está um exemplo de como a inferência de tipos funciona com genéricos.
-Neste exemplo, uma variável chamada `arguments` guarda um map que
-associa chaves string a valores de vários tipos.
+Here's an example of how type inference works with generics.
+In this example, a variable named `arguments` holds a map that
+pairs string keys with values of various types.
 
-Se você tipar a variável explicitamente, pode escrever isto:
+If you explicitly type the variable, you might write this:
 
 <?code-excerpt "lib/strong_analysis.dart (type-inference-1-orig)" replace="/Map<String, Object\?\x3E/[!$&!]/g"?>
 ```dart
 [!Map<String, Object?>!] arguments = {'argA': 'hello', 'argB': 42};
 ```
 
-Alternativamente, você pode usar `var` ou `final` e deixar o Dart inferir o tipo:
+Alternatively, you can use `var` or `final` and let Dart infer the type:
 
 <?code-excerpt "lib/strong_analysis.dart (type-inference-1)" replace="/var/[!$&!]/g"?>
 ```dart
 [!var!] arguments = {'argA': 'hello', 'argB': 42}; // Map<String, Object>
 ```
 
-O literal de map infere seu tipo a partir das entradas,
-e então a variável infere seu tipo a partir do tipo do literal de map.
-Neste map, as chaves são ambas strings, mas os valores têm
-tipos diferentes (`String` e `int`, cujo limite superior é `Object`).
-Então o literal de map tem o tipo `Map<String, Object>`,
-e a variável `arguments` também.
+The map literal infers its type from its entries,
+and then the variable infers its type from the map literal's type.
+In this map, the keys are both strings, but the values have different
+types (`String` and `int`, which have the upper bound `Object`).
+So the map literal has the type `Map<String, Object>`,
+and so does the `arguments` variable.
 
 
-### Inferência de campos e métodos {:#field-and-method-inference}
+### Field and method inference
 
-Um campo ou método sem tipo especificado que sobrescreve
-um campo ou método da superclasse herda o tipo do método
-ou campo da superclasse.
+A field or method that has no specified type and that overrides
+a field or method from the superclass, inherits the type of the
+superclass method or field.
 
-Um campo que não tem tipo declarado nem herdado, mas que é declarado
-com um valor inicial, recebe um tipo inferido com base nesse valor inicial.
+A field that does not have a declared or inherited type but that is declared
+with an initial value, gets an inferred type based on the initial value.
 
-### Inferência de campos estáticos {:#static-field-inference}
+### Static field inference
 
-Campos e variáveis estáticos recebem seus tipos inferidos a partir do
-inicializador. Observe que a inferência falha se encontrar um ciclo
-(ou seja, inferir o tipo da variável depende de conhecer
-o tipo dessa própria variável).
+Static fields and variables get their types inferred from their
+initializer. Note that inference fails if it encounters a cycle
+(that is, inferring a type for the variable depends on knowing the
+type of that variable).
 
-### Inferência de variáveis locais {:#local-variable-inference}
+### Local variable inference
 
-Os tipos de variáveis locais são inferidos a partir do inicializador, se houver.
-Atribuições posteriores não são consideradas.
-Isso pode fazer com que um tipo preciso demais seja inferido.
-Se for o caso, você pode adicionar uma anotação de tipo.
+Local variable types are inferred from their initializer, if any.
+Subsequent assignments are not taken into account.
+This might mean that too precise a type is inferred.
+If so, you can add a type annotation.
 
 <?code-excerpt "lib/strong_analysis.dart (local-var-type-inference-error)"?>
 ```dart tag=fails-sa
@@ -385,14 +386,14 @@ num y = 3; // A num can be double or int.
 y = 4.0;
 ```
 
-### Inferência de argumentos de tipo {:#type-argument-inference}
+### Type argument inference
 
-Os argumentos de tipo em chamadas de construtores e em invocações de
-[métodos genéricos](/language/generics#using-generic-methods) são inferidos com base
-na combinação de informação descendente, vinda do contexto de ocorrência,
-e informação ascendente, vinda dos argumentos do construtor ou do método genérico.
-Se a inferência não estiver fazendo o que você quer ou espera,
-você sempre pode especificar explicitamente os argumentos de tipo.
+Type arguments to constructor calls and
+[generic method](/language/generics#using-generic-methods) invocations
+are inferred based on a combination of downward information from the context
+of occurrence, and upward information from the arguments to the constructor
+or generic method. If inference is not doing what you want or expect,
+you can always explicitly specify the type arguments.
 
 <?code-excerpt "lib/strong_analysis.dart (type-arg-inference)"?>
 ```dart tag=passes-sa
@@ -406,26 +407,26 @@ var listOfDouble = [3.0];
 var ints = listOfDouble.map((x) => x.toInt());
 ```
 
-No último exemplo, `x` é inferido como `double` usando informação descendente.
-O tipo de retorno da closure é inferido como `int` usando informação ascendente.
-O Dart usa esse tipo de retorno como informação ascendente ao inferir o argumento de tipo
-do método `map()`: `<int>`.
+In the last example, `x` is inferred as `double` using downward information.
+The return type of the closure is inferred as `int` using upward information.
+Dart uses this return type as upward information when inferring the `map()`
+method's type argument: `<int>`.
 
-#### Inferência usando limites {:#inference-using-bounds}
+#### Inference using bounds
 
 :::version-note
-A inferência usando limites requer uma [versão da linguagem][language version] de pelo menos 3.7.0.
+Inference using bounds requires a [language version][] of at least 3.7.0.
 :::
 
-Com o recurso de inferência usando limites,
-o algoritmo de inferência de tipos do Dart gera restrições combinando
-as restrições existentes com os limites de tipo declarados,
-não apenas aproximações do tipo "melhor esforço".
+With the inference using bounds feature,
+Dart's type inference algorithm generates constraints by
+combining existing constraints with the declared type bounds,
+not just best-effort approximations.
 
-Isso é especialmente importante para tipos [F-bounded][],
-em que a inferência usando limites infere corretamente que, no exemplo abaixo,
-`X` pode ser vinculado a `B`.
-Sem o recurso, o argumento de tipo precisa ser especificado explicitamente: `f<B>(C())`:
+This is especially important for [F-bounded][] types,
+where inference using bounds correctly infers that, in the example below,
+`X` can be bound to `B`.
+Without the feature, the type argument must be specified explicitly: `f<B>(C())`:
 
 <?code-excerpt "lib/strong_analysis.dart (inference-using-bounds)"?>
 ```dart
@@ -448,7 +449,7 @@ void main() {
 }
 ```
 
-Aqui está um exemplo mais realista, usando tipos do dia a dia no Dart como `int` ou `num`:
+Here's a more realistic example using everyday types in Dart like `int` or `num`:
 
 <?code-excerpt "lib/bounded/instantiate_to_bound.dart (inference-using-bounds-2)"?>
 ```dart
@@ -460,12 +461,12 @@ void main() {
 }
 ```
 
-Com a inferência usando limites, o Dart consegue *desconstruir* argumentos de tipo,
-extraindo informação de tipo do limite de um parâmetro de tipo genérico.
-Isso permite que funções como `f` no exemplo a seguir preservem tanto
-o tipo específico do iterável (`List` ou `Set`) *quanto* o tipo dos elementos.
-Antes da inferência usando limites, isso não era possível
-sem perder type safety ou a informação de tipo específica.
+With inference using bounds, Dart can *deconstruct* type arguments,
+extracting type information from a generic type parameter's bound.
+This allows functions like `f` in the following example to preserve both the
+specific iterable type (`List` or `Set`) *and* the element type.
+Before inference using bounds, this wasn't possible 
+without losing type safety or specific type information.
 
 ```dart
 (X, Y) f<X extends Iterable<Y>, Y>(X x) => (x, x.first);
@@ -479,96 +480,96 @@ void main() {
 }
 ```
 
-Sem a inferência usando limites, `myInt` teria o tipo `dynamic`.
-O algoritmo anterior não detectaria a expressão incorreta
-`myInt.whatever` em tempo de compilação, e lançaria um erro em tempo de execução.
-Por outro lado, `mySet.union({})` seria um erro em tempo de compilação
-sem a inferência usando limites, porque o algoritmo anterior não conseguia
-preservar a informação de que `mySet` é um `Set`.
+Without inference using bounds, `myInt` would have the type `dynamic`.
+The previous inference algorithm wouldn't catch the incorrect expression
+`myInt.whatever` at compile time, and would instead throw at run time.
+Conversely, `mySet.union({})` would be a compile-time error
+without inference using bounds, because the previous algorithm couldn't
+preserve the information that `mySet` is a `Set`.
 
-Para mais informações sobre o algoritmo de inferência usando limites,
-leia o [documento de design][design document].
+For more information on the inference using bounds algorithm,
+read the [design document][]. 
 
 
 [F-bounded]: /language/generics/#f-bounds
 [design document]: {{site.repo.dart.lang}}/blob/main/accepted/future-releases/3009-inference-using-bounds/design-document.md#motivating-example
 
-## Substituindo tipos {:#substituting-types}
+## Substituting types
 
-Ao sobrescrever um método, você está substituindo algo de um tipo (no
-método antigo) por algo que pode ter um novo tipo (no novo método).
-De forma semelhante, ao passar um argumento para uma função,
-você está substituindo algo que tem um tipo (um parâmetro
-com tipo declarado) por algo que tem outro tipo
-(o argumento real). Quando você pode substituir algo que
-tem um tipo por algo que tem um subtipo ou um supertipo?
+When you override a method, you are replacing something of one type (in the
+old method) with something that might have a new type (in the new method).
+Similarly, when you pass an argument to a function,
+you are replacing something that has one type (a parameter
+with a declared type) with something that has another type
+(the actual argument). When can you replace something that
+has one type with something that has a subtype or a supertype?
 
-Ao substituir tipos, ajuda pensar em termos de _consumidores_
-e _produtores_. Um consumidor absorve um tipo, e um produtor gera um tipo.
+When substituting types, it helps to think in terms of _consumers_
+and _producers_. A consumer absorbs a type and a producer generates a type.
 
-**Você pode substituir o tipo de um consumidor por um supertipo, e o tipo
-de um produtor por um subtipo.**
+**You can replace a consumer's type with a supertype and a producer's
+type with a subtype.**
 
-Vejamos exemplos de atribuição de tipo simples e de atribuição com
-tipos genéricos.
+Let's look at examples of simple type assignment and assignment with
+generic types.
 
-### Atribuição de tipo simples {:#simple-type-assignment}
+### Simple type assignment
 
-Ao atribuir objetos a objetos, quando você pode substituir um tipo por um
-tipo diferente? A resposta depende de o objeto ser um consumidor
-ou um produtor.
+When assigning objects to objects, when can you replace a type with a
+different type? The answer depends on whether the object is a consumer
+or a producer.
 
-Considere a seguinte hierarquia de tipos:
+Consider the following type hierarchy:
 
 <img src="/assets/img/language/type-hierarchy.png" class="diagram-wrap" alt="a hierarchy of animals where the supertype is Animal and the subtypes are Alligator, Cat, and HoneyBadger. Cat has the subtypes of Lion and MaineCoon">
 
-Considere a seguinte atribuição simples, em que `Cat c` é um _consumidor_
-e `Cat()` é um _produtor_:
+Consider the following simple assignment where `Cat c` is a _consumer_
+and `Cat()` is a _producer_:
 
 <?code-excerpt "lib/strong_analysis.dart (Cat-Cat-ok)"?>
 ```dart
 Cat c = Cat();
 ```
 
-Em uma posição de consumo, é seguro substituir algo que consome um
-tipo específico (`Cat`) por algo que consome qualquer coisa (`Animal`),
-então substituir `Cat c` por `Animal c` é permitido, porque `Animal` é
-um supertipo de `Cat`.
+In a consuming position, it's safe to replace something that consumes a
+specific type (`Cat`) with something that consumes anything (`Animal`),
+so replacing `Cat c` with `Animal c` is allowed, because `Animal` is
+a supertype of `Cat`.
 
 <?code-excerpt "lib/strong_analysis.dart (Animal-Cat-ok)"?>
 ```dart tag=passes-sa
 Animal c = Cat();
 ```
 
-Mas substituir `Cat c` por `MaineCoon c` quebra a type safety,
-porque a superclasse pode fornecer um tipo `Cat` com comportamentos diferentes,
-como `Lion`:
+But replacing `Cat c` with `MaineCoon c` breaks type safety,
+because the superclass might provide a type of `Cat` with different behaviors,
+such as `Lion`:
 
 <?code-excerpt "lib/strong_analysis.dart (MaineCoon-Cat-err)"?>
 ```dart tag=fails-sa
 MaineCoon c = Cat();
 ```
 
-Em uma posição de produção, é seguro substituir algo que produz um
-tipo (`Cat`) por um tipo mais específico (`MaineCoon`). Portanto, o
-seguinte é permitido:
+In a producing position, it's safe to replace something that produces a
+type (`Cat`) with a more specific type (`MaineCoon`). So, the following
+is allowed:
 
 <?code-excerpt "lib/strong_analysis.dart (Cat-MaineCoon-ok)"?>
 ```dart tag=passes-sa
 Cat c = MaineCoon();
 ```
 
-### Atribuição de tipo genérico {:#generic-type-assignment}
+### Generic type assignment
 
-As regras são as mesmas para tipos genéricos? Sim. Considere a hierarquia
-de listas de animais: uma `List` de `Cat` é um subtipo de uma `List` de
-`Animal`, e um supertipo de uma `List` de `MaineCoon`:
+Are the rules the same for generic types? Yes. Consider the hierarchy
+of lists of animals—a `List` of `Cat` is a subtype of a `List` of
+`Animal`, and a supertype of a `List` of `MaineCoon`:
 
 <img src="/assets/img/language/type-hierarchy-generics.png" class="diagram-wrap" alt="List<Animal> -> List<Cat> -> List<MaineCoon>">
 
-No exemplo a seguir,
-você pode atribuir uma lista de `MaineCoon` a `myCats`,
-porque `List<MaineCoon>` é um subtipo de `List<Cat>`:
+In the following example, 
+you can assign a `MaineCoon` list to `myCats`
+because `List<MaineCoon>` is a subtype of `List<Cat>`:
 
 <?code-excerpt "lib/strong_analysis.dart (generic-type-assignment-MaineCoon)" replace="/<MaineCoon/<[!MaineCoon!]/g"?>
 ```dart tag=passes-sa
@@ -576,8 +577,8 @@ List<[!MaineCoon!]> myMaineCoons = ...
 List<Cat> myCats = myMaineCoons;
 ```
 
-E na direção contrária?
-Você pode atribuir uma lista de `Animal` a uma `List<Cat>`?
+What about going in the other direction? 
+Can you assign an `Animal` list to a `List<Cat>`?
 
 <?code-excerpt "lib/strong_analysis.dart (generic-type-assignment-Animal)" replace="/<Animal/<[!Animal!]/g"?>
 ```dart tag=fails-sa
@@ -585,11 +586,12 @@ List<[!Animal!]> myAnimals = ...
 List<Cat> myCats = myAnimals;
 ```
 
-Essa atribuição não passa na análise estática,
-porque cria uma conversão implícita para baixo (downcast), que é proibida a partir de tipos não-`dynamic`, como `Animal`.
+This assignment doesn't pass static analysis 
+because it creates an implicit downcast, 
+which is disallowed from non-`dynamic` types such as `Animal`.
 
-Para que esse tipo de código passe na análise estática,
-você pode usar um cast explícito.
+To make this type of code pass static analysis, 
+you can use an explicit cast. 
 
 <?code-excerpt "lib/strong_analysis.dart (generic-type-assignment-implied-cast)" replace="/as.*(?=;)/[!$&!]/g"?>
 ```dart
@@ -597,36 +599,37 @@ List<Animal> myAnimals = ...
 List<Cat> myCats = myAnimals [!as List<Cat>!];
 ```
 
-Um cast explícito ainda pode falhar em tempo de execução,
-dependendo do tipo real da lista que está sendo convertida (`myAnimals`).
+An explicit cast might still fail at runtime, though,
+depending on the actual type of the list being cast (`myAnimals`).
 
-### Métodos {:#methods}
+### Methods
 
-Ao sobrescrever um método, as regras de produtor e consumidor continuam valendo.
-Por exemplo:
+When overriding a method, the producer and consumer rules still apply.
+For example:
 
 <img src="/assets/img/language/consumer-producer-methods.png" class="diagram-wrap" alt="Animal class showing the chase method as the consumer and the parent getter as the producer">
 
-Para um consumidor (como o método `chase(Animal)`), você pode substituir
-o tipo do parâmetro por um supertipo. Para um produtor (como
-o método getter `parent`), você pode substituir o tipo de retorno por
-um subtipo.
+For a consumer (such as the `chase(Animal)` method), you can replace
+the parameter type with a supertype. For a producer (such as
+the `parent` getter method), you can replace the return type with
+a subtype.
 
-Para mais informações, veja
-[Use tipos de retorno sound ao sobrescrever métodos](#use-proper-return-types)
-e [Use tipos de parâmetro sound ao sobrescrever métodos](#use-proper-param-types).
+For more information, see
+[Use sound return types when overriding methods](#use-proper-return-types)
+and [Use sound parameter types when overriding methods](#use-proper-param-types).
 
-<a id="covariant-keyword" aria-hidden="true"></a>
-#### Parâmetros covariant {:#covariant-parameters}
+<FragmentTarget id="covariant-keyword" />
 
-Alguns padrões de código (raramente usados) dependem de restringir um tipo
-sobrescrevendo o tipo de um parâmetro com um subtipo, o que é inválido.
-Nesse caso, você pode usar a keyword `covariant` para
-informar ao analisador que você está fazendo isso intencionalmente.
-Isso remove o erro estático e, em vez disso, verifica um tipo de argumento
-inválido em tempo de execução.
+#### Covariant parameters
 
-A seguir, um exemplo de como você pode usar `covariant`:
+Some (rarely used) coding patterns rely on tightening a type
+by overriding a parameter's type with a subtype, which is invalid.
+In this case, you can use the `covariant` keyword to
+tell the analyzer that you're doing this intentionally.
+This removes the static error and instead checks for an invalid
+argument type at runtime.
+
+The following shows how you might use `covariant`:
 
 <?code-excerpt "lib/covariant.dart" replace="/covariant/[!$&!]/g"?>
 ```dart tag=passes-sa
@@ -648,24 +651,24 @@ class Cat extends Animal {
 }
 ```
 
-Embora este exemplo mostre o uso de `covariant` na subclasse,
-a keyword `covariant` pode ser colocada tanto no método da superclasse
-quanto no da subclasse.
-Normalmente, o método da superclasse é o melhor lugar para ela.
-A keyword `covariant` se aplica a um único parâmetro e também
-é suportada em setters e campos.
+Although this example shows using `covariant` in the subtype,
+the `covariant` keyword can be placed in either the superclass
+or the subclass method.
+Usually the superclass method is the best place to put it.
+The `covariant` keyword applies to a single parameter and is
+also supported on setters and fields.
 
-## Outros recursos {:#other-resources}
+## Other resources
 
-Os recursos a seguir têm mais informações sobre Dart sound:
+The following resources have further information on sound Dart:
 
-* [Corrigindo falhas de promoção de tipo](/tools/non-promotion-reasons) -
-  Entenda e aprenda a corrigir erros de promoção de tipo.
-* [Null safety sound](/null-safety) -
-  Saiba mais sobre como escrever código com null safety sound.
-* [Personalizando a análise estática][analysis] -
-  Como configurar e personalizar o analisador e o linter
-  usando um arquivo de opções de análise.
+* [Fixing type promotion failures](/tools/non-promotion-reasons) -
+  Understand and learn how to fix type promotion errors.
+* [Sound null safety](/null-safety) -
+  Learn about writing code with sound null safety.
+* [Customizing static analysis][analysis] -
+  How to set up and customize the analyzer and linter
+  using an analysis options file.
 
 
 [analysis]: /tools/analysis

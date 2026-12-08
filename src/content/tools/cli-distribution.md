@@ -1,29 +1,28 @@
 ---
-ia-translate: true
-title: Empacotando e distribuindo ferramentas de CLI em Dart
-description: Um guia para criar, compilar e distribuir aplicações de linha de comando em Dart.
+title: Packaging and distributing Dart CLI tools
+description: A guide for creating, building, and distributing command-line applications in Dart.
 ---
 
 :::version-note
-O Dart 3.10 introduziu o suporte ao `dart install`
-e aos build hooks estáveis (`hook/build.dart`).
-O Dart 3.9 introduziu o comando `dart build cli`
-para compilar aplicações de CLI.
+Dart 3.10 introduced support for `dart install`
+and stable build hooks (`hook/build.dart`).
+Dart 3.9 introduced the `dart build cli` command
+for compiling CLI apps.
 :::
 
-Uma ferramenta de CLI em Dart é uma aplicação de linha de comando independente
-distribuída pelo gerenciador de pacotes Pub.
-Criar suas próprias ferramentas de CLI permite compartilhar utilitários para desenvolvedores,
-scripts de build ou aplicações de console para desktop completas
-com todo o ecossistema Dart.
+A Dart CLI tool is a standalone command-line application
+distributed via the Pub package manager.
+Creating your own CLI tools allows you to share developer utilities,
+build scripts, or fully-featured desktop console applications
+with the broader Dart ecosystem.
 
-## Escrevendo os entrypoints {:#writing-entrypoints}
+## Writing entrypoints
 
-Quando um usuário instala uma ferramenta via [`dart install`][],
-o Pub procura pelos entrypoints definidos no arquivo `pubspec.yaml` do seu pacote.
+When a user installs a tool via [`dart install`][],
+Pub looks for the entrypoints defined in your package's `pubspec.yaml` file.
 
-Crie um script Dart no diretório `bin/` do seu pacote.
-Por exemplo, `bin/my_tool.dart`:
+Create a Dart script in the `bin/` directory of your package.
+For example, `bin/my_tool.dart`:
 
 ```dart
 void main(List<String> arguments) {
@@ -31,8 +30,8 @@ void main(List<String> arguments) {
 }
 ```
 
-Em seguida, associe esse script a um nome de comando no seu `pubspec.yaml`
-usando a seção `executables`:
+Then, map this script to a command name in your `pubspec.yaml`
+using the `executables` section:
 
 ```yaml
 name: my_package
@@ -43,69 +42,70 @@ executables:
   my_tool: my_tool
 ```
 
-A chave (`my_tool`) é o nome do comando executável que o Pub coloca no PATH
-do usuário, e o valor (`my_tool`) corresponde ao script `bin/my_tool.dart`.
+The key (`my_tool`) is the name of the executable command
+that Pub places on the user's PATH,
+and the value (`my_tool`) corresponds to the `bin/my_tool.dart` script.
 
-## Compilando com dart build cli {:#compiling-via-dart-build-cli}
+## Compiling via dart build cli
 
-A partir do Dart 3.9, você pode compilar explicitamente aplicações de CLI
-usando o comando `dart build cli`.
+Starting in Dart 3.9, you can explicitly compile CLI applications
+using the `dart build cli` command.
 
-Por baixo dos panos, o `dart install` invoca automaticamente o `dart build cli`
-para criar **executáveis nativos autocontidos compilados com AOT** para a sua ferramenta.
+Under the hood, `dart install` automatically invokes `dart build cli`
+to create **AOT-compiled, self-contained native executables** for your tool.
 
-A compilação AOT (Ahead-of-Time) significa que sua ferramenta inicia instantaneamente
-sem iniciar uma Dart VM nem compilar código dinamicamente com JIT,
-o que resulta em tempos de execução muito mais rápidos e consistentes para os seus usuários.
+AOT (Ahead-of-Time) compilation means your tool starts up instantly
+without booting a Dart VM or JIT-compiling code dynamically,
+leading to much faster and more consistent execution times for your users.
 
-## Acessando o Dart SDK e criando subprocessos {:#access-the-dart-sdk-and-spawn-subprocesses}
+## Access the Dart SDK and spawn subprocesses
 
-Ao criar ferramentas que invocam outros comandos de desenvolvedor
-(como `dart format`, `dart test` ou geradores de código),
-esteja atento à diferença de ambiente de execução
-entre snapshots JIT e binários AOT.
+When building tools that invoke other developer commands
+(such as `dart format`, `dart test`, or code generators),
+be mindful of the execution environment difference
+between JIT snapshots and AOT binaries.
 
-### Comportamento de Platform.resolvedExecutable em AOT {:#platform-resolvedexecutable-behavior-in-aot}
+### Platform.resolvedExecutable behavior in AOT
 
-No modelo legado `dart pub global activate`
-(que rodava dentro da Dart JIT VM),
-`Platform.resolvedExecutable` apontava diretamente para o
-binário `<dart-sdk>/bin/dart`.
-Muitos pacotes legados localizavam as bibliotecas do SDK
-navegando a partir desse caminho:
+Under legacy `dart pub global activate`
+(which ran inside the Dart JIT VM),
+`Platform.resolvedExecutable` pointed directly to the
+`<dart-sdk>/bin/dart` binary.
+Many legacy packages located SDK libraries
+by navigating relative to this path:
 
 ```dart
 // ❌ UNSAFE under AOT compilation ('dart install')
 final sdkDir = path.dirname(path.dirname(Platform.resolvedExecutable));
 ```
 
-Com `dart install` (e `dart compile exe`),
-`Platform.resolvedExecutable` aponta para **o binário compilado da sua aplicação**
-(por exemplo, em
-`~/.dart/install/app-bundles/<package>/.../bundle/bin/<executable>`),
-**e não** para o runtime do Dart SDK.
+Under `dart install` (and `dart compile exe`),
+`Platform.resolvedExecutable` points to **your compiled application binary**
+(for example, in
+`$DART_DATA_HOME/install/app-bundles/<package>/.../bundle/bin/<executable>`),
+**not** the Dart SDK runtime.
 
-Se sua ferramenta depender de `Platform.resolvedExecutable` ou `Platform.executable`:
-1. **As buscas no SDK falham**:
-   o bundle da aplicação da ferramenta não contém os artefatos do compilador do SDK.
-1. **A criação de subprocessos entra em loop infinito**:
-   invocar qualquer uma dessas propriedades executa o binário da sua ferramenta novamente
-   em vez do executável `dart`.
+If your tool relies on `Platform.resolvedExecutable` or `Platform.executable`:
+1. **SDK lookups fail**:
+   The tool's application bundle does not contain SDK compiler artifacts.
+1. **Subprocess spawning loops indefinitely**:
+   Invoking either property executes your tool binary again
+   instead of the `dart` executable.
 
-### Solução recomendada: package:cli_util {:#recommended-solution-package-cli_util}
+### Recommended solution: package:cli_util
 
-Para descobrir com segurança o Dart SDK do host e localizar o binário `dart`
-tanto na compilação JIT quanto na AOT,
-use o [`package:cli_util`][] (versão `^0.6.0` ou posterior):
+To safely discover the host Dart SDK and locate the `dart` binary
+under both JIT and AOT compilation,
+use [`package:cli_util`][] (version `^0.6.0` or later):
 
 ```yaml
 dependencies:
   cli_util: ^0.6.0
 ```
 
-O `package:cli_util` verifica vários locais de fallback para encontrar o SDK
-(o caminho do runtime ativo, a variável de ambiente `DART_SDK`,
-o `PATH` do sistema, incluindo o SDK empacotado com o Flutter, e `FLUTTER_ROOT`):
+`package:cli_util` checks several fallback locations to find the SDK
+(the active runtime path, the `DART_SDK` environment variable,
+system `PATH` including Flutter's bundled SDK, and `FLUTTER_ROOT`):
 
 ```dart
 import 'dart:io';
@@ -128,48 +128,48 @@ void runTool() {
 }
 ```
 
-## Adicionando build hooks {:#adding-build-hooks}
+## Adding build hooks
 
-Se a sua ferramenta de CLI depender de bibliotecas nativas em C/C++
-ou precisar empacotar dados ou assets específicos,
-você pode usar [code assets e build hooks](/tools/hooks).
+If your CLI tool depends on native C/C++ libraries
+or needs to bundle specific data assets,
+you can utilize [code assets and build hooks](/tools/hooks).
 
-Ao escrever um script `hook/build.dart`,
-você pode instruir o Dart SDK a compilar ou baixar dependências nativas
-quando o usuário instalar seu pacote.
-O `dart install` oferece suporte completo a esses hooks,
-garantindo que a saída compilada (bibliotecas dinâmicas e assets)
-seja colocada ao lado do executável compilado com AOT no bundle da aplicação.
+By writing a `hook/build.dart` script,
+you can instruct the Dart SDK to compile or download native dependencies
+when the user installs your package.
+`dart install` fully supports these hooks,
+ensuring the compiled output (dynamic libraries and assets)
+is placed alongside the AOT-compiled executable in the application bundle.
 
-## Distribuição {:#distribution}
+## Distribution
 
-Assim que o seu pacote for publicado no pub.dev (ou enviado para um repositório Git),
-os usuários podem instalá-lo globalmente usando o comando [`dart install`][]:
+Once your package is published to pub.dev (or pushed to a Git repository),
+users can install it globally using the [`dart install`][] command:
 
 ```console
 $ dart install my_package
 ```
 
-Esse comando resolve as dependências,
-executa os build hooks,
-compila o executável com AOT
-e coloca o binário resultante no diretório `$DART_DATA_HOME/install/bin`.
+This command resolves dependencies,
+runs any build hooks,
+AOT-compiles the executable,
+and places the resulting binary in the `$DART_DATA_HOME/install/bin` directory.
 
-Dependendo da plataforma, o local padrão é:
+Depending on the platform, the default location is:
 
-| Plataforma | Caminho padrão |
+| Platform | Default path |
 |---|---|
 | **macOS** | `$HOME/Library/Application Support/Dart/install/bin` |
-| **Linux** | `$HOME/.local/share/dart/install/bin` (ou `$XDG_DATA_HOME/dart/install/bin`) |
+| **Linux** | `$HOME/.local/state/Dart/install/bin` (or `$XDG_STATE_HOME/Dart/install/bin`) |
 | **Windows** | `%LOCALAPPDATA%\Dart\install\bin` |
 
-### Migrando usuários do pub global {:#migrating-users-from-pub-global}
+### Migrating users from pub global
 
-Se você mantém um pacote de CLI em Dart já existente,
-atualize sua documentação (como o seu `README.md`)
-para recomendar o `dart install` em vez do comando legado `dart pub global activate`.
-O `dart install` gera aplicações mais rápidas e autocontidas,
-desacopladas da versão do Dart SDK do host.
+If you maintain an existing Dart CLI package,
+update your documentation (such as your `README.md`)
+to recommend `dart install` instead of the legacy `dart pub global activate` command.
+`dart install` produces faster,
+self-contained applications that are uncoupled from the host Dart SDK version.
 
 [`dart install`]: /tools/dart-install
 [`package:cli_util`]: {{site.pub-pkg}}/cli_util

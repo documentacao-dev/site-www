@@ -867,8 +867,8 @@ Antes do Dart 2.0, os tipos não eram totalmente sólidos, e
 o Dart dependia muito da verificação de tipos em tempo de execução.
 Código do Dart 1.x precisava ser migrado para o Dart 2.
 
-<a id="language-version-numbers" aria-hidden="true"></a>
-<a id="per-library-language-version-selection" aria-hidden="true"></a>
+<FragmentTarget id="language-version-numbers" />
+<FragmentTarget id="per-library-language-version-selection" />
 
 ## Versionamento da linguagem {:#language-versioning}
 

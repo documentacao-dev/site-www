@@ -267,7 +267,6 @@ Para mais informações sobre o desenvolvimento de aplicações do lado do servi
 [Fetch data from the internet]: /server/fetch-data
 [File]: {{site.dart-api}}/dart-io/File-class.html
 [HttpClient]: {{site.dart-api}}/dart-io/HttpClient-class.html
-[HttpRequest]: {{site.dart-api}}/dart-html/HttpRequest-class.html
 [HttpServer]: {{site.dart-api}}/dart-io/HttpServer-class.html
 [IOSink]: {{site.dart-api}}/dart-io/IOSink-class.html
 [Process]: {{site.dart-api}}/dart-io/Process-class.html

@@ -1,22 +1,21 @@
 ---
-ia-translate: true
-title: Personalizando a análise estática
-shortTitle: Análise estática
+title: Customizing static analysis
+shortTitle: Static analysis
 description: >-
-  Use um arquivo de opções de análise e comentários no código para personalizar a análise estática.
+  Use an analysis options file and code comments to customize static analysis.
 bodyClass: highlight-diagnostics
 ---
 
 <?code-excerpt replace="/ *\/\/\s+ignore_for_file:[^\n]+\n//g; /(^|\n) *\/\/\s+ignore: (stable|beta|dev)[^\n]+\n/$1/g; /(\n[^\n]+) *\/\/\s+ignore: (stable|beta|dev)[^\n]+\n/$1\n/g; /. • (lib|test)\/\w+\.dart:\d+:\d+//g"?>
 
-A análise estática permite encontrar problemas antes
-de executar uma única linha de código. É uma ferramenta poderosa
-usada para prevenir bugs e garantir que o código esteja em conformidade com as
-diretrizes de estilo.
+Static analysis allows you to find problems before
+executing a single line of code. It's a powerful tool
+used to prevent bugs and ensure that code conforms to style
+guidelines.
 
-Com a ajuda do analyzer, você pode encontrar
-erros de digitação simples. Por exemplo, talvez um ponto e vírgula acidental
-tenha se infiltrado em uma instrução `if`:
+With the help of the analyzer, you can find
+simple typos. For example, perhaps an accidental semicolon
+made its way into an `if` statement:
 
 
 :::secondary
@@ -28,8 +27,8 @@ void increment() {
 }
 ```
 
-Se estiver configurado corretamente, o analyzer aponta para o ponto e vírgula e
-produz o seguinte aviso:
+If properly configured, the analyzer points to the semicolon and
+produces the following warning:
 
 <?code-excerpt "analysis/analyzer-results-stable.txt" retain="empty_statements" replace="/lib\/lint.dart/example.dart/g"?>
 ```plaintext
@@ -37,8 +36,8 @@ info - example.dart:9:19 - Unnecessary empty statement. Try removing the empty s
 ```
 :::
 
-O analyzer também pode ajudar você a encontrar problemas mais sutis.
-Por exemplo, talvez você tenha esquecido de fechar um sink:
+The analyzer can also help you find more subtle problems.
+For example, perhaps you've forgotten to close a sink method:
 
 :::secondary
 <?code-excerpt "analysis/lib/lint.dart (close_sinks)" replace="/(contr.*?)(;)/[!$1!]$2/g"?>
@@ -52,40 +51,40 @@ info - Unclosed instance of 'Sink'. Try invoking 'close' in the function in whic
 ```
 :::
 
-No ecossistema Dart,
-o Dart Analysis Server e outras ferramentas usam o
-[pacote analyzer]({{site.pub-pkg}}/analyzer)
-para realizar a análise estática.
+In the Dart ecosystem,
+the Dart Analysis Server and other tools use the
+[analyzer package]({{site.pub-pkg}}/analyzer)
+to perform static analysis.
 
-Você pode personalizar a análise estática para procurar uma variedade de possíveis
-problemas, incluindo erros e avisos especificados na
-[especificação da linguagem Dart](/resources/language/spec).
-Você também pode configurar regras do linter
-para garantir que seu código esteja em conformidade com o
-[Guia de Estilo do Dart](/effective-dart/style)
-e com outras diretrizes sugeridas no [Effective Dart][].
-Ferramentas como o [`dart analyze`](/tools/dart-analyze),
-o [`flutter analyze`]({{site.flutter-docs}}/testing/debugging#the-dart-analyzer)
-e as [IDEs e editores](/tools#editors)
-usam o pacote analyzer para avaliar seu código.
+You can customize static analysis to look for a variety of potential
+problems, including errors and warnings specified in the
+[Dart language spec](/resources/language/spec).
+You can also configure linter rules,
+to ensure that your code complies with the
+[Dart Style Guide](/effective-dart/style)
+and other suggested guidelines in [Effective Dart][]. 
+Tools such as [`dart analyze`](/tools/dart-analyze),
+[`flutter analyze`]({{site.flutter-docs}}/testing/debugging#the-dart-analyzer),
+and [IDEs and editors](/tools#editors)
+use the analyzer package to evaluate your code.
 
-Este documento explica como personalizar o comportamento do analyzer
-usando um arquivo de opções de análise ou comentários no código-fonte Dart. Se você quiser
-adicionar análise estática à sua ferramenta, consulte a
-documentação do [pacote analyzer]({{site.pub-pkg}}/analyzer) e a
-[Especificação da API do Analysis Server.](https://htmlpreview.github.io/?{{site.repo.dart.sdk}}/blob/main/pkg/analysis_server/doc/api.html)
+This document explains how to customize the behavior of the analyzer
+using either an analysis options file or comments in Dart source code. If you want to
+add static analysis to your tool, see the
+[analyzer package]({{site.pub-pkg}}/analyzer) docs and the
+[Analysis Server API Specification.](https://htmlpreview.github.io/?{{site.repo.dart.sdk}}/blob/main/pkg/analysis_server/doc/api.html)
 
 :::note
-Para visualizar diversos diagnósticos do analyzer com explicações e correções comuns,
-consulte [Mensagens de diagnóstico][diagnostics].
+To view various analyzer diagnostics with explanations and common fixes,
+see [Diagnostic messages][diagnostics].
 :::
 
-## O arquivo de opções de análise {:#the-analysis-options-file}
+## The analysis options file
 
-Coloque o arquivo de opções de análise, `analysis_options.yaml`,
-na raiz do pacote, no mesmo diretório do arquivo pubspec.
+Place the analysis options file, `analysis_options.yaml`,
+at the root of the package, in the same directory as the pubspec file.
 
-Aqui está um exemplo de arquivo de opções de análise:
+Here's a sample analysis options file:
 
 <?code-excerpt "analysis_options.yaml" from="include" remove="implicit-dynamic" retain="/^$|\w+:|- cancel/" remove="https:"?>
 ```yaml title="analysis_options.yaml"
@@ -103,54 +102,54 @@ linter:
     - cancel_subscriptions
 ```
 
-O exemplo ilustra as entradas de nível superior mais comuns:
+The sample illustrates the most common top-level entries:
 
-- Use `include:` para importar
-  [opções de análise compartilhadas](#including-shared-options)
-  de outros arquivos ou pacotes,
-  como `package:lints/recommended.yaml`
-  ou `package:flutter_lints/flutter.yaml`.
-  Especifique um único URI ou uma lista de URIs para incluir vários arquivos.
-  O analyzer mescla as opções incluídas em ordem,
-  com as opções locais tendo precedência.
-- Use `analyzer:` para personalizar as verificações da análise estática, como
-  [habilitar verificações de tipo mais rigorosas](#enabling-additional-type-checks),
-  [excluir arquivos da análise](#excluding-files),
-  [ignorar regras específicas](#ignoring-rules),
-  [alterar a severidade das regras](#changing-the-severity-of-rules) ou
-  [habilitar experimentos][analyzer-experiments].
-- Use `linter:` para configurar as [regras do linter](#enabling-linter-rules)
-  para impor padrões de codificação, detectar possíveis bugs
-  e manter as melhores práticas.
+- Use `include:` to import
+  [shared analysis options](#including-shared-options)
+  from other files or packages,
+  such as `package:lints/recommended.yaml`
+  or `package:flutter_lints/flutter.yaml`.
+  Specify a single URI or a list of URIs to include multiple files.
+  The analyzer merges included options in order,
+  with local options taking precedence.
+- Use `analyzer:` to customize static analysis checks, such as
+  [enabling stricter type checks](#enabling-additional-type-checks),
+  [excluding files from analysis](#excluding-files),
+  [ignoring specific rules](#ignoring-rules),
+  [changing rule severity](#changing-the-severity-of-rules), or
+  [enabling experiments][analyzer-experiments].
+- Use `linter:` to configure [linter rules](#enabling-linter-rules)
+  to enforce coding standards, catch potential bugs,
+  and maintain best practices.
 
 :::warning
-**YAML é sensível a espaços em branco.**
-Não use tabs em um arquivo YAML,
-e use 2 espaços para indicar cada nível de indentação.
+**YAML is sensitive to whitespace.** 
+Don't use tabs in a YAML file,
+and use 2 spaces to denote each level of indentation.
 :::
 
-Se o analyzer não encontrar um arquivo de opções de análise na raiz do pacote,
-ele percorre a árvore de diretórios procurando por um.
-Se nenhum arquivo estiver disponível, o analyzer usa as verificações padrão.
+If the analyzer can't find an analysis options file at the package root,
+it walks up the directory tree, looking for one.
+If no file is available, the analyzer defaults to standard checks.
 
-Considere a seguinte estrutura de diretórios para um projeto grande:
+Consider the following directory structure for a large project:
 
 <img
   src="/assets/img/guides/analysis-options-directory-structure.png"
   class="diagram-wrap"
   alt="project root contains analysis_options.yaml (#1) and 3 packages, one of which (my_package) contains an analysis_options.yaml file (#2).">
 
-O analyzer usa o arquivo #1 para analisar o código em `my_other_package`
-e `my_other_other_package`, e o arquivo #2 para analisar o código em
+The analyzer uses file #1 to analyze the code in `my_other_package`
+and `my_other_other_package`, and file #2 to analyze the code in
 `my_package`.
 
 
-## Habilitando verificações de tipo mais rigorosas {:#enabling-additional-type-checks}
+## Enabling stricter type checks {:#enabling-additional-type-checks}
 
-Se você quiser verificações estáticas mais rigorosas do que
-o [sistema de tipos do Dart][type-system] exige,
-considere habilitar os modos de linguagem
-`strict-casts`, `strict-inference` e `strict-raw-types`:
+If you want stricter static checks than
+the [Dart type system][type-system] requires,
+consider enabling the 
+`strict-casts`, `strict-inference`, and `strict-raw-types` language modes:
 
 <?code-excerpt "analysis/analysis_options.yaml" from="analyzer" to="strict-raw-types" remove="exclude"?>
 ```yaml title="analysis_options.yaml"
@@ -161,16 +160,16 @@ analyzer:
     strict-raw-types: true
 ```
 
-Você pode usar os modos juntos ou separadamente; todos têm `false` como padrão.
+You can use the modes together or separately; all default to `false`.
 
 `strict-casts: <bool>`
-: Um valor `true` garante que o mecanismo de inferência de tipos nunca
-  faça um cast implícito de `dynamic` para um tipo mais específico.
-  O código Dart válido a seguir inclui um downcast implícito do
-  valor `dynamic` retornado por `jsonDecode` para `List<String>`,
-  que pode falhar em tempo de execução.
-  Este modo reporta o possível erro,
-  exigindo que você adicione um cast explícito ou ajuste o seu código de outra forma.
+: A value of `true` ensures that the type inference engine never
+  implicitly casts from `dynamic` to a more specific type.
+  The following valid Dart code includes an implicit downcast from the
+  `dynamic` value returned by `jsonDecode` to `List<String>`
+  that could fail at runtime.
+  This mode reports the potential error, 
+  requiring you to add an explicit cast or otherwise adjust your code.
 
 <?code-excerpt "analysis/lib/strict_modes.dart (strict-casts)" replace="/jsonDecode\(jsonText\)/[!$&!]/g"?>
 ```dart tag=fails-sa
@@ -189,9 +188,9 @@ error - The argument type 'dynamic' can't be assigned to the parameter type 'Lis
 ```
 
 :::version-note
-O modo `strict-casts` foi introduzido no Dart 2.16.
-Para habilitar verificações semelhantes em versões anteriores do SDK,
-considere usar a opção `implicit-casts`, agora obsoleta:
+The `strict-casts` mode was introduced in Dart 2.16.
+To enable similar checks with earlier SDK releases,
+consider using the now deprecated `implicit-casts` option:
 
 ```yaml
 analyzer:
@@ -201,11 +200,11 @@ analyzer:
 :::
 
 `strict-inference: <bool>`
-: Um valor `true` garante que o mecanismo de inferência de tipos nunca escolha
-  o tipo `dynamic` quando não conseguir determinar um tipo estático.
-  O código Dart válido a seguir cria um `Map`
-  cujo argumento de tipo não pode ser inferido,
-  o que resulta em uma dica de falha de inferência deste modo:
+: A value of `true` ensures that the type inference engine never chooses
+  the `dynamic` type when it can't determine a static type.
+  The following valid Dart code creates a `Map`
+  whose type argument cannot be inferred, 
+  resulting in an inference failure hint by this mode:
 
 <?code-excerpt "analysis/lib/strict_modes.dart (strict-inference)" replace="/{}/[!$&!]/g"?>
 ```dart tag=fails-sa
@@ -223,21 +222,21 @@ warning - The type argument(s) of 'Map' can't be inferred - inference_failure_on
 ```
 
 :::tip
-O modo `strict-inference` consegue identificar várias situações
-que resultam em falha de inferência.
+The `strict-inference` mode can identify many situations
+which result in an inference failure.
 
-Consulte [Condições para falha de inferência estrita][Conditions for strict inference failure]
-para uma lista completa das condições de falha de inferência.
+See [Conditions for strict inference failure][] 
+for an exhaustive list of inference failure conditions.
 :::
 
 [Conditions for strict inference failure]: {{site.repo.dart.lang}}/blob/main/resources/type-system/strict-inference.md#conditions-for-strict-inference-failure
 
 `strict-raw-types: <bool>`
-: Um valor `true` garante que o mecanismo de inferência de tipos nunca escolha
-  o tipo `dynamic` quando não conseguir determinar um tipo estático
-  por causa de argumentos de tipo omitidos.
-  O código Dart válido a seguir tem uma variável `List` com tipo bruto (raw),
-  o que resulta em uma dica de tipo bruto deste modo:
+: A value of `true` ensures that the type inference engine never chooses
+  the `dynamic` type when it can't determine a static type
+  due to omitted type arguments.
+  The following valid Dart code has a `List` variable with a raw type,
+  resulting in a raw type hint by this mode:
 
 <?code-excerpt "analysis/lib/strict_modes.dart (strict-raw-types)" replace="/List n/[!List!] n/g"?>
 ```dart tag=fails-sa
@@ -252,84 +251,84 @@ for (final n in numbers) {
 warning - The generic type 'List<dynamic>' should have explicit type arguments but doesn't - strict_raw_type
 ```
 
-## Habilitando e desabilitando regras do linter {:#enabling-linter-rules}
+## Enabling and disabling linter rules {:#enabling-linter-rules}
 
-O pacote analyzer também fornece um linter de código. Há uma grande variedade de
-[regras do linter][linter rules] disponíveis. Os linters tendem a ser
-não denominacionais: as regras não precisam concordar entre si.
-Por exemplo, algumas regras são mais adequadas para pacotes Dart comuns,
-e outras são projetadas para aplicativos Flutter.
-Observe que as regras do linter podem gerar falsos positivos, ao contrário da análise estática.
+The analyzer package also provides a code linter. A wide variety of
+[linter rules][] are available. Linters tend to be
+nondenominational—rules don't have to agree with each other.
+For example, some rules are more appropriate for regular Dart packages
+and others are designed for Flutter apps.
+Note that linter rules can have false positives, unlike static analysis.
 
-### Habilitando as regras de lint recomendadas pela equipe do Dart {:#lints}
+### Enabling Dart team recommended linter rules {:#lints}
 
-A equipe do Dart oferece dois conjuntos de regras de lint recomendadas
-no [pacote lints][lints package]:
+The Dart team provides two sets of recommended linter rules
+in the [lints package][]:
 
-Regras essenciais (core)
-: Ajudam a identificar problemas críticos que provavelmente causam falhas
-  ao executar ou consumir código Dart.
-  Todo código deve passar por essas regras do linter.
-  Os pacotes publicados no [pub.dev]({{site.pub}})
-  têm uma [pontuação do pacote]({{site.pub}}/help/scoring)
-  que se baseia, em parte, na aprovação nessas regras.
+Core rules
+: Help identify critical issues that are likely to lead to problems
+  when running or consuming Dart code.
+  All code should pass these linter rules.
+  Packages that are uploaded to [pub.dev]({{site.pub}})
+  have a [package score]({{site.pub}}/help/scoring)
+  that's based in part on passing these rules.
 
-Regras recomendadas
-: Ajudam a identificar problemas adicionais
-  que podem causar falhas ao executar ou consumir código Dart,
-  e impõem um estilo e formato únicos e idiomáticos.
-  Recomendamos que todo código Dart use essas regras,
-  que são um superconjunto das regras essenciais.
+Recommended rules
+: Help identify additional issues
+  that might lead to problems when running or consuming Dart code,
+  and enforce a single, idiomatic style and format.
+  We recommend that all Dart code use these rules,
+  which are a superset of the core rules.
 
 :::tip
-Se você estiver trabalhando com código Flutter, use o
-[`flutter_lints`]({{site.pub-pkg}}/flutter_lints)
-em vez do pacote `lints`, pois ele oferece um superconjunto das regras recomendadas.
+If you're working on Flutter code, then instead of using the `lints` package, 
+use [`flutter_lints`]({{site.pub-pkg}}/flutter_lints),
+which provides a superset of the recommended rules.
 :::
 
-Para habilitar qualquer um dos conjuntos de lints,
-adicione o [pacote lints][lints package] como dev dependency:
+To enable either set of lints,
+add the [lints package][] as a dev dependency:
 
 ```console
 $ dart pub add --dev lints
 ```
 
-Em seguida, edite o arquivo `analysis_options.yaml` para incluir
-o conjunto de regras de sua preferência:
+Then edit your `analysis_options.yaml` file to include
+your preferred rule set:
 
 ```yaml
 include: package:lints/<RULE_SET>.yaml
 ```
 
-Por exemplo, você pode incluir o conjunto de regras recomendadas assim:
+For example, you can include the recommended rule set like this:
 
 ```yaml
 include: package:lints/recommended.yaml
 ```
 
 :::important
-Quando uma **nova versão do `lints`** é publicada,
-um código que antes passava na análise pode **começar a falhar na análise.**
-Recomendamos atualizar seu código para funcionar com as novas regras.
-Outras opções são habilitar explicitamente regras individuais do linter
-ou [desabilitar regras individuais][disable individual rules].
+When a **new version of `lints`** is published,
+code that previously passed analysis might **start failing analysis.**
+We recommend updating your code to work with the new rules.
+Other options are to explicitly enable individual linter rules 
+or [disable individual rules][].
 :::
 
 :::note
-Para mais informações sobre a inclusão de arquivos de opções, consulte a seção
-[Incluindo opções compartilhadas](#including-shared-options).
+For more information about including options files, 
+check out the [Including shared options](#including-shared-options) section.
 :::
 
 [lints package]: {{site.pub-pkg}}/lints
 
-### Habilitando regras individuais {:#individual-rules}
+### Enabling individual rules {:#individual-rules}
 
-Para habilitar uma única regra do linter, adicione `linter:` ao arquivo de opções de análise
-como uma chave de nível superior,
-seguida de `rules:` como chave de segundo nível.
-Nas linhas seguintes, especifique as regras que deseja aplicar,
-precedidas de hífens (a sintaxe de uma lista YAML).
-Por exemplo:
+To enable a single linter rule, add `linter:` to the analysis options file
+as a top-level key,
+followed by `rules:` as a second-level key.
+On subsequent lines, specify the rules that you want to apply,
+prefixed with dashes (the syntax for a YAML list).
+For example:
 
 <?code-excerpt "analysis_options.yaml" from="linter:" take="12" remove="https:"?>
 ```yaml
@@ -347,20 +346,20 @@ linter:
 ```
 
 
-### Desabilitando regras individuais {:#disabling-individual-rules}
+### Disabling individual rules
 
-Se você incluir um arquivo de opções de análise como o do `lints`,
-pode querer desabilitar algumas das regras incluídas.
-Desabilitar regras individuais é semelhante a habilitá-las,
-mas exige o uso de um mapa em vez de uma lista
-como valor da entrada `rules:`,
-então cada linha deve conter o nome de uma regra seguido de
-`: false` ou `: true`.
+If you include an analysis options file such as the one in `lints`,
+you might want to disable some of the included rules.
+Disabling individual rules is similar to enabling them,
+but requires the use of a map rather than a list
+as the value for the `rules:` entry,
+so each line should contain the name of a rule followed by
+either `: false` or `: true`.
 
-Aqui está um exemplo de arquivo de opções de análise
-que usa todas as regras recomendadas do `lints`
-exceto `avoid_shadowing_type_parameters`.
-Ele também habilita o lint `await_only_futures`:
+Here's an example of an analysis options file
+that uses all the recommended rules from `lints`
+except `avoid_shadowing_type_parameters`.
+It also enables the lint `await_only_futures`:
 
 <?code-excerpt "analysis_alt/analysis_options_linter.yaml"?>
 ```yaml title="analysis_options.yaml"
@@ -373,24 +372,24 @@ linter:
 ```
 
 :::note
-Por restrições do YAML,
-**você não pode misturar a sintaxe de lista e de chave-valor na mesma entrada `rules`.**
-Você pode usar a outra sintaxe para regras em um arquivo incluído.
+Due to YAML restrictions,
+**you can't mix list and key-value syntax in the same `rules` entry.**
+You can use the other syntax for rules in an included file.
 :::
 
-## Incluindo opções compartilhadas {:#including-shared-options}
+## Including shared options
 
-Um arquivo de opções de análise pode incluir opções especificadas em
-outro arquivo de opções, ou até em uma lista de outros arquivos de opções.
-Você pode especificar esses arquivos usando o campo de nível superior `include:`:
+An analysis options file can include options which are specified in
+another options file, or even a list of other options files.
+You can specify such files using the top-level `include:` field:
 
 ```yaml title="analysis_options.yaml"
 include: package:flutter_lints/recommended.yaml
 ```
 
-Um arquivo de opções incluído pode ser especificado com um
-URI `package:` ou com um caminho relativo.
-Para incluir vários arquivos de opções de análise, use uma lista:
+An included options file can be specified with a
+`package:` URI or a relative path.
+To include multiple analysis options files, use a list:
 
 ```yaml title="analysis_options.yaml"
 include:
@@ -398,31 +397,31 @@ include:
   - ../team_options.yaml
 ```
 
-Ao incluir vários arquivos,
-o analyzer mescla as opções na ordem da lista:
+When including multiple files,
+the analyzer merges options in list order:
 
-1. O primeiro arquivo incluído é avaliado,
-   incluindo quaisquer arquivos que ele inclua recursivamente.
-1. Cada arquivo incluído subsequente é aplicado em ordem,
-   adicionando novas opções ou sobrescrevendo as conflitantes.
-1. Por fim, as opções definidas diretamente no
-   arquivo `analysis_options.yaml` atual sobrescrevem quaisquer opções incluídas.
+1. The first included file is evaluated,
+   including any files it recursively includes.
+1. Each subsequent included file is applied in order,
+   adding new options or overriding conflicting ones.
+1. Finally, options defined directly in the current
+   `analysis_options.yaml` file override any included options.
 
-Ao mesclar as opções,
-o analyzer combina configurações compatíveis em vez de
-substituir seções inteiras.
-Por exemplo, habilitar uma regra individual do linter em um arquivo posterior
-acrescenta ou sobrescreve regras de arquivos anteriores
-sem descartar o restante do conjunto de regras incluído.
+When merging options,
+the analyzer combines compatible settings rather than
+replacing entire sections.
+For example, enabling an individual linter rule in a later file
+adds to or overrides rules from earlier files
+without discarding the rest of the included ruleset.
 
-Por exemplo, dados os seguintes arquivos de opções:
+For example, given the following options files:
 
 ```yaml title="three.yaml"
 include: two.yaml
 # ...
 ```
 
-E um arquivo de opções final que os inclui:
+And a final options file that includes these:
 
 ```yaml title="analysis_options.yaml"
 include:
@@ -431,44 +430,44 @@ include:
 # ...
 ```
 
-Então o analyzer aplica as opções de `one.yaml`, depois as de `two.yaml`,
-depois as de `three.yaml` e, por fim, as de `analysis_options.yaml`.
+Then the analyzer applies options from `one.yaml`, then `two.yaml`,
+then `three.yaml`, and finally `analysis_options.yaml`.
 
 
-## Habilitando plugins do analyzer (experimental) {:#plugins}
+## Enabling analyzer plugins (experimental) {:#plugins}
 
 :::note
-Isto é para o sistema legado de plugins, que será
-descontinuado em uma versão futura. Para novos
-desenvolvimentos, use o novo sistema de [plugins do analyzer][analyzer plugin].
+This is for the legacy plugin system, which will be 
+deprecated in a future release. For new
+development use the new [analyzer plugin][] system.
 :::
 
-O analyzer tem suporte experimental a plugins legados.
-Esses plugins se integram ao analyzer para adicionar funcionalidades
-como novos diagnósticos, correções rápidas e autocompletar personalizado.
-Você pode habilitar apenas um plugin por arquivo `analysis_options.yaml`.
-Habilitar um plugin legado do analyzer aumenta a quantidade de memória
-que o analyzer usa.
+The analyzer has experimental support for legacy plugins.
+These plugins integrate with the analyzer to add functionality
+such as new diagnostics, quick fixes, and custom code completion.
+You can enable only one plugin per `analysis_options.yaml` file.
+Enabling a legacy analyzer plugin increases how much memory 
+the analyzer uses.
 
-Não use plugins legados do analyzer se a sua situação atender
-a qualquer uma das condições a seguir:
+Don't use legacy analyzer plugins if your situation meets
+either of the following conditions:
 
-* Você usa uma máquina de desenvolvimento com menos de 16 GB de memória.
-* Você usa um mono-repo com mais de 10 arquivos `pubspec.yaml` e
-  `analysis_options.yaml`.
+* You use a development machine with less than 16 GB of memory.
+* You use a mono-repo with more than 10 `pubspec.yaml` and
+  `analysis_options.yaml` files.
   
-Você pode encontrar alguns plugins legados do analyzer em
+You can find a few legacy analyzer plugins on
 [pub.dev]({{site.pub-pkg}}?q=dependency%3Aanalyzer_plugin).
 
-Para habilitar um plugin legado:
+To enable a legacy plugin:
 
- 1. Adicione o pacote que contém o plugin como dev dependency.
+ 1. Add the package containing the plugin as a dev dependency.
 
     ```console
     $ dart pub add --dev <your_favorite_analyzer_plugin_package>
     ```
 
- 2. Edite o arquivo `analysis_options.yaml` para habilitar o plugin.
+ 2. Edit your `analysis_options.yaml` file to enable the plugin.
 
     ```yaml
     analyzer:
@@ -476,38 +475,38 @@ Para habilitar um plugin legado:
         - your_favorite_analyzer_plugin_package
     ```
 
-    Para indicar funcionalidades específicas do plugin a serem habilitadas,
-    como novos diagnósticos, pode ser necessária uma configuração adicional.
+    To indicate specific plugin functionality to enable,
+    such as new diagnostics, additional setup might be required.
 
 [analyzer plugin]: /tools/analyzer-plugins
 
-## Excluindo código da análise {:#excluding-code-from-analysis}
+## Excluding code from analysis
 
-Às vezes é aceitável que algum código falhe na análise.
-Por exemplo, você pode depender de código gerado por um pacote que
-não é seu: o código gerado funciona,
-mas produz avisos durante a análise estática.
-Ou uma regra do linter pode causar um falso positivo
-que você quer suprimir.
+Sometimes it's OK for some code to fail analysis.
+For example, you might rely on code generated by a package that
+you don't own—the generated code works,
+but produces warnings during static analysis.
+Or a linter rule might cause a false positive
+that you want to suppress.
 
-Você tem algumas formas de excluir código da análise:
+You have a few ways to exclude code from analysis:
 
-* Excluir arquivos inteiros da análise.
-* Impedir que regras específicas que não são de erro sejam aplicadas a arquivos individuais.
-* Impedir que regras específicas que não são de erro sejam aplicadas a linhas de código individuais.
+* Exclude entire files from analysis.
+* Stop specific non-error rules from being applied to individual files.
+* Stop specific non-error rules from being applied to individual lines of code.
 
-Você também pode [desabilitar regras específicas][disable individual rules]
-para todos os arquivos ou
-[alterar a severidade das regras][change the severity of rules].
+You can also [disable specific rules][disable individual rules]
+for all files or
+[change the severity of rules][].
 
 
-### Excluindo arquivos {:#excluding-files}
+### Excluding files
 
-Para excluir arquivos da análise estática, use a opção `exclude:` do analyzer.
-Você pode listar arquivos individuais ou
-usar a sintaxe de padrões [glob]({{site.pub-pkg}}/glob).
-Todos os padrões glob devem ser relativos ao
-diretório que contém o arquivo `analysis_options.yaml`.
+To exclude files from static analysis, use the `exclude:` analyzer option.
+You can list individual files, or 
+use [glob]({{site.pub-pkg}}/glob) pattern syntax.
+All usages of glob patterns should be relative to the
+directory containing the `analysis_options.yaml` file.
 
 <?code-excerpt "analysis_alt/analysis_options.yaml (exclude)" plaster="none"?>
 ```yaml
@@ -518,28 +517,29 @@ analyzer:
     - test/_data/**
 ```
 
-<a id="suppressing-rules-for-a-file"></a>
-### Suprimindo diagnósticos de um arquivo {:#suppressing-diagnostics-for-a-file}
+<FragmentTarget id="suppressing-rules-for-a-file" />
 
-Para ignorar um diagnóstico específico que não seja de erro em um arquivo específico,
-adicione um comentário `ignore_for_file` ao arquivo:
+### Suppressing diagnostics for a file
+
+To ignore a specific non-error diagnostic for a specific file,
+add an `ignore_for_file` comment to the file:
 
 <?code-excerpt "analysis/lib/assignment.dart (ignore_for_file)" replace="/, \w+//g"?>
 ```dart
 // ignore_for_file: unused_local_variable
 ```
 
-Isso vale para o arquivo inteiro, antes ou depois do comentário, e é
-especialmente útil para código gerado.
+This acts for the whole file, before or after the comment, and is
+particularly useful for generated code.
 
-Para suprimir mais de um diagnóstico, use uma lista separada por vírgulas:
+To suppress more than one diagnostic, use a comma-separated list:
 
 <?code-excerpt "analysis/lib/assignment.dart (ignore_for_file)"?>
 ```dart
 // ignore_for_file: unused_local_variable, duplicate_ignore, dead_code
 ```
 
-Para suprimir todas as regras do linter, adicione o especificador `type=lint`:
+To suppress all linter rules, add a `type=lint` specifier:
 
 <?code-excerpt "analysis/lib/ignore_lints.dart (ignore_type_for_file)"?>
 ```dart
@@ -547,16 +547,17 @@ Para suprimir todas as regras do linter, adicione o especificador `type=lint`:
 ```
 
 :::version-note
-O suporte ao especificador `type=lint` foi adicionado no Dart 2.15.
+Support for the `type=lint` specifier was added in Dart 2.15.
 :::
 
-<a id="suppressing-rules-for-a-line-of-code"></a>
-### Suprimindo diagnósticos de uma linha de código {:#suppressing-diagnostics-for-a-line-of-code}
+<FragmentTarget id="suppressing-rules-for-a-line-of-code" />
 
-Para suprimir um diagnóstico específico que não seja de erro em uma linha específica de código Dart,
-coloque um comentário `ignore` acima da linha de código.
-Aqui está um exemplo de como ignorar código que causa um erro em tempo de execução,
-como você poderia fazer em um teste de linguagem:
+### Suppressing diagnostics for a line of code
+
+To suppress a specific non-error diagnostic on a specific line of Dart code,
+put an `ignore` comment above the line of code. 
+Here's an example of ignoring code that causes a runtime error, 
+as you might do in a language test:
 
 <?code-excerpt "analysis/lib/assignment.dart (invalid_assignment)"?>
 ```dart
@@ -564,7 +565,7 @@ como você poderia fazer em um teste de linguagem:
 int x = '';
 ```
 
-Para suprimir mais de um diagnóstico, forneça uma lista separada por vírgulas:
+To suppress more than one diagnostic, supply a comma-separated list:
 
 <?code-excerpt "analysis/lib/assignment.dart (ignore-more)"?>
 ```dart
@@ -572,20 +573,20 @@ Para suprimir mais de um diagnóstico, forneça uma lista separada por vírgulas
 const x = y;
 ```
 
-Como alternativa, acrescente o comentário ignore à linha à qual ele se aplica:
+Alternatively, append the ignore comment to the line that it applies to:
 
 <?code-excerpt "analysis/lib/assignment.dart (single-line)"?>
 ```dart
 int x = ''; // ignore: invalid_assignment
 ```
 
-### Suprimindo diagnósticos em um arquivo pubspec {:#suppressing-diagnostics-in-a-pubspec-file}
+### Suppressing diagnostics in a pubspec file
 
-Se você precisar suprimir um diagnóstico que não seja de erro do analyzer
-em um arquivo `pubspec.yaml`, adicione um comentário `ignore` acima da linha afetada.
+If you need to suppress a non-error diagnostic from the analyzer
+in a `pubspec.yaml` file, add an `ignore` comment above the affected line.
 
-O exemplo a seguir ignora o lint [`sort_pub_dependencies`][] porque
-a dependência `flutter` deve vir primeiro:
+The following example ignores the [`sort_pub_dependencies`][] lint
+as it wants to put the `flutter` dependency first:
 
 ```yaml title="pubspec.yaml".
 dependencies:
@@ -597,43 +598,42 @@ dependencies:
 ```
 
 :::version-note
-O suporte a comentários ignore em arquivos `pubspec.yaml` foi adicionado no Dart 3.3.
-Se você estiver usando o Dart 3.2 ou anterior,
-o diagnóstico ignorado ainda será disparado.
+Support for ignore comments in `pubspec.yaml` files was added in Dart 3.3.
+If you are using Dart 3.2 or earlier,
+the ignored diagnostic will still be triggered.
 :::
 
 [`sort_pub_dependencies`]: /tools/linter-rules/sort_pub_dependencies
 
-## Personalizando as regras de análise {:#customizing-analysis-rules}
+## Customizing analysis rules
 
-Cada [diagnóstico do analyzer][analyzer diagnostics] e
-[regra do linter][linter rules] tem uma severidade padrão.
-Você pode usar o arquivo de opções de análise para alterar
-a severidade de regras individuais ou para sempre ignorar algumas regras.
+Each [analyzer diagnostic][analyzer diagnostics] and
+[linter rule][linter rules] has a default severity.
+You can use the analysis options file to change
+the severity of individual rules, or to always ignore some rules.
 
-O analyzer oferece suporte a três níveis de severidade:
+The analyzer supports three severity levels:
 
 `info`
-: Uma mensagem informativa que não faz a análise falhar.
-  Exemplo: [`dead_code`][dead_code]
+: An informational message that doesn't cause analysis to fail.
+  Example: [`dead_code`][dead_code]
 
 `warning`
-: Um aviso que não faz a análise falhar, a menos que
-  o analyzer esteja configurado para tratar avisos como erros.
-  Exemplo: [`invalid_null_aware_operator`][invalid_null_aware_operator]
+: A warning that doesn't cause analysis to fail unless
+  the analyzer is configured to treat warnings as errors.
+  Example: [`invalid_null_aware_operator`][invalid_null_aware_operator]
 
 `error`
-: Um erro que faz a análise falhar.
-  Exemplo: [`invalid_assignment`][invalid_assignment]
+: An error that causes analysis to fail.
+  Example: [`invalid_assignment`][invalid_assignment]
 
 
-### Ignorando regras {:#ignoring-rules}
+### Ignoring rules
 
-Você pode ignorar [diagnósticos do analyzer][analyzer diagnostics] e
-[regras do linter][linter rules] específicos
-usando o campo `errors:`.
-Liste a regra, seguida de <code>:&nbsp;ignore</code>. Por exemplo, o arquivo
-de opções de análise a seguir instrui as ferramentas de análise a ignorar a regra TODO:
+You can ignore specific [analyzer diagnostics][] and [linter rules][]
+by using the `errors:` field.
+List the rule, followed by <code>:&nbsp;ignore</code>. For example, the following
+analysis options file instructs the analysis tools to ignore the TODO rule:
 
 <?code-excerpt "analysis_alt/analysis_options.yaml (errors)" to="ignore"?>
 ```yaml
@@ -643,13 +643,13 @@ analyzer:
 ```
 
 
-### Alterando a severidade das regras {:#changing-the-severity-of-rules}
+### Changing the severity of rules
 
-Você pode alterar globalmente a severidade de uma regra específica.
-Essa técnica funciona tanto para problemas comuns de análise quanto para lints.
-Por exemplo, o arquivo de opções de análise a seguir instrui as ferramentas de análise a
-tratar atribuições inválidas como avisos e retornos ausentes como erros,
-e a fornecer informações (mas não um aviso ou erro) sobre código morto:
+You can globally change the severity of a particular rule.
+This technique works for regular analysis issues as well as for lints.
+For example, the following analysis options file instructs the analysis tools to
+treat invalid assignments as warnings and missing returns as errors,
+and to provide information (but not a warning or error) about dead code:
 
 <?code-excerpt "analysis_alt/analysis_options.yaml (errors)" remove="ignore"?>
 ```yaml
@@ -660,34 +660,34 @@ analyzer:
     dead_code: info
 ```
 
-## Configurando o `dart format` {:#configuring-dart-format}
+## Configuring `dart format`
 
-Você pode configurar o comportamento do [`dart format`][`dart format`] adicionando uma
-seção `formatter` ao arquivo de opções de análise.
+You can configure the behavior of [`dart format`][] by adding a
+`formatter` section to the analysis options file.
 
-### Opções configuráveis {:#configurable-options}
+### Configurable options
 
 #### `page_width`
 
-Você pode especificar o `page_width` (comprimento de linha) desejado.
-O padrão é 80 caracteres.
+You can specify your preferred `page_width` (line length).
+The default is 80 characters.
 
-Para mais informações, leia [Configurando a largura de página do formatador][Configuring formatter page width].
+For more information, read [Configuring formatter page width][].
 
 #### `trailing_commas`
 
-Você pode configurar como o formatador trata as vírgulas finais
-nas listas de argumentos e de parâmetros
-usando a opção `trailing_commas`.
-Ela aceita um de dois valores:
+You can configure how the formatter handles trailing commas
+in argument and parameter lists
+using the `trailing_commas` option.
+It accepts one of two values:
 
-`automate` (padrão)
-: O formatador adiciona e remove vírgulas finais com base na
-  sua decisão de dividir a construção ao redor.
+`automate` (default)
+: The formatter adds and removes trailing commas based on
+  its decision to split the surrounding construct.
 
 `preserve`
-: Uma vírgula final força a construção ao redor a ser dividida.
-  O formatador adiciona uma vírgula final quando divide uma construção, mas não remove uma.
+: A trailing comma forces the surrounding construct to split.
+  The formatter adds a trailing comma when it splits a construct but does not remove one.
 
 ```yaml title="analysis_options.yaml"
 formatter:
@@ -695,14 +695,14 @@ formatter:
   trailing_commas: preserve
 ```
 
-## Recursos {:#resources}
+## Resources
 
-Use os recursos a seguir para saber mais sobre análise estática no Dart:
+Use the following resources to learn more about static analysis in Dart:
 
-* [Sistema de tipos do Dart][type-system]
-* [Regras do linter do Dart][linter rules]
-* [pacote analyzer]({{site.pub-pkg}}/analyzer)
-* [Solucionar problemas de desempenho do analyzer][Troubleshoot analyzer performance]
+* [Dart's type system][type-system]
+* [Dart linter rules][linter rules]
+* [analyzer package]({{site.pub-pkg}}/analyzer)
+* [Troubleshoot analyzer performance][]
 
 [invalid_null_aware_operator]: /tools/diagnostics/invalid_null_aware_operator
 [analyzer diagnostics]: /tools/diagnostics

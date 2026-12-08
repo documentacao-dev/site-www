@@ -1,19 +1,18 @@
 ---
-ia-translate: true
 title: Dart DevTools
 shortTitle: DevTools
-description: Um conjunto de ferramentas de depuração e desempenho.
+description: A suite of debugging and performance tools.
 ---
 
-Dart DevTools é um conjunto de ferramentas de depuração e desempenho
-para Dart e Flutter.
-Essas ferramentas são distribuídas como parte da ferramenta `dart`
-e interagem com ferramentas como IDEs, `dart run` e `webdev`.
+Dart DevTools is a suite of debugging and performance tools
+for Dart and Flutter.
+These tools are distributed as part of the `dart` tool
+and interact with tools such as IDEs, `dart run`, and `webdev`.
 
 <img src="/assets/img/tools/devtools.png" width="800" alt="Screenshot of DevTools' Memory page">
 
-A tabela a seguir mostra quais ferramentas
-você pode usar com tipos comuns de aplicações Dart.
+The following table shows which tools
+you can use with common Dart app types.
 
 {% assign y = '<span class="material-symbols user-select-none" title="Supported" aria-label="Supported">done</span>' %}
 {% assign b = '&nbsp;' %}
@@ -23,7 +22,7 @@ você pode usar com tipos comuns de aplicações Dart.
   assign b = '<span class="material-symbols" title="use browser tools instead">web</span>'
 {% endcomment %}
 
-| Ferramenta            | [Flutter mobile ou desktop][Flutter devtools] | [Flutter web][Flutter devtools] | [Outras web][Other web] | [Linha de comando][Command-line] |
+| Tool                  | [Flutter mobile or desktop][Flutter devtools] | [Flutter web][Flutter devtools] | [Other web][] | [Command-line][] |
 |-----------------------|:---------------------------------------------:|:-------------------------------:|:-------------:|:----------------:|
 | [Debugger][]          |                     {{y}}                     |              {{y}}              |     {{y}}     |      {{y}}       |
 | [Logging view]        |                     {{y}}                     |              {{y}}              |     {{y}}     |      {{y}}       |
@@ -36,35 +35,35 @@ você pode usar com tipos comuns de aplicações Dart.
 
 {:.table .table-striped .nowrap}
 
-Para informações sobre como usar o Dart DevTools com cada tipo de aplicação
-(por exemplo, aplicações de linha de comando),
-clique no tipo de aplicação na linha superior.
-Para detalhes sobre ferramentas individuais
-(por exemplo, o debugger),
-clique no nome da ferramenta na coluna da esquerda.
+For information about using Dart DevTools with each app type
+(for example, command-line apps),
+click the app type in the top row.
+For details about individual tools
+(for example, the debugger),
+click the tool name in the left column.
 
-Como a tabela mostra, o debugger e a logging view
-são as únicas partes do Dart DevTools disponíveis para todos os tipos de aplicação.
-Aplicações web não podem usar as views de timeline, memory e performance;
-em vez disso, elas podem usar ferramentas do navegador, como o [Chrome DevTools.][]
-O Flutter inspector funciona apenas para aplicações Flutter;
-outras aplicações web devem usar ferramentas do navegador, como o Chrome DevTools.
+As the table shows, the debugger and the logging view
+are the only parts of Dart DevTools that are available to all app types.
+Web apps can't use the timeline, memory, and performance views;
+instead, they can use browser tools such as the [Chrome DevTools.][]
+The Flutter inspector works only for Flutter apps;
+other web apps should use browser tools such as the Chrome DevTools.
 
-<a id="using-devtools-with-a-command-line-apps" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-command-line-apps" />
 
-## Aplicações de linha de comando {:#command-line-apps}
+## Command-line apps
 
-Você pode usar o DevTools para realizar depuração em nível de código-fonte
-ou para visualizar informações gerais de log e diagnóstico
-de uma aplicação de linha de comando em execução.
+You can use DevTools to perform source-level debugging 
+or to view general log and diagnostics information
+for a running command-line app.
 
 
-### 1. Inicie a aplicação de destino {:#1-start-the-target-app}
+### 1. Start the target app
 
-Use o comando `dart run --observe` para executar o arquivo principal
-da aplicação Dart de linha de comando que você quer depurar ou observar.
-Opcionalmente, adicione `--pause-isolates-on-start`,
-que interrompe automaticamente a execução no início do script.
+Use the `dart run --observe` command to execute the main file
+for the Dart command-line app that you want to debug or observe.
+Optionally add `--pause-isolates-on-start`,
+which automatically breaks execution at the start of the script.
 
 ```console
 $ cd path/to/dart/app
@@ -74,46 +73,44 @@ The Dart VM service is listening on http://127.0.0.1:8181/afZySiNbDPg=/
 The Dart DevTools debugger and profiler is available at: http://127.0.0.1:8181/afZySiNbDPg=/devtools/#/?uri=ws%3A%2F%2F127.0.0.1%3A8181%2FafZySiNbDPg%3D%2Fws
 ```
 
-Anote a URL do **Dart DevTools debugger and profiler**.
-Você vai precisar dela no próximo passo.
+Note the **Dart DevTools debugger and profiler** URL.
+You'll need it in the next step.
 
 :::important
-Esta URL contém um token de segurança e
-é diferente a cada execução da sua aplicação.
-Se você parar a aplicação e executá-la novamente,
-precisará se conectar ao DevTools com a nova URL.
+This URL contains a security token and
+is different for each run of your app.
+If you stop your app and rerun it,
+then you need to connect to DevTools with the new URL.
 :::
 
-### 2. Abra o DevTools e conecte-se à aplicação de destino {:#2-open-devtools-and-connect-to-the-target-app}
+### 2. Open DevTools and connect to the target app
 
-Copie a URL do **Dart DevTools debugger and profiler**
-e cole-a na barra de endereços de uma janela do Chrome.
+Copy the **Dart DevTools debugger and profiler** URL,
+and paste it into the address bar of a Chrome browser window.
 
-Quando você acessar essa URL no Chrome,
-a interface do Dart DevTools aparece,
-exibindo informações sobre a aplicação de destino.
-Clique em **Debugger** para começar a depurar a aplicação.
+When you visit that URL in Chrome,
+the Dart DevTools UI appears,
+displaying information about the target app.
+Click **Debugger** to start debugging the app.
 
-<a id="command-line-apps" aria-hidden="true"></a>
+## VS Code debug configurations
 
-## Configurações de depuração no VS Code {:#vs-code-debug-configurations}
+Configure VS Code to launch Dart command-line apps with DevTools enabled to access features like the Timeline view.
 
-Configure o VS Code para iniciar aplicações Dart de linha de comando com o DevTools habilitado, para acessar recursos como a view de Timeline.
+### Debug configurations in VS Code
 
-### Configurações de depuração no VS Code {:#debug-configurations-in-vs-code}
+The following table shows examples of VS Code debug configurations for Dart apps:
 
-A tabela a seguir mostra exemplos de configurações de depuração do VS Code para aplicações Dart:
-
-| Configuração | `vmAdditionalArgs` | Descrição |
+| Configuration | `vmAdditionalArgs` | Description |
 |---------------|---------------------|-------------|
-| Depuração padrão do VS Code | `[]` | Depuração padrão. Inclui debugger e logging; exclui dados de timeline. |
-| Com streams de timeline | `["--timeline_streams=VM,Isolate,GC"]` | Habilita streams de timeline para o perfil de timeline, memória e performance. |
+| Default VS Code debug | `[]` | Standard debugging. Includes debugger and logging; excludes timeline data. |
+| With timeline streams | `["--timeline_streams=VM,Isolate,GC"]` | Enables timeline streams for timeline, memory, and performance profiling. |
 
 {:.table .table-striped}
 
-### Exemplo de launch.json {:#example-launch-json}
+### Example launch.json
 
-Para habilitar os eventos de timeline, adicione esta configuração ao seu `.vscode/launch.json`:
+To enable timeline events, add this configuration to your `.vscode/launch.json`:
 
 ```json
 {
@@ -132,41 +129,41 @@ Para habilitar os eventos de timeline, adicione esta configuração ao seu `.vsc
 }
 ```
 
-Substitua `"main.dart"` pelo caminho do arquivo principal da sua aplicação.
+Replace `"main.dart"` with the path to your app's main file.
 
-### Conecte o DevTools {:#connect-devtools}
+### Connect DevTools
 
-1. Inicie a depuração no VS Code usando a configuração de launch configurada.
+1. Start debugging in VS Code using the configured launch configuration.
 
-2. No Debug Console ou na saída do terminal do VS Code, procure uma linha semelhante a:
+2. In the VS Code Debug Console or terminal output, look for a line similar to:
    ```
    The Dart DevTools debugger and profiler is available at: http://127.0.0.1:8181/aBcDeFg123=/devtools/#/?uri=...
    ```
 
-3. Copie a URL do DevTools e cole-a em uma janela do Chrome.
+3. Copy the DevTools URL and paste it into a Chrome browser window.
 
-4. No DevTools, visualize a timeline, a memória e a performance da sua aplicação em execução.
+4. In DevTools, view the timeline, memory, and performance for your running app.
 
-<a id="using-devtools-with-a-flutter-app" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-flutter-app" />
 
-## Aplicações Flutter {:#flutter-apps}
+## Flutter apps
 
-Para detalhes sobre como usar o DevTools com uma aplicação Flutter em qualquer plataforma
-(incluindo web), consulte a
-[documentação do DevTools no flutter.dev.][Flutter devtools]
+For details on using DevTools with a Flutter app for any platform
+(including web) see the
+[DevTools documentation on flutter.dev.][Flutter devtools]
 
-<a id="using-devtools-with-a-non-flutter-web-app" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-non-flutter-web-app" />
 
-## Outras aplicações web {:#other-web-apps}
+## Other web apps
 
-Para iniciar uma aplicação web de modo que você possa usar o Dart DevTools,
-use o comando `webdev serve` com a flag `--debug` ou `--debug-extension`:
+To launch a web app so that you can use Dart DevTools,
+use the `webdev serve` command with the `--debug` or `--debug-extension` flag:
 
 ```console
 $ webdev serve --debug
 ```
 
-Para mais informações, consulte [Depurando aplicações web em Dart][Debugging Dart web apps].
+For more information, see [Debugging Dart web apps][].
 
 [App size tool]: {{site.flutter-docs}}/tools/devtools/app-size
 [Chrome DevTools.]: https://developer.chrome.com/docs/devtools/

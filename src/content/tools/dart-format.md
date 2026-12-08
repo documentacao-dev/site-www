@@ -1,81 +1,80 @@
 ---
-ia-translate: true
 title: dart format
-description: Ferramenta de linha de comando para formatar código-fonte Dart.
+description: Command-line tool for formatting Dart source code.
 ---
 
-Para atualizar seu código para seguir as
-[diretrizes de formatação do Dart][dart-guidelines],
-use o comando `dart format`.
-Essa formatação segue o mesmo padrão que você obtém
-ao usar um IDE ou editor com suporte a Dart.
+To update your code to follow the
+[Dart formatting guidelines][dart-guidelines],
+use the `dart format` command.
+This formatting follows what you get
+when using an IDE or editor with Dart support.
 
 {% render 'tools/dart-tool-note.md' %}
 
-## Especifique os arquivos a formatar {:#specify-files-to-format}
+## Specify files to format
 
-Para reformatar um ou mais arquivos Dart,
-forneça uma lista de caminhos para os arquivos ou diretórios desejados.
+To reformat one or more Dart files,
+provide a list of paths to the desired files or directories.
 
-### Especifique um caminho {:#specify-one-path}
+### Specify one path
 
-Forneça o caminho de um arquivo ou diretório.
-Se você passar um caminho de diretório,
-o `dart format` também percorre os subdiretórios.
+Provide the path to one file or directory.
+If you pass a directory path,
+`dart format` recurses into its subdirectories as well.
 
-**Exemplo:** para formatar todos os arquivos Dart no diretório atual ou abaixo dele:
+**Example:** To format all the Dart files in or under the current directory:
 
 ```console
 $ dart format .
 ```
 
-### Especifique múltiplos caminhos {:#specify-multiple-paths}
+### Specify multiple paths
 
-Para especificar vários arquivos ou diretórios, use uma lista separada por espaços.
+To specify multiple files or directories, use a space-delimited list.
 
-**Exemplo:** para formatar todos os arquivos Dart no diretório `lib`,
-mais um arquivo Dart no diretório `bin`:
+**Example:** To format all Dart files under the `lib` directory,
+plus one Dart file under the `bin` directory:
 
 ```console
 $ dart format lib bin/updater.dart 
 ```
 
-### Evite sobrescrever arquivos Dart {:#prevent-overwriting-dart-files}
+### Prevent overwriting Dart files
 
-Por padrão, o `dart format` **sobrescreve** os arquivos Dart.
+By default, `dart format` **overwrites** the Dart files.
 
-* Para não sobrescrever os arquivos, adicione a flag `--output` ou `-o`.
-* Para obter o conteúdo dos arquivos formatados, adicione `-o show` ou `-o json`.
-* Para ver apenas quais arquivos _seriam_ alterados, adicione `-o none`.
+* To not overwrite the files, add the `--output` or `-o` flag.
+* To get the contents of the formatted files, add `-o show` or `-o json`.
+* To see only which files _would_ change, add `-o none`.
 
 ```console
 $ dart format -o show bin/my_app.dart
 ```
 
-## Seja notificado quando houver alterações {:#notify-when-changes-occur}
+## Notify when changes occur
 
-Para fazer o `dart format` retornar um código de saída quando houver alterações de formatação,
-adicione a flag `--set-exit-if-changed`.
+To make `dart format` return an exit code when formatting changes occur,
+add the `--set-exit-if-changed` flag.
 
-* Se houver alterações, o comando `dart format` retorna o código de saída `1`.
-* Se não houver alterações, o comando `dart format` retorna o código de saída `0`.
+* If changes occur, the `dart format` command returns an exit code of `1`.
+* If changes don't occur, the `dart format` command returns an exit code of `0`.
 
-Use os códigos de saída com sistemas de integração contínua (CI)
-para que eles possam disparar outra ação em resposta ao código de saída.
+Use exit codes with continuous integration (CI) systems
+so they can trigger another action in response to the exit code.
 
 ```console
 $ dart format -o none --set-exit-if-changed bin/my_app.dart
 ```
 
-## Formatar ao salvar {:#format-on-save}
+## Format on save
 
-Muitos editores com suporte a Dart podem formatar
-seu código automaticamente ao salvar um arquivo.
+Many editors with Dart support can automatically 
+format your code when you save a file.
 
-### VS Code {:#vs-code}
+### VS Code
 
-Para ativar a formatação ao salvar no [VS Code](/tools/vs-code),
-adicione a seguinte entrada ao seu arquivo `settings.json`:
+To enable formatting on save in [VS Code](/tools/vs-code),
+add the following entry to your `settings.json` file:
 
 ```json
 {
@@ -85,90 +84,118 @@ adicione a seguinte entrada ao seu arquivo `settings.json`:
 }
 ```
 
-### IntelliJ e Android Studio {:#intellij-and-android-studio}
+### IntelliJ and Android Studio
 
-Para ativar a formatação ao salvar nas [IDEs da JetBrains](/tools/jetbrains-plugin),
-incluindo o IntelliJ IDEA e o Android Studio,
-siga as instruções deles sobre como
-[reformatar o código automaticamente ao salvar][ij-on-save].
+To enable formatting on save in [JetBrains IDEs](/tools/jetbrains-plugin),
+including IntelliJ IDEA and Android Studio,
+follow their instructions on how to
+[Automatically reformat code on save][ij-on-save].
 
 [ij-on-save]: https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html#reformat-on-save
 
-## O que muda? {:#what-changes}
+## What changes?
 
-O `dart format` faz as seguintes alterações de formatação:
+`dart format` makes the following formatting changes:
 
-* Remove espaços em branco.
-* Quebra cada linha para ter 80 caracteres ou menos.
-* Adiciona vírgulas finais a qualquer lista de argumentos ou parâmetros
-que se divida em várias linhas, e as remove das que não se dividem.
-* Pode mover comentários para antes ou depois de uma vírgula.
+* Removes whitespace.
+* Wraps every line to 80 characters long or shorter.
+* Adds trailing commas to any argument or parameter list
+that splits across multiple lines, and removes them from ones that don't.
+* Might move comments before or after a comma.
 
-Para saber mais sobre as melhores práticas para escrever e estilizar código Dart,
-consulte o [Dart style guide][].
+To learn more about best practices for writing and styling Dart code,
+check out the [Dart style guide][].
 
-### Configure o formatador {:#configure-the-formatter}
+### Configure the formatter
 
-Ao executar o `dart format`, o formatador usa por padrão
-um comprimento de linha de 80 caracteres ou menos.
-Configure o comportamento do formatador adicionando uma seção
-`formatter` de nível superior ao arquivo [`analysis_options.yaml`][].
+When you run `dart format`, the formatter defaults to
+80 character line length or shorter. 
+Configure the formatter's behavior by adding a top-level
+`formatter` section to the [`analysis_options.yaml`][] file.
 
-#### Largura da página {:#page-width}
+#### Page width
 
-Configure o comprimento de linha do seu projeto:
+Configure the line length for your project:
 
 ```yaml title="analysis_options.yaml"
 formatter:
   page_width: 123
 ```
 
-Como o arquivo de opções de análise geralmente fica na raiz,
-o comprimento de linha configurado se aplica a tudo no pacote.
+With the analysis options file typically at the root,
+the configured line length will apply to everything in the package.
 
-#### Preservar vírgulas finais {:#preserve-trailing-commas}
+#### Preserve trailing commas
 
-Por padrão, o `dart format` adiciona ou remove vírgulas finais
-conforme a construção seja dividida em várias linhas ou não.
-Para forçar uma construção a se dividir mesmo quando couber em uma linha,
-configure o formatador para preservar as vírgulas finais:
+By default, `dart format` adds or removes trailing commas
+based on whether the construct splits across multiple lines.
+To force a construct to split even when it fits on one line,
+configure the formatter to preserve trailing commas:
 
 ```yaml title="analysis_options.yaml"
 formatter:
   trailing_commas: preserve
 ```
 
-Quando essa opção está ativada, adicionar uma vírgula final a uma lista de argumentos,
-a uma lista de parâmetros ou a outras construções força o formatador a dividi-las
-em várias linhas, mesmo que caibam em uma só. Isso dá controle manual
-sobre as quebras de linha em construções específicas.
-Isso lhe dá controle manual sobre as quebras de linha em construções específicas.
+When enabled, adding a trailing comma to an argument list,
+parameter list, or other constructs, forces the formatter to split 
+it across multiple lines, even if it fits on one line. This provides 
+manual control over line breaks for specific constructs.
+This gives you manual control over line breaks for specific constructs.
 
-Para configurar o comprimento de linha de um arquivo individual,
-sobrescrevendo as opções de análise, adicione
-um comentário marcador no topo do arquivo, antes de qualquer outro código:
+Configure an individual file's line length,
+overriding the analysis options, by adding 
+a marker comment at the top of the file, before any other code:
 
 ```dart
 // dart format width=123
 ```
 
 :::version-note
-As opções configuráveis do formatador exigem
-uma [versão da linguagem][language version] de pelo menos 3.7.
-A opção `trailing_commas` exige pelo menos 3.8.
+Configurable formatter options require
+a [language version][] of at least 3.7.
+The `trailing_commas` option requires at least 3.8.
 :::
 
-## Saiba mais {:#learn-more}
+#### Disable formatting
 
-Para conhecer opções adicionais de linha de comando,
-use o comando `dart help` ou consulte a documentação do
-[pacote dart_style][dart_style]
+To disable formatting for a region of code,
+add `// dart format off` before the region and
+`// dart format on` after it to re-enable formatting.
+The marker comments must match exactly,
+and regions can't overlap or nest.
+
+<?code-excerpt "misc/lib/tools/dart_format.dart (disable-formatting)"?>
+```dart
+void main() {
+  // dart format off
+  const matrix = [
+    [ 1,  0,  0],
+    [ 0, -1,  0],
+    [-3,  4, 12],
+  ];
+  // dart format on
+
+  print(matrix);
+}
+```
+
+:::version-note
+The formatter respects `// dart format off` and `// dart format on` comments
+only in files with a [language version][] of at least 3.7.
+:::
+
+## Learn more
+
+To learn about additional command-line options,
+use the `dart help` command or see the documentation for the
+[dart_style package][dart_style]
 
 ```console
 $ dart help format
 ```
 
-Confira o [FAQ do formatador][formatter FAQ] para entender melhor o contexto das decisões de formatação.
+Check out the [formatter FAQ][] for more context behind formatting decisions.
 
 [Dart style guide]: /effective-dart/style
 [dart_style]: {{site.pub-pkg}}/dart_style

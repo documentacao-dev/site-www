@@ -233,7 +233,7 @@ Em troca, você tem as menores restrições como mantenedor da classe.
 Você pode adicionar novos métodos, transformar construtores em factory constructors, etc.
 sem se preocupar em quebrar usuários downstream.
 
-<a id="the-sealed-modifer" aria-hidden="true"></a>
+<FragmentTarget id="the-sealed-modifer" />
 
 ## O modificador `sealed` {:#the-sealed-modifier}
 
