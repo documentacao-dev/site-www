@@ -360,21 +360,21 @@ class Chunk {
 
 ### CONSIDERE incluir exemplos de código em comentários de documentação {:#consider-including-code-samples-in-doc-comments}
 
-Humans generalize well from examples,
-so even a single code sample makes an API easier to learn.
+As pessoas generalizam bem a partir de exemplos,
+então até um único exemplo de código torna uma API mais fácil de aprender.
 
-For Dart code samples in a package,
-consider keeping the code in an external file
-and embedding it with the `{@example}` directive.
-Referenced files can live in your [`example` directory][]
-or `test/` directory.
-You can format external Dart files with `dart format`,
-check them with `dart analyze`,
-and verify them with tests.
-This approach helps prevent typos
-and keeps examples from drifting out of sync with your API.
+Para exemplos de código Dart em um pacote,
+considere manter o código em um arquivo externo
+e incorporá-lo com a diretiva `{@example}`.
+Os arquivos referenciados podem ficar no seu [diretório `example`][`example` directory]
+ou no diretório `test/`.
+Você pode formatar arquivos Dart externos com `dart format`,
+analisá-los com `dart analyze`
+e verificá-los com testes.
+Essa abordagem ajuda a evitar erros de digitação
+e impede que os exemplos saiam de sincronia com a sua API.
 
-Mark a snippet region in an example file:
+Marque uma região do trecho em um arquivo de exemplo:
 
 <?code-excerpt "../../example/hello_world.dart" replace="/examples\/effective_dart\///g"?>
 ```dart title="example/hello_world.dart"
@@ -389,8 +389,8 @@ void main() {
 }
 ```
 
-Then embed that snippet on its own line in your doc comment
-by using the `{@example}` directive:
+Depois, incorpore esse trecho em uma linha própria no seu comentário de documentação,
+usando a diretiva `{@example}`:
 
 <?code-excerpt "greeter/greeter.dart"?>
 ```dart title="lib/greeter.dart" tag=good
@@ -400,21 +400,21 @@ by using the `{@example}` directive:
 String greet(String name) => 'Hello, $name!';
 ```
 
-When `dart doc` generates your API documentation,
-it replaces `{@example}` with a fenced code block.
-A leading `/` resolves the path from the package root,
-and `#<region>` extracts only the lines between
-`#region <region>` and `#endregion`
-(stripping common indentation and any `#hide` lines).
-For the full syntax,
-refer to the [`{@example}` directive documentation][example-directive].
+Quando o `dart doc` gera a documentação da sua API,
+ele substitui `{@example}` por um bloco de código delimitado.
+Uma `/` no início resolve o caminho a partir da raiz do pacote,
+e `#<region>` extrai apenas as linhas entre
+`#region <region>` e `#endregion`
+(removendo a indentação comum e as linhas `#hide`).
+Para a sintaxe completa,
+consulte a [documentação da diretiva `{@example}`][example-directive].
 
 :::version-note
-[`dart doc`][] supports the `{@example}` directive starting in Dart 3.13.
+[`dart doc`][] oferece suporte à diretiva `{@example}` a partir do Dart 3.13.
 :::
 
-As a simpler alternative,
-you can include a fenced code block directly in a doc comment:
+Como alternativa mais simples,
+você pode incluir um bloco de código delimitado diretamente em um comentário de documentação:
 
 <?code-excerpt "docs_good.dart (code-sample)"?>
 ````dart tag=good
@@ -532,7 +532,7 @@ class ToggleComponent {}
 class ToggleComponent {}
 ```
 
-## Markdown {:#markdown}
+## Markdown
 
 Você pode usar a maioria das formatações [markdown][] nos seus comentários de documentação e
 o `dart doc` as processará de acordo com o [pacote markdown.][markdown package.]

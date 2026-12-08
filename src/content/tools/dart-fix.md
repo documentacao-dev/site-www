@@ -1,54 +1,55 @@
 ---
+ia-translate: true
 title: dart fix
 description: >-
-  Command-line tool for applying analysis fixes and migrating API usages.
+  Ferramenta de linha de comando para aplicar correções de análise e migrar usos de API.
 ---
 
-The `dart fix` command
-finds and fixes two types of issues:
+O comando `dart fix`
+encontra e corrige dois tipos de problemas:
 
-* Analysis issues identified by [`dart analyze`][]
-  that have associated automated fixes
-  (sometimes called _quick fixes_ or _code actions_).
+* Problemas de análise identificados pelo [`dart analyze`][]
+  que têm correções automatizadas associadas
+  (às vezes chamadas de _quick fixes_ ou _code actions_).
 
-* Outdated API usages when updating to
-  newer releases of the Dart and Flutter SDKs
-  or dependencies that provide data-driven fixes.
+* Usos de API desatualizados ao atualizar para
+  versões mais recentes dos SDKs do Dart e do Flutter, ou de dependências
+  que fornecem correções orientadas a dados.
 
-  If you are a package maintainer,
-  to help your users migrate when you change your package's API,
-  you can author [data-driven fixes][].
+  Se você é mantenedor de um pacote,
+  para ajudar seus usuários a migrar quando você alterar a API do seu pacote,
+  pode criar [correções orientadas a dados][data-driven fixes].
 
 :::tip
-To learn about `dart fix` in a video format,
-check out this [deep dive][] on **Decoding Flutter**:
+Para aprender sobre o `dart fix` em formato de vídeo,
+confira este [deep dive][] sobre o **Decoding Flutter**:
 
 <YouTubeEmbed id="OBIuSrg_Quo" title="Using Dart analyze & Dart fix"></YouTubeEmbed>
 :::
 
 [deep dive]: {{site.yt.watch}}/OBIuSrg_Quo
 
-## Apply fixes
+## Aplique as correções {:#apply-fixes}
 
-To preview proposed changes, use the `--dry-run` flag:
+Para visualizar as alterações propostas, use a flag `--dry-run`:
 
 ```console
 $ dart fix --dry-run
 ```
 
-To apply the proposed changes, use the `--apply` flag:
+Para aplicar as alterações propostas, use a flag `--apply`:
 
 ```console
 $ dart fix --apply
 ```
 
-## Options for `dart fix`
+## Opções para `dart fix` {:#options-for-dart-fix}
 
-The following options can be used with the `dart fix` command.
+As opções a seguir podem ser usadas com o comando `dart fix`.
 
 ### `-h`, `--help`
 
-Print usage information for `dart fix`.
+Exibe as informações de uso do `dart fix`.
 
 ```console
 $ dart fix --help
@@ -56,7 +57,7 @@ $ dart fix --help
 
 ### `-n`, `--dry-run`
 
-Preview the proposed changes without modifying any files.
+Visualiza as alterações propostas sem modificar nenhum arquivo.
 
 ```console
 $ dart fix --dry-run
@@ -64,7 +65,7 @@ $ dart fix --dry-run
 
 ### `--apply`
 
-Apply the proposed changes directly to the source files.
+Aplica as alterações propostas diretamente nos arquivos de código-fonte.
 
 ```console
 $ dart fix --apply
@@ -72,8 +73,8 @@ $ dart fix --apply
 
 ### `--code`
 
-Apply fixes only for one or more specific diagnostic codes.
-Specify multiple diagnostic codes as a comma-separated list.
+Aplica correções apenas para um ou mais códigos de diagnóstico específicos.
+Especifique vários códigos de diagnóstico como uma lista separada por vírgulas.
 
 ```console
 $ dart fix --apply --code=prefer_single_quotes,use_super_parameters
@@ -81,36 +82,36 @@ $ dart fix --apply --code=prefer_single_quotes,use_super_parameters
 
 ### `--compare-to-golden`
 
-Compare the result of applying fixes with
-golden files that contain the expected resulting code,
-without modifying the source files.
+Compara o resultado da aplicação das correções com
+arquivos golden que contêm o código resultante esperado,
+sem modificar os arquivos de código-fonte.
 
 ```console
 $ dart fix --compare-to-golden
 ```
 
-Package maintainers can use this option to verify their data-driven fixes.
-To learn how to configure and run these tests,
-see [Test your fixes][].
+Mantenedores de pacotes podem usar esta opção para verificar suas correções orientadas a dados.
+Para aprender a configurar e executar esses testes,
+consulte [Teste suas correções][Test your fixes].
 
 <FragmentTarget id="customization" />
 
-## Customize analysis-driven fixes {:#customize}
+## Personalize as correções baseadas em análise {:#customize}
 
-The `dart fix` command only applies fixes
-when there is a "problem" identified by a diagnostic.
-Some diagnostics, such as compilation errors, are implicitly enabled,
-while others, such as lints, must be explicitly enabled
-in the [analysis options file](/tools/analysis),
-as individual preferences for these vary.
+O comando `dart fix` aplica correções apenas
+quando há um "problema" identificado por um diagnóstico.
+Alguns diagnósticos, como erros de compilação, são habilitados implicitamente,
+enquanto outros, como lints, precisam ser habilitados explicitamente
+no [arquivo de opções de análise](/tools/analysis),
+já que as preferências individuais por eles variam.
 
-You can sometimes increase the number of fixes that can be applied
-by enabling additional lints.
-Note that not all diagnostics have associated fixes.
+Às vezes você pode aumentar o número de correções que podem ser aplicadas
+habilitando lints adicionais.
+Observe que nem todos os diagnósticos têm correções associadas.
 
-### Example
+### Exemplo {:#example}
 
-Imagine you have code like this:
+Imagine que você tenha um código assim:
 
 ```dart
 class Vector2d {
@@ -124,9 +125,9 @@ class Vector3d extends Vector2d {
 }
 ```
 
-Dart 2.17 introduced a new language feature called super initializers,
-which allows you to write the constructor of `Vector3d`
-with a more compact style:
+O Dart 2.17 introduziu um novo recurso de linguagem chamado super initializers,
+que permite escrever o construtor de `Vector3d`
+com um estilo mais compacto:
 
 ```dart
 class Vector3d extends Vector2d {
@@ -135,9 +136,9 @@ class Vector3d extends Vector2d {
 }
 ```
 
-To enable `dart fix` to upgrade existing code to use this feature,
-and to ensure that the analyzer warns you when you later forget to use it,
-configure your `analysis_options.yaml` file as follows:
+Para habilitar o `dart fix` a atualizar o código existente para usar esse recurso,
+e para garantir que o analyzer avise quando você esquecer de usá-lo depois,
+configure seu arquivo `analysis_options.yaml` da seguinte forma:
 
 ```yaml title="analysis_options.yaml"
 linter:
@@ -145,17 +146,17 @@ linter:
     - use_super_parameters
 ```
 
-Make sure your code enables the required [language version][].
-Super initializers were introduced in Dart 2.17,
-so update `pubspec.yaml` to have at least that
-in the lower SDK constraint:
+Certifique-se também de que seu código habilita a [versão da linguagem][language version] necessária.
+Os super initializers foram introduzidos no Dart 2.17,
+então atualize o `pubspec.yaml` para ter pelo menos essa versão
+na restrição inferior do SDK:
 
 ```yaml title="pubspec.yaml"
 environment:
   sdk: ">=2.17.0 <4.0.0"
 ```
 
-You should then see the following when viewing the proposed changes:
+Você deverá então ver o seguinte ao visualizar as alterações propostas:
 
 ```console
 $ dart fix --dry-run
@@ -167,38 +168,38 @@ lib/myapp.dart
   use_super_parameters • 1 fix
 ```
 
-To learn more about customizing analysis results and behavior,
-see [Customizing static analysis](/tools/analysis).
+Para saber mais sobre a personalização dos resultados e do comportamento da análise,
+consulte [Personalizando a análise estática](/tools/analysis).
 
-## IDE support
+## Suporte em IDEs {:#ide-support}
 
-When you open a project in an editor with Dart support,
-the Dart analyzer scans the project for issues that `dart fix` can repair.
-If it finds issues for repair,
-the editor can display prompts and offer quick fixes (code actions).
+Quando você abre um projeto em um editor com suporte ao Dart,
+o analyzer do Dart escaneia o projeto em busca de problemas que o `dart fix` pode corrigir.
+Se encontrar problemas para corrigir,
+o editor pode exibir avisos e oferecer quick fixes (code actions).
 
 <FragmentTarget id="vs-code-support" />
 
 ### VS Code
 
-In VS Code,
-the Dart extension displays a prompt when fixes are available:
+No VS Code,
+a extensão Dart exibe um aviso quando há correções disponíveis:
 
 <img src="/assets/img/tools/vscode/dart_fix_notification.png" width="550" height="175" alt="VS Code notification about 'dart fix'">
 
-After running `dart pub get` or `dart pub upgrade`,
-VS Code might also display this prompt if package changes
-add issues that `dart fix` can repair.
+Depois de executar `dart pub get` ou `dart pub upgrade`,
+o VS Code também pode exibir esse aviso se as alterações de pacotes
+adicionarem problemas que o `dart fix` pode corrigir.
 
-Save all of your files before running `dart fix`.
-This ensures that Dart uses the latest versions of your files.
+Salve todos os seus arquivos antes de executar `dart fix`.
+Isso garante que o Dart use as versões mais recentes dos seus arquivos.
 
-### IntelliJ IDEA and Android Studio
+### IntelliJ IDEA e Android Studio {:#intellij-idea-and-android-studio}
 
-In [JetBrains IDEs](/tools/jetbrains-plugin),
-press <kbd>Alt</kbd> + <kbd>Enter</kbd> on Windows or Linux
-or <kbd>Option</kbd> + <kbd>Return</kbd> on macOS
-on any highlighted code diagnostic to view and apply available quick fixes.
+Nas [IDEs da JetBrains](/tools/jetbrains-plugin),
+pressione <kbd>Alt</kbd> + <kbd>Enter</kbd> no Windows ou Linux
+ou <kbd>Option</kbd> + <kbd>Return</kbd> no macOS
+sobre qualquer diagnóstico de código destacado para ver e aplicar os quick fixes disponíveis.
 
 [`dart analyze`]: /tools/dart-analyze
 [data-driven fixes]: /tools/pub/data-driven-fixes

@@ -1,149 +1,146 @@
 ---
+ia-translate: true
 title: dart pub global
-description: Use dart pub global to run Dart scripts hosted on the pub.dev site from the command line.
+description: Use dart pub global para executar scripts Dart hospedados no site pub.dev a partir da linha de comando.
 ---
 
 :::version-note
-**Legacy command:** Support for `dart pub global` is legacy.
+**Comando legado:** o suporte a `dart pub global` é legado.
 
-* To install CLI tools globally as standalone, AOT-compiled binaries
-  with native build hook (`hook/build.dart`) support,
-  use [`dart install`][] (introduced in Dart 3.10),
-  along with `dart installed` and `dart uninstall`.
-* To run an executable from a remote package without installing it,
-  use [`dart run <package>@`][remote-run] (introduced in Dart 3.12).
+* Para instalar ferramentas de linha de comando globalmente como binários independentes, compilados AOT, com suporte a hooks de build nativos (`hook/build.dart`), use [`dart install`][] (introduzido no Dart 3.10), junto com `dart installed` e `dart uninstall`.
+* Para executar um executável de um pacote remoto sem instalá-lo, use [`dart run <package>@`][remote-run] (introduzido no Dart 3.12).
 
-**Migration note:** `dart install` places binaries
-in `$DART_DATA_HOME/install/bin/` (instead of `~/.pub-cache/bin/`).
-Ensure your `PATH` is updated appropriately.
-Additionally, because `dart install` and `dart run <package>@`
-create native executables,
-you can no longer pass Dart VM options at runtime.
+**Nota de migração:** `dart install` coloca os binários
+em `$DART_DATA_HOME/install/bin/` (em vez de `~/.pub-cache/bin/`).
+Certifique-se de que o seu `PATH` esteja atualizado de acordo.
+Além disso, como `dart install` e `dart run <package>@`
+criam executáveis nativos,
+você não pode mais passar opções da VM Dart em tempo de execução.
 :::
 
-_Global_ is one of the commands of the [pub tool](/tools/pub/cmd).
+_Global_ é um dos comandos da [ferramenta pub](/tools/pub/cmd).
 
-Pub's `global` option allows you to run Dart scripts from the
-command line when you are not currently inside a package.
-After [activating a package](#activating-a-package), you can
-[run scripts](#running-a-script) from that package's `bin` directory.
-[Deactivating a package](#deactivating-a-package) removes it from
-your list of globally available packages.
+A opção `global` do pub permite que você execute scripts Dart a partir da
+linha de comando quando não estiver dentro de um pacote.
+Depois de [ativar um pacote](#activating-a-package), você pode
+[executar scripts](#running-a-script) do diretório `bin` desse pacote.
+[Desativar um pacote](#deactivating-a-package) o remove da
+sua lista de pacotes disponíveis globalmente.
 
-For example, say you want to use [webdev][] to serve
-your Dart web application from the command line.
+Por exemplo, digamos que você queira usar o [webdev][] para servir
+sua aplicação web Dart a partir da linha de comando.
 
 ```console
 $ dart pub global activate webdev
 $ webdev serve
 ```
 
-If this doesn't work, you might need to
-[set up your path](#running-a-script-from-your-path).
+Se isso não funcionar, talvez seja necessário
+[configurar seu PATH](#running-a-script-from-your-path).
 
-To run a Dart script from within a package,
-from a package that your package depends on,
-or from a remote package, refer to [`dart run`][].
+Para executar um script Dart dentro de um pacote,
+de um pacote do qual o seu pacote depende,
+ou de um pacote remoto, consulte [`dart run`][].
 
-## Activating a package
+## Ativar um pacote {:#activating-a-package}
 
 ```plaintext
 dart pub global activate [--noexecutables] [--executable=<name>] [--overwrite] <package> [version-constraint]
 ```
 
-Activate a package when you want to be able to run
-one or more of its executable files from the command line.
-You can activate packages that live on the
-[pub.dev site]({{site.pub}}), a Git repository,
-or your local machine.
-Once you've activated a package, see [Running a
-script](#running-a-script) to run scripts from the package's
-`bin` directory.
+Ative um pacote quando quiser poder executar
+um ou mais de seus arquivos executáveis a partir da linha de comando.
+Você pode ativar pacotes que estão no
+[site pub.dev]({{site.pub}}), em um repositório Git
+ou na sua máquina local.
+Depois de ativar um pacote, veja [Executar um
+script](#running-a-script) para executar scripts do
+diretório `bin` do pacote.
 
-When you activate a package you can specify an optional version
-constraint.  See the [constraint](#options) flag for usage examples.
+Ao ativar um pacote, você pode especificar uma restrição de versão opcional.
+Veja a flag [constraint](#options) para exemplos de uso.
 
 :::note
-[`dart install`][] is a newer alternative to `dart pub global activate`.
+[`dart install`][] é uma alternativa mais recente ao `dart pub global activate`.
 :::
 
-### Activating a package on the pub.dev site
+### Ativar um pacote no site pub.dev {:#activating-a-package-on-the-pub-dev-site}
 
 ```console
 $ dart pub global activate <pub.dev package>
 ```
 
-Specify a package on the pub.dev site to activate it. For example:
+Especifique um pacote do site pub.dev para ativá-lo. Por exemplo:
 
 ```console
 $ dart pub global activate markdown
 ```
 
-### Activating a package with Git
+### Ativar um pacote com Git {:#activating-a-package-with-git}
 
 ```console
 $ dart pub global activate --source git <Git URL>
 $ dart pub global activate -sgit <Git URL>
 ```
 
-Use `--source git` (or `-sgit`, for short) to activate
-a package in a Git repository. The following examples,
-which activate the `async_await` package on
-[GitHub](https://github.com/), are equivalent:
+Use `--source git` (ou `-sgit`, para abreviar) para ativar
+um pacote em um repositório Git. Os exemplos a seguir,
+que ativam o pacote `async_await` no
+[GitHub](https://github.com/), são equivalentes:
 
 ```console
 $ dart pub global activate --source git https://github.com/dart-lang/async_await.git
 $ dart pub global activate -sgit https://github.com/dart-lang/async_await.git
 ```
 
-Pub expects to find the package in the root of the Git repository.
-To specify a different location,
-use the `--git-path` option with
-a path relative to the repository root:
+O pub espera encontrar o pacote na raiz do repositório Git.
+Para especificar outro local,
+use a opção `--git-path` com
+um caminho relativo à raiz do repositório:
 
 ```console
 $ dart pub global activate -sgit https://github.com/dart-lang/http.git --git-path pkgs/http/
 ```
 
-Pub uses the default branch of the Git repository. To specify a
-different branch or commit, use the `--git-ref` option:
+O pub usa o branch padrão do repositório Git. Para especificar um
+branch ou commit diferente, use a opção `--git-ref`:
 
 ```console
 $ dart pub global activate -sgit https://github.com/dart-lang/http.git --git-ref 36f98e900347335af2338a0e087538009b7de2f9
 ```
 
-### Activating a package on your local machine
+### Ativar um pacote na sua máquina local {:#activating-a-package-on-your-local-machine}
 
 ```console
 $ dart pub global activate --source path <path>
 ```
 
-Use `activate --source path <path>` to activate a package on your local machine.
-The following example activates the `stopwatch` package from the
-`~/dart` directory:
+Use `activate --source path <path>` para ativar um pacote na sua máquina local.
+O exemplo a seguir ativa o pacote `stopwatch` do
+diretório `~/dart`:
 
 ```console
 $ dart pub global activate --source path ~/dart/stopwatch
 ```
 
-### Updating an activated package
+### Atualizar um pacote ativado {:#updating-an-activated-package}
 
-Once a package has been activated, you can upgrade it by activating the
-package again.
+Depois que um pacote for ativado, você pode atualizá-lo ativando o
+pacote novamente.
 
-## Running a script
+## Executar um script {:#running-a-script}
 
-You can directly run a script from an activated package from the
-command line. If you are unable to run the script directly,
-you can also use `dart pub global run`.
+Você pode executar diretamente um script de um pacote ativado a partir da
+linha de comando. Se não conseguir executar o script diretamente,
+também pode usar `dart pub global run`.
 
-### Running a script from your PATH
+### Executar um script a partir do seu PATH {:#running-a-script-from-your-path}
 
-To run a script directly from the command line, add the [system cache][] `bin`
-directory to your `PATH` environment variable.
+Para executar um script diretamente pela linha de comando, adicione o diretório `bin`
+do [cache do sistema][system cache] à sua variável de ambiente `PATH`.
 
-For example, say you've activated the webdev package,
-but you still can't run the command:
+Por exemplo, digamos que você ativou o pacote webdev,
+mas ainda não consegue executar o comando:
 
 ```console
 $ dart pub global activate webdev
@@ -151,69 +148,68 @@ $ webdev serve
 -bash: webdev: command not found
 ```
 
-Verify that the `bin` directory for the system cache is in your path.
-The following `PATH` variable, on macOS, includes the system cache:
+Verifique se o diretório `bin` do cache do sistema está no seu PATH.
+A seguinte variável `PATH`, no macOS, inclui o cache do sistema:
 
 ```console
 $ echo $PATH
 /Users/<user>/homebrew/bin:/usr/local/bin:/usr/bin:/bin:[!/Users/<user>/.pub-cache/bin!]
 ```
 
-If this directory is missing from your `PATH`,
-locate the file for your platform and add it.
+Se esse diretório estiver faltando no seu `PATH`,
+localize o arquivo da sua plataforma e adicione-o.
 
-| Platform                             | Cache location                 |
+| Plataforma                           | Localização do cache           |
 |--------------------------------------|--------------------------------|
-| macOS or Linux                       | `$HOME/.pub-cache/bin`         |
+| macOS ou Linux                       | `$HOME/.pub-cache/bin`         |
 | Windows<sup><strong>*</strong></sup> | `%LOCALAPPDATA%\Pub\Cache\bin` |
 
 {:.table .table-striped}
 
-<sup><strong>*</strong></sup> The exact location of the system cache
-might vary for different versions of Windows.
+<sup><strong>*</strong></sup> A localização exata do cache do sistema
+pode variar em diferentes versões do Windows.
 
-You can now directly invoke the command:
+Agora você pode invocar o comando diretamente:
 
 ```console
 $ cd web_project
 $ [!webdev serve!]
 ```
 
-If the script still fails to run from the command line, the
-package might not be [configured](#configuring-package-executables) for
-this feature. You can still run the script using `dart pub global run`.
+Se o script ainda falhar ao ser executado pela linha de comando, o
+pacote pode não estar [configurado](#configuring-package-executables) para
+este recurso. Você ainda pode executar o script usando `dart pub global run`.
 
-### Running a script using `dart pub global run`
+### Executar um script usando `dart pub global run` {:#running-a-script-using-dart-pub-global-run}
 
 ```plaintext
 $ dart pub global run <package>:<executable> [args...]
 ```
 
 :::note
-[`dart run <package>[:<executable>]@`][remote-run] is a newer alternative
-to `dart pub global run` for executables declared in the `pubspec.yaml` file.
+[`dart run <package>[:<executable>]@`][remote-run] é uma alternativa mais recente ao `dart pub global run` para executáveis declarados no arquivo `pubspec.yaml`.
 :::
 
-Even if a script is not configured to be run from the command line,
-you can still use `dart pub global run`.
-The following command runs the `bin/bar.dart` script from the
-`foo` package, passing in two arguments.
+Mesmo que um script não esteja configurado para ser executado pela linha de comando,
+você ainda pode usar `dart pub global run`.
+O comando a seguir executa o script `bin/bar.dart` do
+pacote `foo`, passando dois argumentos.
 
 ```console
 $ dart pub global run foo:bar arg1 arg2
 ```
 
-### Configuring package executables
+### Configurar executáveis de pacote {:#configuring-package-executables}
 
-If you are not a package developer, you can skip this section.
+Se você não for um desenvolvedor de pacotes, pode pular esta seção.
 
-A package can expose some of its scripts as executables
-that can be run directly from the command line. The script or scripts
-must be listed in the
-[`executables`](/tools/pub/pubspec#executables)
-entry of the pubspec file.  For example, the following pubspec file
-identifies `bin/helloworld.dart` as an executable for the helloworld
-package:
+Um pacote pode expor alguns de seus scripts como executáveis
+que podem ser executados diretamente pela linha de comando. O script ou os scripts
+devem estar listados na
+entrada [`executables`](/tools/pub/pubspec#executables)
+do arquivo pubspec. Por exemplo, o seguinte arquivo pubspec
+identifica `bin/helloworld.dart` como um executável do pacote
+helloworld:
 
 ```yaml
 name: helloworld
@@ -222,52 +218,52 @@ executables:
   helloworld:
 ```
 
-Failing to list a script under the `executables` tag reduces the script's
-usability: unlisted scripts can be executed using `dart pub global run`, but not
-directly from the command line.
+Não listar um script na tag `executables` reduz a
+usabilidade do script: scripts não listados podem ser executados com `dart pub global run`, mas não
+diretamente pela linha de comando.
 
-## Deactivating a package
+## Desativar um pacote {:#deactivating-a-package}
 
 ```console
 $ dart pub global deactivate <package>
 ```
 
-Use `deactivate` to remove a package from the list of available
-global packages. For example:
+Use `deactivate` para remover um pacote da lista de
+pacotes globais disponíveis. Por exemplo:
 
 ```console
 $ dart pub global deactivate markdown
 ```
 
-You can no longer invoke the package's scripts using `dart pub global run`,
-or at the command line.
+Você não pode mais invocar os scripts do pacote com `dart pub global run`
+nem pela linha de comando.
 
-## Listing active packages
+## Listar pacotes ativos {:#listing-active-packages}
 
 ```console
 $ dart pub global list
 ```
 
-Use `list` to list all currently active packages.
+Use `list` para listar todos os pacotes atualmente ativos.
 
-## Options
+## Opções {:#options}
 
-For options that apply to all pub commands, see
-[Global options](/tools/pub/cmd#global-options).
+Para opções que se aplicam a todos os comandos do pub, veja
+[Opções globais](/tools/pub/cmd#global-options).
 
 ### `[version-constraint]`
 
 Use `dart pub global activate <package> [version-constraint]`
-to specify a specific version of the package.
-For example, the following command pulls
-the 0.6.0 version of the `markdown` package:
+para especificar uma versão específica do pacote.
+Por exemplo, o comando a seguir baixa
+a versão 0.6.0 do pacote `markdown`:
 
 ```console
 $ dart pub global activate markdown 0.6.0
 ```
 
-If you specify a range, pub picks the best version that meets that
-constraint. For example:
+Se você especificar um intervalo, o pub escolhe a melhor versão que atenda a essa
+restrição. Por exemplo:
 
 ```console
 $ dart pub global activate foo <3.0.0
@@ -276,19 +272,19 @@ $ dart pub global activate foo <3.0.0
 ### `--no-executables`
 
 Use `dart pub global activate <package> --no-executables`
-to globally activate the specified package,
-but not put any executables in `bin`.
-You have to use `dart pub global run` to run any executables.
+para ativar globalmente o pacote especificado,
+mas sem colocar nenhum executável em `bin`.
+Você precisa usar `dart pub global run` para executar qualquer executável.
 
-### `--executable=<name>` or `-x <name>`
+### `--executable=<name>` ou `-x <name>` {:#executablename-or-x-name}
 
-Use with `dart pub global activate`
-to add the specified executable to your PATH.
-You can pass more than one of these flags.
+Use com `dart pub global activate`
+para adicionar o executável especificado ao seu PATH.
+Você pode passar mais de uma dessas flags.
 
-For example, the following command adds `bar` and `baz`,
-(but not any other executables that `foo` might define)
-to your PATH.
+Por exemplo, o comando a seguir adiciona `bar` e `baz`
+(mas nenhum outro executável que `foo` possa definir)
+ao seu PATH.
 
 ```console
 $ dart pub global activate foo -x bar -x baz
@@ -297,9 +293,9 @@ $ dart pub global activate foo -x bar -x baz
 ### `--overwrite`
 
 Use `dart pub global activate <package> --overwrite`
-to overwrite any previously activated global executables
-with the same name. If you don't specify this flag,
-the preexisting executable will not be replaced.
+para sobrescrever quaisquer executáveis globais previamente ativados
+com o mesmo nome. Se você não especificar esta flag,
+o executável já existente não será substituído.
 
 
 {% render 'pub-problems.md' %}

@@ -1,7 +1,8 @@
 ---
-title: Dart's core libraries
-shortTitle: Core libraries
-description: Learn about Dart's core libraries and APIs.
+ia-translate: true
+title: Bibliotecas principais do Dart
+shortTitle: Bibliotecas principais
+description: Conheça as bibliotecas principais e as APIs do Dart.
 nextpage:
   url: /libraries/dart-core
   title: dart:core
@@ -13,112 +14,113 @@ nextpage:
   }
 </style>
 
-Dart has a rich set of core libraries that provide essentials for many everyday
-programming tasks such as 
-working on collections of objects (`dart:collection`), 
-making calculations (`dart:math`), 
-and encoding/decoding data (`dart:convert`). 
-Additional APIs are available in
-[commonly used packages](/resources/useful-packages).
+O Dart tem um rico conjunto de bibliotecas principais que oferecem recursos essenciais para muitas
+tarefas de programação do dia a dia, como
+trabalhar com coleções de objetos (`dart:collection`),
+fazer cálculos (`dart:math`)
+e codificar/decodificar dados (`dart:convert`).
+APIs adicionais estão disponíveis em
+[pacotes comumente usados](/resources/useful-packages).
 
-## Library tour
+## Tour pelas bibliotecas {:#library-tour}
 
-The following guides cover how to use major features of Dart's core libraries.
-They provide just an overview, and are by no means comprehensive.
-Whenever you need more details about a library or its members,
-consult the [Dart API reference.][Dart API]
+Os guias a seguir mostram como usar os principais recursos das bibliotecas principais do Dart.
+Eles oferecem apenas uma visão geral e de forma alguma são abrangentes.
+Sempre que precisar de mais detalhes sobre uma biblioteca ou seus membros,
+consulte a [referência da API do Dart.][Dart API]
 
 [dart:core](/libraries/dart-core)
-: Built-in types, collections, and other core functionality.
-  This library is automatically imported into every Dart program.
+: Tipos embutidos, coleções e outras funcionalidades principais.
+  Esta biblioteca é importada automaticamente em todo programa Dart.
 
 [dart:async](/libraries/dart-async)
-: Support for asynchronous programming, with classes such as Future and Stream.
+: Suporte para programação assíncrona, com classes como Future e Stream.
 
 [dart:math](/libraries/dart-math)
-: Mathematical constants and functions, plus a random number generator.
+: Constantes e funções matemáticas, além de um gerador de números aleatórios.
 
 [dart:convert](/libraries/dart-convert)
-: Encoders and decoders for converting between different data representations,
-  including JSON and UTF-8.
+: Encoders e decoders para converter entre diferentes representações de dados,
+  incluindo JSON e UTF-8.
 
 [dart:io](/libraries/dart-io)
-: I/O for programs that can use the Dart VM,
-  including Flutter apps, servers, and command-line scripts.
+: E/S para programas que podem usar a VM do Dart,
+  incluindo aplicações Flutter, servidores e scripts de linha de comando.
 
 [dart:js_interop](/interop/js-interop)
-: APIs for interop with the web platform.
+: APIs para interoperabilidade com a plataforma web.
 
 
-As mentioned, these pages are just an overview;
-they cover only a few dart:* libraries
-and no third-party libraries.
+Como mencionado, essas páginas são apenas uma visão geral;
+elas cobrem apenas algumas bibliotecas dart:*
+e nenhuma biblioteca de terceiros.
 
-For an overview of all libraries that Dart supports on different platforms,
-check out the [Multi-platform libraries](#multi-platform-libraries),
-[Native platform libraries](#native-platform-libraries), and
-[Web platform libraries](#web-platform-libraries) lists below.
+Para uma visão geral de todas as bibliotecas que o Dart oferece nas diferentes plataformas,
+veja as listas [Bibliotecas multiplataforma](#multi-platform-libraries),
+[Bibliotecas da plataforma nativa](#native-platform-libraries) e
+[Bibliotecas da plataforma web](#web-platform-libraries) abaixo.
 
-Other places to find library information are the
-[pub.dev site]({{site.pub}}) and the
-[Dart web developer library guide][webdev libraries].
-You can find API documentation for all dart:* libraries in the
-[Dart API reference][Dart API] or, if you're using Flutter,
-the [Flutter API reference][api-flutter].
+Outros lugares para encontrar informações sobre bibliotecas são o
+[site pub.dev]({{site.pub}}) e o
+[guia de bibliotecas para desenvolvedores web Dart][webdev libraries].
+Você pode encontrar a documentação da API de todas as bibliotecas dart:* na
+[referência da API do Dart][Dart API] ou, se estiver usando Flutter,
+na [referência da API do Flutter][api-flutter].
 
-To learn more about the Dart language,
-check out the [language documentation and samples](/language).
+Para saber mais sobre a linguagem Dart,
+veja a [documentação e os exemplos da linguagem](/language).
 
 [Dart API]: {{site.dart-api}}
 [webdev libraries]: /web/libraries
 [api-flutter]: {{site.flutter-api}}
 
-## Multi-platform libraries
+## Bibliotecas multiplataforma {:#multi-platform-libraries}
 
-The following table lists the Dart core libraries that work on all
-[Dart platforms](/overview#platform).
+A tabela a seguir lista as bibliotecas principais do Dart que funcionam em todas as
+[plataformas Dart](/overview#platform).
 
-| Library                                       | Notes                         |
+| Biblioteca                                    | Notas                         |
 |-----------------------------------------------|-------------------------------|
-| [`dart:core`][dart-core]<br>Built-in types, collections, and other core functionality for every Dart program. | |
-| [`dart:async`][dart-async], [`package:async`][package-async]<br>Support for asynchronous programming, with classes such as `Future` and `Stream`.<br>`package:async` provides additional utilities around the `Future` and `Stream` types. | |
-| [`dart:collection`][dart-collection], [`package:collection`][package-collection]<br>Classes and utilities that supplement the collection support in `dart:core`.<br>`package:collection` provides further collection implementations and functions for working on and with collections. | |
-| [`dart:convert`][dart-convert], [`package:convert`][package-convert]<br>Encoders and decoders for converting between different data representations, including JSON and UTF-8.<br>`package:convert` provides additional encoders and decoders. ||
-| [`dart:developer`][dart-developer]<br>Interaction with developer tools such as the debugger and inspector. | [Native JIT][jit] and the [development JavaScript compiler][] only |
-| [`dart:math`][dart-math]<br>Mathematical constants and functions, plus a random number generator. | |
-| [`dart:typed_data`][dart-typed_data], [`package:typed_data`][package-typed_data]<br>Lists that efficiently handle fixed sized data (for example, unsigned 8-byte integers) and SIMD numeric types.<br>`package:typed_data` provides further classes and functions working on typed data. | |
+| [`dart:core`][dart-core]<br>Tipos embutidos, coleções e outras funcionalidades principais para todo programa Dart. | |
+| [`dart:async`][dart-async], [`package:async`][package-async]<br>Suporte para programação assíncrona, com classes como `Future` e `Stream`.<br>`package:async` oferece utilitários adicionais para os tipos `Future` e `Stream`. | |
+| [`dart:collection`][dart-collection], [`package:collection`][package-collection]<br>Classes e utilitários que complementam o suporte a coleções em `dart:core`.<br>`package:collection` oferece implementações de coleções adicionais e funções para trabalhar com coleções. | |
+| [`dart:convert`][dart-convert], [`package:convert`][package-convert]<br>Encoders e decoders para converter entre diferentes representações de dados, incluindo JSON e UTF-8.<br>`package:convert` oferece encoders e decoders adicionais. ||
+| [`dart:developer`][dart-developer]<br>Interação com ferramentas de desenvolvedor, como o debugger e o inspector. | Apenas [Native JIT][jit] e o [compilador JavaScript de desenvolvimento][development JavaScript compiler] |
+| [`dart:math`][dart-math]<br>Constantes e funções matemáticas, além de um gerador de números aleatórios. | |
+| [`dart:typed_data`][dart-typed_data], [`package:typed_data`][package-typed_data]<br>Listas que lidam com eficiência com dados de tamanho fixo (por exemplo, inteiros sem sinal de 8 bytes) e tipos numéricos SIMD.<br>`package:typed_data` oferece classes e funções adicionais que trabalham com dados tipados. | |
 
 {:.table .table-striped}
 
-## Native platform libraries
+## Bibliotecas da plataforma nativa {:#native-platform-libraries}
 
-The following table lists the Dart core libraries that work on the
-[Dart native platform](/overview#native-platform) (AOT- and JIT-compiled code).
+A tabela a seguir lista as bibliotecas principais do Dart que funcionam na
+[plataforma nativa do Dart](/overview#native-platform) (código compilado AOT e JIT).
 
-| Library                                       | Notes                         |
+| Biblioteca                                    | Notas                         |
 |-----------------------------------------------|-------------------------------|
-| [`dart:ffi`][dart-ffi], [`package:ffi`][package-ffi]<br>A foreign function interface that lets Dart code use native C APIs.<br>`package:ffi` contains utilities incl. support for converting Dart strings and C strings. | |
-| [`dart:io`][dart-io], [`package:io`][package-io]<br>File, socket, HTTP, and other I/O support for non-web applications.<br>`package:io` provides functionality including support for ANSI colors, file copying, and standard exit codes. | |
-| [`dart:isolate`][dart-isolate]<br> Concurrent programming using isolates: independent workers similar to threads. | |
-| [`dart:mirrors`][dart-mirrors] *(legacy)* <br>Basic reflection with support for introspection and dynamic invocation. | Deprecated, [Native JIT][jit] only (_not_&nbsp;Flutter) |
+| [`dart:ffi`][dart-ffi], [`package:ffi`][package-ffi]<br>Uma interface de função externa que permite ao código Dart usar APIs C nativas.<br>`package:ffi` contém utilitários, incluindo suporte para converter strings do Dart e strings C. | |
+| [`dart:io`][dart-io], [`package:io`][package-io]<br>Suporte a arquivos, sockets, HTTP e outras operações de E/S para aplicações não web.<br>`package:io` oferece funcionalidades como suporte a cores ANSI, cópia de arquivos e códigos de saída padrão. | |
+| [`dart:isolate`][dart-isolate]<br> Programação concorrente usando isolates: workers independentes, semelhantes a threads. | |
+| [`dart:mirrors`][dart-mirrors] *(legado)* <br>Reflexão básica com suporte a introspecção e invocação dinâmica. | Descontinuada, apenas [Native JIT][jit] (_não_&nbsp;Flutter) |
 
 {:.table .table-striped}
 
-## Web platform libraries
+## Bibliotecas da plataforma web {:#web-platform-libraries}
 
-Use these libraries and packages to access browser APIs and
-interact with JavaScript on the [Dart web platform][].
-To learn more about these libraries, check out [JavaScript interoperability][].
+Use estas bibliotecas e pacotes para acessar APIs do navegador e
+interagir com JavaScript na [plataforma web do Dart][Dart web platform].
+Para saber mais sobre essas bibliotecas, veja [Interoperabilidade JavaScript][JavaScript interoperability].
+
 
 [`package:web`][pkg-web]
-: Access browser APIs, including the DOM.
+: Acessa APIs do navegador, incluindo o DOM.
 
 [`dart:js_interop`][js-interop]
-: Declare bindings to JavaScript APIs and
-  convert values between Dart and JavaScript.
+: Declara bindings para APIs JavaScript e
+  converte valores entre Dart e JavaScript.
 
 [`dart:js_interop_unsafe`][js-interop-unsafe]
-: Access JavaScript properties and call methods by name at runtime.
+: Acessa propriedades JavaScript e chama métodos pelo nome em tempo de execução.
 
 [Dart web platform]: /overview#web-platform
 [JavaScript interoperability]: /interop/js-interop
@@ -126,19 +128,19 @@ To learn more about these libraries, check out [JavaScript interoperability][].
 [js-interop]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html
 [js-interop-unsafe]: {{site.dart-api}}/dart-js_interop_unsafe/dart-js_interop_unsafe-library.html
 
-### Legacy web libraries
+### Bibliotecas web legadas {:#legacy-web-libraries}
 
-If your code uses `dart:html` or ones of the following legacy web libraries,
-follow [Migrate to `package:web`][migrate-to-web].
+Se o seu código usa `dart:html` ou alguma das seguintes bibliotecas web legadas,
+siga o [guia para migrar para `package:web`][migrate-to-web].
 
-| Legacy library | Replacement |
+| Biblioteca legada | Substituição |
 |----------------|-------------|
-| [`dart:html`][dart-html] <br>HTML elements and other resources for web-based applications. | `package:web` |
-| [`dart:indexed_db`][dart-indexed_db] <br>Client-side key-value store with support for indexes. | `package:web` |
-| [`dart:js`][dart-js], [`dart:js_util`][dart-js_util], [`package:js`][package-js] <br>Low-level primitives and higher-level annotations for JS interop. | `dart:js_interop` or `dart:js_interop_unsafe` |
+| [`dart:html`][dart-html] <br>Elementos HTML e outros recursos para aplicações baseadas na web. | `package:web` |
+| [`dart:indexed_db`][dart-indexed_db] <br>Armazenamento chave-valor no lado do cliente, com suporte a índices. | `package:web` |
+| [`dart:js`][dart-js], [`dart:js_util`][dart-js_util], [`package:js`][package-js] <br>Primitivas de baixo nível e anotações de alto nível para interoperabilidade JS. | `dart:js_interop` ou `dart:js_interop_unsafe` |
 | [`dart:svg`][dart-svg] <br>Scalable Vector Graphics. | `package:web` |
-| [`dart:web_audio`][dart-web_audio] <br>High-fidelity audio programming in the browser. | `package:web` |
-| [`dart:web_gl`][dart-web_gl] <br>3D programming in the browser. <br/>| `package:web` |
+| [`dart:web_audio`][dart-web_audio] <br>Programação de áudio de alta fidelidade no navegador. | `package:web` |
+| [`dart:web_gl`][dart-web_gl] <br>Programação 3D no navegador. <br/>| `package:web` |
 
 {:.table .table-striped}
 
