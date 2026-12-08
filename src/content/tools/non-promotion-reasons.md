@@ -155,7 +155,7 @@ print(i[!!!].isEven);
 ```
 
 
-<a id="redundant-check" aria-hidden="true"></a>
+<FragmentTarget id="redundant-check" />
 
 :::note
 Você pode contornar todos esses exemplos de não promoção adicionando

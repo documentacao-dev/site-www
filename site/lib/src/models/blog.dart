@@ -22,6 +22,7 @@ extension type Post(Map<String, Object?> data) {
   String get publishDate => data['publishDate'] as String;
 
   DateTime get dateObject => DateTime.parse(publishDate);
+
   /// Data no formato do intl `pt_BR` `yMMMd`, por exemplo "12 de nov. de 2025".
   /// Montada à mão para não depender dos dados de locale do intl.
   String get formattedDate {

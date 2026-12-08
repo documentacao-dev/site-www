@@ -172,7 +172,7 @@ converte Strings para Strings, e assincronamente converte chunks de Strings para
 chunks de Strings (String→String). O
 converter [LineSplitter]({{site.dart-api}}/dart-convert/LineSplitter-class.html)
 sincronamente
-converte Strings para List<String> (as linhas individuais). Apesar da diferença
+converte Strings para `List<String>` (as linhas individuais). Apesar da diferença
 na assinatura síncrona, a versão em chunks do converter LineSplitter
 tem a mesma assinatura que
 HtmlEscape: String→String. Neste caso, cada chunk de saída individual

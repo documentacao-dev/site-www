@@ -49,12 +49,15 @@ A tabela a seguir mostra quais comandos você pode usar com a ferramenta `dart`.
 | `doc`      | `dart doc <DIRECTORY>`                                 | Gera documentação de referência da API.<br>[Saiba mais.][doc]                                             |
 | `fix`      | <code>dart fix <DIRECTORY&#124;DART_FILE></code>       | Aplica correções automáticas ao código-fonte Dart.<br>[Saiba mais.][fix]                                       |
 | `format`   | <code>dart format <DIRECTORY&#124;DART_FILE></code>    | Formata o código-fonte Dart.<br>[Saiba mais.][format]                                                       |
-| `info`     | `dart info`                                            | Exibe informações de diagnóstico das ferramentas Dart.<br>[Saiba mais.][info]                                      |
-| `migrate`  | `dart migrate [<DIRECTORY...>]`                        | Migra pacotes Dart para versões mais recentes do SDK.<br>[Saiba mais.][migrate]                                  |
-| `pub`      | `dart pub <PUB_COMMAND>`                               | Trabalha com pacotes.<br>Substitui `pub`.<br>[Saiba mais.][pub]                                            |
-| `run`      | `dart run <DART_FILE>`                                 | Executa um programa Dart.<br>[Saiba mais.][run]                                                               |
-| `test`     | <code>dart test <DIRECTORY&#124;DART_FILE></code>      | Executa os testes deste pacote.<br>[Saiba mais.][test]                                                       |
-| _(nenhum)_   | `dart <DART_FILE>`                                     | Executa um programa Dart.<br>Prefira [`dart run`][run].                                                        |
+| `info`      | `dart info`                                            | Exibe informações de diagnóstico das ferramentas Dart.<br>[Saiba mais.][info]                                      |
+| `install`   | `dart install <PACKAGE>[@<DESCRIPTOR>]`                | Instala ou atualiza uma ferramenta de linha de comando Dart para uso global.<br>[Saiba mais.][install]                           |
+| `installed` | `dart installed`                                       | Lista as ferramentas de linha de comando Dart instaladas globalmente.<br>[Saiba mais.][installed]                                     |
+| `migrate`   | `dart migrate [<DIRECTORY...>]`                        | Migra pacotes Dart para versões mais recentes do SDK.<br>[Saiba mais.][migrate]                                  |
+| `pub`       | `dart pub <PUB_COMMAND>`                               | Trabalha com pacotes.<br>Substitui `pub`.<br>[Saiba mais.][pub]                                            |
+| `run`       | <code>dart run [&lt;DART_FILE&gt;&#124;&lt;PACKAGE_TARGET&gt;]</code> | Executa um programa Dart de um arquivo ou de um pacote local ou remoto.<br>[Saiba mais.][run] |
+| `test`      | <code>dart test <DIRECTORY&#124;DART_FILE></code>      | Executa os testes deste pacote.<br>[Saiba mais.][test]                                                       |
+| `uninstall` | `dart uninstall <PACKAGE>`                             | Remove uma ferramenta de linha de comando Dart instalada globalmente.<br>[Saiba mais.][uninstall]                                  |
+| _(nenhum)_  | `dart <DART_FILE>`                                     | Executa um programa Dart.<br>Prefira [`dart run`][run].                                                        |
 
 {:.table .table-striped .nowrap}
 
@@ -69,10 +72,13 @@ A tabela a seguir mostra quais comandos você pode usar com a ferramenta `dart`.
 [fix]: /tools/dart-fix
 [format]: /tools/dart-format
 [info]: /tools/dart-info
+[install]: /tools/dart-install
+[installed]: /tools/dart-install#dart-installed
 [migrate]: /tools/dart-migrate
 [pub]: /tools/pub/cmd
 [run]: /tools/dart-run
 [test]: /tools/dart-test
+[uninstall]: /tools/dart-install#dart-uninstall
 
 ## Saiba mais {:#learn-more}
 

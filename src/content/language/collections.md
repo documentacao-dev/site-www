@@ -17,7 +17,7 @@ confira [Generics][generics].
 [generics]: /language/generics
 [collections]: /libraries/dart-core#collections
 
-## Lists {:#lists}
+## Lists
 
 Talvez a coleção mais comum em quase todas as linguagens de programação
 seja o *array*, ou grupo ordenado de objetos. No Dart, arrays são
@@ -38,7 +38,8 @@ a esta list, o analisador ou runtime gera um erro. Para mais
 informações, leia sobre [inferência de tipos][type inference].
 :::
 
-<a id="trailing-comma"></a>
+<FragmentTarget id="trailing-comma" />
+
 Você pode adicionar uma vírgula após o último item em um literal de coleção Dart.
 Esta _vírgula final_ não afeta a coleção,
 mas pode ajudar a prevenir erros de copiar-colar.
@@ -78,7 +79,7 @@ Para mais informações sobre lists, consulte a seção Lists da
 [`List`]: {{site.dart-api}}/dart-core/List-class.html
 [type inference]: /language/type-system#type-inference
 
-## Sets {:#sets}
+## Sets
 
 Um set em Dart é uma coleção não ordenada de elementos únicos.
 O suporte do Dart para sets é fornecido por literais de set e o
@@ -154,7 +155,7 @@ Para mais informações sobre sets, consulte a seção Sets da
 
 [`Set`]: {{site.dart-api}}/dart-core/Set-class.html
 
-## Maps {:#maps}
+## Maps
 
 Em um map, cada elemento é um par chave-valor. Cada chave dentro
 de um par está associada a um valor, e tanto as chaves quanto os valores
@@ -302,9 +303,9 @@ e elementos de fluxo de controle.
 Para saber mais sobre elementos de coleção, consulte as seguintes
 seções.
 
-<a id="control-flow-operators" aria-hidden="true"></a>
-<a id="spread-operators" aria-hidden="true"></a>
-<a id="collection-operators" aria-hidden="true"></a>
+<FragmentTarget id="control-flow-operators" />
+<FragmentTarget id="spread-operators" />
+<FragmentTarget id="collection-operators" />
 
 ### Elementos de expressão {: #expression-element }
 

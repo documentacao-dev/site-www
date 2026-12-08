@@ -113,7 +113,7 @@ inclua o arquivo de bloqueio no controle de versão. Caso contrário, não inclu
 
 Para mais informações, veja a [página do pubspec](/tools/pub/pubspec).
 
-## LICENSE {:#license}
+## LICENSE
 
 <FileTree>
 
@@ -127,7 +127,7 @@ Recomendamos usar uma [licença aprovada pela OSI](https://opensource.org/licens
 como a [BSD-3-Clause,](https://opensource.org/licenses/BSD-3-Clause)
 para que outras pessoas possam reutilizar o seu trabalho.
 
-## README.md {:#readme-md}
+## README.md
 
 <FileTree>
 
@@ -145,7 +145,7 @@ exibido — renderizado como [Markdown][Markdown] — na página do seu pacote.
 Para orientações sobre como escrever um bom README, veja
 [Escrevendo páginas de pacote](/tools/pub/writing-package-pages).
 
-<a id="changelogmd" aria-hidden="true"></a>
+<FragmentTarget id="changelogmd" />
 
 ## CHANGELOG.md {:#changelog}
 
@@ -297,16 +297,14 @@ Para detalhes sobre como escrever e testar as correções, veja
 
 ### Ferramentas públicas {:#public-tools}
 
-Scripts Dart colocados dentro do diretório `bin` são públicos. Se você estiver
-dentro do diretório de um pacote, pode usar o
-[`dart run`](/tools/dart-run) para executar scripts dos diretórios
-`bin` de qualquer outro pacote do qual o pacote depende. De _qualquer_
-diretório, você pode [executar scripts][run scripts]
-de pacotes que tenha ativado usando o
-[`dart pub global activate`][activate].
-
-[run scripts]: /tools/pub/cmd/pub-global#running-a-script
-[activate]: /tools/pub/cmd/pub-global#activating-a-package
+Scripts Dart colocados dentro do diretório `bin` são públicos.
+Se você estiver dentro do diretório de um pacote,
+pode usar o [`dart run`][] para executar scripts dos diretórios `bin`
+de qualquer outro pacote do qual o pacote depende.
+De _qualquer_ diretório, você pode executar os executáveis declarados na seção
+[`executables`][] do arquivo `pubspec.yaml` de um pacote diretamente com
+[`dart run <package>@`][remote-run]
+ou instalá-los globalmente com o [`dart install`][].
 
 Se a intenção é que o seu pacote seja uma dependência de outros, e você quer que os seus scripts
 sejam privados ao pacote, coloque-os
@@ -422,10 +420,14 @@ Alguns pacotes definem programas que podem ser executados diretamente pela linha
 Eles podem ser scripts de shell ou de qualquer outra linguagem de script,
 inclusive Dart.
 
-Se o seu pacote define código desse tipo, coloque-o em um diretório chamado `bin`.
-Você pode executar esse script de qualquer lugar na linha de comando, se configurá-lo
-usando o
-[`dart pub global`](/tools/pub/cmd/pub-global#running-a-script-from-your-path).
+Se o seu pacote define executáveis Dart desse tipo,
+coloque-os em um diretório chamado `bin` e declare-os na seção
+[`executables`][] do arquivo `pubspec.yaml`.
+Os usuários podem então instalá-los globalmente com o
+[`dart install`][] ou executá-los diretamente com
+[`dart run <package>@`][remote-run].
+Para mais detalhes, consulte
+[Empacotando e distribuindo ferramentas CLI do Dart][Packaging and distributing Dart CLI tools].
 
 ## Testes e benchmarks {:#tests-and-benchmarks}
 
@@ -575,7 +577,7 @@ geradores de documentação ou outros trechos de automação.
 Diferentemente dos scripts em `bin`, estes *não* são para usuários externos do pacote.
 Se você tiver algum deles, coloque-o em um diretório chamado `tool`.
 
-## Hooks {:#hooks}
+## Hooks
 
 <FileTree>
 
@@ -596,7 +598,7 @@ Para saber mais sobre como definir hooks, consulte a documentação de [hooks de
 
 [build hooks]: /tools/hooks
 
-## Skills {:#skills}
+## Skills
 
 <FileTree>
 
@@ -679,3 +681,8 @@ garanta o seguinte:
 
 
 [Markdown]: {{site.pub-pkg}}/markdown
+[`dart run`]: /tools/dart-run
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[`executables`]: /tools/pub/pubspec#executables
+[`dart install`]: /tools/dart-install
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution

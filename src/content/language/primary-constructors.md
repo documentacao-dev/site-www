@@ -97,7 +97,7 @@ Para exemplos de código e orientações de migração, veja
 [Restrições de modificadores de parâmetro](#parameter-modifier-restrictions).
 :::
 
-<a id="primary-initializer-scope" aria-hidden="true"></a>
+<FragmentTarget id="primary-initializer-scope" />
 
 ## Escopos de construtor primário {:#primary-constructor-scopes}
 

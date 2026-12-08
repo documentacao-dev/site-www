@@ -51,15 +51,13 @@ passe os caminhos dos diretórios deles como argumentos:
 $ dart migrate --apply my_app packages/my_pkg
 ```
 
-O comando `dart migrate` não expande automaticamente os [Pub workspaces][].
-Para migrar pacotes em um workspace,
-passe o caminho do diretório de cada pacote para o comando.
+O comando `dart migrate` ainda não oferece suporte a [Pub workspaces][].
 
 ## Opções para `dart migrate` {:#options-for-dart-migrate}
 
 As opções a seguir estão disponíveis para o comando `dart migrate`.
 
-### `-h`, `--help` {:#h-help}
+### `-h`, `--help`
 
 Exibe as informações de uso do comando `dart migrate`.
 
@@ -67,7 +65,7 @@ Exibe as informações de uso do comando `dart migrate`.
 $ dart migrate --help
 ```
 
-### `-n`, `--dry-run` {:#n-dry-run}
+### `-n`, `--dry-run`
 
 Visualiza as alterações de migração propostas sem modificar nenhum arquivo.
 
@@ -75,7 +73,7 @@ Visualiza as alterações de migração propostas sem modificar nenhum arquivo.
 $ dart migrate --dry-run
 ```
 
-### `--apply` {:#apply}
+### `--apply`
 
 Aplica as alterações propostas diretamente no seu arquivo `pubspec.yaml`
 e nos arquivos de código-fonte.
@@ -84,7 +82,7 @@ e nos arquivos de código-fonte.
 $ dart migrate --apply
 ```
 
-### `--target-sdk` {:#target-sdk}
+### `--target-sdk`
 
 Especifica a versão do Dart SDK de destino para a migração.
 Sem essa opção, o comando `dart migrate` eleva a restrição inferior do SDK
@@ -102,7 +100,7 @@ uma versão menor por vez, até chegar à versão de destino:
 $ dart migrate --apply --target-sdk=3.13.0
 ```
 
-### `--step` {:#step}
+### `--step`
 
 Especifica quais etapas de migração executar:
 `prepare`, `bump`, `cleanup` ou `all`.

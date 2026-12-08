@@ -49,7 +49,6 @@ consulte a [referência da API do Dart.][Dart API]
 
 [dart:js_interop](/interop/js-interop)
 : APIs para interoperabilidade com a plataforma web.
-  Junto com `package:web`, `dart:js_interop` substitui `dart:html`.
 
 
 Como mencionado, essas páginas são apenas uma visão geral;
@@ -108,25 +107,61 @@ A tabela a seguir lista as bibliotecas principais do Dart que funcionam na
 
 ## Bibliotecas da plataforma web {:#web-platform-libraries}
 
-A tabela a seguir lista as bibliotecas principais do Dart que funcionam na
-[plataforma web do Dart](/overview#web-platform) (código compilado para JavaScript).
-As ferramentas mais recentes e recomendadas estão em **negrito**, e as ferramentas legadas estão em *itálico*
-(visite [Interoperabilidade JavaScript][JavaScript interoperability] para mais informações).
+Use estas bibliotecas e pacotes para acessar APIs do navegador e
+interagir com JavaScript na [plataforma web do Dart][Dart web platform].
+Para saber mais sobre essas bibliotecas, veja [Interoperabilidade JavaScript][JavaScript interoperability].
 
-| Biblioteca                                    | Notas                         |
-|-----------------------------------------------|-------------------------------|
-| [**`package:web`**][pkg-web] <br>Bindings leves de APIs do navegador, construídos em torno da interoperabilidade JS | Substitui todas as bibliotecas web `dart:*`. Leia o [guia de migração][html-web]. |
-| [**`dart:js_interop`**][js-interop] <br>Interoperabilidade com JavaScript e APIs do navegador. | Substitui `package:js`. |
-| [**`dart:js_interop_unsafe`**][js-interop-unsafe] <br>Métodos utilitários para manipular objetos JavaScript dinamicamente. | Substitui `dart:js_util`. |
-| [*`dart:html`*][dart-html] *(legado)* <br>Elementos HTML e outros recursos para aplicações baseadas na web. | Use `package:web` no lugar. |
-| [*`dart:indexed_db`*][dart-indexed_db] *(legado)* <br>Armazenamento chave-valor no lado do cliente, com suporte a índices.  | Use `package:web` no lugar. |
-| [*`dart:js`*][dart-js], [*`dart:js_util`*][dart-js_util], [*`package:js`*][package-js] *(legado)* <br>Primitivas de baixo nível e anotações de alto nível para interoperabilidade JS. | Use `dart:js_interop` ou `dart:js_interop_unsafe` no lugar. |
-| [*`dart:svg`*][dart-svg] *(legado)* <br>Scalable Vector Graphics.  | Use `package:web` no lugar. |
-| [*`dart:web_audio`*][dart-web_audio] *(legado)* <br>Programação de áudio de alta fidelidade no navegador. | Use `package:web` no lugar. |
-| [*`dart:web_gl`*][dart-web_gl] *(legado)* <br>Programação 3D no navegador. | Use `package:web` no lugar. |
+
+[`package:web`][pkg-web]
+: Acessa APIs do navegador, incluindo o DOM.
+
+[`dart:js_interop`][js-interop]
+: Declara bindings para APIs JavaScript e
+  converte valores entre Dart e JavaScript.
+
+[`dart:js_interop_unsafe`][js-interop-unsafe]
+: Acessa propriedades JavaScript e chama métodos pelo nome em tempo de execução.
+
+[Dart web platform]: /overview#web-platform
+[JavaScript interoperability]: /interop/js-interop
+[pkg-web]: {{site.pub-pkg}}/web
+[js-interop]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html
+[js-interop-unsafe]: {{site.dart-api}}/dart-js_interop_unsafe/dart-js_interop_unsafe-library.html
+
+### Bibliotecas web legadas {:#legacy-web-libraries}
+
+Se o seu código usa `dart:html` ou alguma das seguintes bibliotecas web legadas,
+siga o [guia para migrar para `package:web`][migrate-to-web].
+
+| Biblioteca legada | Substituição |
+|----------------|-------------|
+| [`dart:html`][dart-html] <br>Elementos HTML e outros recursos para aplicações baseadas na web. | `package:web` |
+| [`dart:indexed_db`][dart-indexed_db] <br>Armazenamento chave-valor no lado do cliente, com suporte a índices. | `package:web` |
+| [`dart:js`][dart-js], [`dart:js_util`][dart-js_util], [`package:js`][package-js] <br>Primitivas de baixo nível e anotações de alto nível para interoperabilidade JS. | `dart:js_interop` ou `dart:js_interop_unsafe` |
+| [`dart:svg`][dart-svg] <br>Scalable Vector Graphics. | `package:web` |
+| [`dart:web_audio`][dart-web_audio] <br>Programação de áudio de alta fidelidade no navegador. | `package:web` |
+| [`dart:web_gl`][dart-web_gl] <br>Programação 3D no navegador. <br/>| `package:web` |
 
 {:.table .table-striped}
 
+:::warning
+Essas bibliotecas web legadas estão obsoletas e não são mais mantidas ativamente.
+Uma futura versão do Dart as removerá, e
+o código que as usa deixará de compilar.
+
+Para se preparar para a remoção,
+[migre para `package:web` e `dart:js_interop`][migrate-to-web].
+:::
+
+[migrate-to-web]: /interop/js-interop/package-web
+[dart-html]: {{site.dart-api}}/dart-html/dart-html-library.html
+[dart-indexed_db]: {{site.dart-api}}/dart-indexed_db/dart-indexed_db-library.html
+[dart-js]: {{site.dart-api}}/dart-js/dart-js-library.html
+[package-js]: {{site.pub-pkg}}/js
+[dart-js_util]: {{site.dart-api}}/dart-js_util/dart-js_util-library.html
+[dart-svg]: {{site.dart-api}}/dart-svg/dart-svg-library.html
+[dart-web_audio]: {{site.dart-api}}/dart-web_audio/dart-web_audio-library.html
+[dart-web_gl]: {{site.dart-api}}/dart-web_gl/dart-web_gl-library.html
 
 <!---
 Multi-platform libraries
@@ -154,24 +189,7 @@ Native platform libraries
 [dart-mirrors]: {{site.dart-api}}/dart-mirrors/dart-mirrors-library.html
 
 <!---
-Web platform libraries
--->
-[pkg-web]: {{site.pub-pkg}}/web
-[js-interop]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html
-[js-interop-unsafe]: {{site.dart-api}}/dart-js_interop_unsafe/dart-js_interop_unsafe-library.html
-[dart-html]: {{site.dart-api}}/dart-html/dart-html-library.html
-[dart-indexed_db]: {{site.dart-api}}/dart-indexed_db/dart-indexed_db-library.html
-[dart-js]: {{site.dart-api}}/dart-js/dart-js-library.html
-[package-js]: {{site.pub-pkg}}/js
-[dart-js_util]: {{site.dart-api}}/dart-js_util/dart-js_util-library.html
-[dart-svg]: {{site.dart-api}}/dart-svg/dart-svg-library.html
-[dart-web_audio]: {{site.dart-api}}/dart-web_audio/dart-web_audio-library.html
-[dart-web_gl]: {{site.dart-api}}/dart-web_gl/dart-web_gl-library.html
-
-<!---
 Misc
 -->
 [development JavaScript compiler]: /tools/webdev#serve
 [jit]: /overview#native-platform
-[JavaScript interoperability]: /interop/js-interop
-[html-web]: /interop/js-interop/package-web

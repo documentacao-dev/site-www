@@ -518,7 +518,8 @@ analyzer:
     - test/_data/**
 ```
 
-<a id="suppressing-rules-for-a-file"></a>
+<FragmentTarget id="suppressing-rules-for-a-file" />
+
 ### Suprimindo diagnósticos de um arquivo {:#suppressing-diagnostics-for-a-file}
 
 Para ignorar um diagnóstico específico que não seja de erro em um arquivo específico,
@@ -550,7 +551,8 @@ Para suprimir todas as regras do linter, adicione o especificador `type=lint`:
 O suporte ao especificador `type=lint` foi adicionado no Dart 2.15.
 :::
 
-<a id="suppressing-rules-for-a-line-of-code"></a>
+<FragmentTarget id="suppressing-rules-for-a-line-of-code" />
+
 ### Suprimindo diagnósticos de uma linha de código {:#suppressing-diagnostics-for-a-line-of-code}
 
 Para suprimir um diagnóstico específico que não seja de erro em uma linha específica de código Dart,

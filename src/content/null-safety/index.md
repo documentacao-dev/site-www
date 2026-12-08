@@ -17,8 +17,8 @@ de valores potencialmente `null` em tempo de edição,
 transformando o que seriam **erros de runtime** em outras linguagens
 em **erros de análise** que você pode corrigir antes de fazer o deploy.
 
-<a id="creating-variables" aria-hidden="true"></a>
-<a id="introduction-through-examples" aria-hidden="true"></a>
+<FragmentTarget id="creating-variables" />
+<FragmentTarget id="introduction-through-examples" />
 
 ## Exemplos {:#examples}
 
@@ -63,9 +63,9 @@ O null safety no Dart é baseado em dois princípios fundamentais de design:
 Juntos, esses princípios resultam em
 menos bugs, binários menores e execução mais rápida.
 
-<a id="dart-3-and-null-safety" aria-hidden="true"></a>
-<a id="enable-null-safety" aria-hidden="true"></a>
-<a id="where-to-learn-more" aria-hidden="true"></a>
+<FragmentTarget id="dart-3-and-null-safety" />
+<FragmentTarget id="enable-null-safety" />
+<FragmentTarget id="where-to-learn-more" />
 
 ## Recursos históricos de migração {:#migrate}
 

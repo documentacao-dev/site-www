@@ -176,7 +176,7 @@ import 'test_utils.dart'; // Relative within 'test' is fine.
 ```
 
 
-## Null {:#null}
+## Null
 
 
 ### NÃO inicialize variáveis explicitamente para `null` {:#dont-explicitly-initialize-variables-to-null}
@@ -241,7 +241,8 @@ void error([String? message = null]) {
 }
 ```
 
-<a id="prefer-using--to-convert-null-to-a-boolean-value"></a>
+<FragmentTarget id="prefer-using--to-convert-null-to-a-boolean-value" />
+
 ### NÃO use `true` ou `false` em operações de igualdade {:#dont-use-true-or-false-in-equality-operations}
 
 Usar o operador de igualdade para avaliar uma expressão booleana *não nullable* contra
@@ -444,7 +445,7 @@ class UploadException {
 [`final`]: /effective-dart/usage#do-follow-a-consistent-rule-for-var-and-final-on-local-variables
 [use `!`]: /null-safety/understanding-null-safety#not-null-assertion-operator
 
-## Strings {:#strings}
+## Strings
 
 Aqui estão algumas boas práticas a ter em mente ao compor strings em Dart.
 

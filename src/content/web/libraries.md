@@ -13,7 +13,7 @@ O [Dart SDK][] também contém outras bibliotecas que fornecem APIs web de baixo
 
 [Migrar para `package:web`][migrate]
 : Aprenda como migrar para `package:web`
-  a partir das soluções de biblioteca web anteriores do Dart, como [`dart:html`][html].
+  a partir das soluções de biblioteca web anteriores do Dart, como `dart:html`.
 
 [Referência da API do `package:web`][web]
 : A solução de interoperabilidade web recomendada do Dart, `package:web`, expõe
@@ -49,5 +49,4 @@ pesquise em pub.dev por [pacotes web][web packages].
 [flutter]: {{site.flutter}}
 [jaspr]: https://jaspr.site
 [web packages]: {{site.pub}}/web
-[html]: /libraries/dart-html
 [js]: /interop/js-interop

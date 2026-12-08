@@ -47,7 +47,7 @@ $ dart fix --apply
 
 As opções a seguir podem ser usadas com o comando `dart fix`.
 
-### `-h`, `--help` {:#h-help}
+### `-h`, `--help`
 
 Exibe as informações de uso do `dart fix`.
 
@@ -55,7 +55,7 @@ Exibe as informações de uso do `dart fix`.
 $ dart fix --help
 ```
 
-### `-n`, `--dry-run` {:#n-dry-run}
+### `-n`, `--dry-run`
 
 Visualiza as alterações propostas sem modificar nenhum arquivo.
 
@@ -63,7 +63,7 @@ Visualiza as alterações propostas sem modificar nenhum arquivo.
 $ dart fix --dry-run
 ```
 
-### `--apply` {:#apply}
+### `--apply`
 
 Aplica as alterações propostas diretamente nos arquivos de código-fonte.
 
@@ -71,7 +71,7 @@ Aplica as alterações propostas diretamente nos arquivos de código-fonte.
 $ dart fix --apply
 ```
 
-### `--code` {:#code}
+### `--code`
 
 Aplica correções apenas para um ou mais códigos de diagnóstico específicos.
 Especifique vários códigos de diagnóstico como uma lista separada por vírgulas.
@@ -80,7 +80,7 @@ Especifique vários códigos de diagnóstico como uma lista separada por vírgul
 $ dart fix --apply --code=prefer_single_quotes,use_super_parameters
 ```
 
-### `--compare-to-golden` {:#compare-to-golden}
+### `--compare-to-golden`
 
 Compara o resultado da aplicação das correções com
 arquivos golden que contêm o código resultante esperado,
@@ -94,7 +94,8 @@ Mantenedores de pacotes podem usar esta opção para verificar suas correções 
 Para aprender a configurar e executar esses testes,
 consulte [Teste suas correções][Test your fixes].
 
-<a id="customization"></a>
+<FragmentTarget id="customization" />
+
 ## Personalize as correções baseadas em análise {:#customize}
 
 O comando `dart fix` aplica correções apenas
@@ -177,8 +178,9 @@ o analyzer do Dart escaneia o projeto em busca de problemas que o `dart fix` pod
 Se encontrar problemas para corrigir,
 o editor pode exibir avisos e oferecer quick fixes (code actions).
 
-<a id="vs-code-support"></a>
-### VS Code {:#vs-code}
+<FragmentTarget id="vs-code-support" />
+
+### VS Code
 
 No VS Code,
 a extensão Dart exibe um aviso quando há correções disponíveis:

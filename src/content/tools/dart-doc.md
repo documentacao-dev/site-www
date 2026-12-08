@@ -11,12 +11,14 @@ para código-fonte Dart.
 ## Escrever documentação {:#write}
 
 Para adicionar texto de referência e exemplos à documentação gerada,
-use [comentários de documentação][documentation comments] com formatação [Markdown][].
-Para orientação sobre como escrever comentários de documentação,
-consulte o guia [Effective Dart: Documentation][].
+use [comentários de documentação][documentation comments] com formatação [Markdown][]
+e [diretivas do `dart doc`][`dart doc` directives] como `{@example}`.
+Para orientação sobre como escrever comentários de documentação e incorporar exemplos de código,
+consulte o guia [Effective Dart: Documentation][Effective Dart: Documentation].
 
 [documentation comments]: /language/comments#documentation-comments
 [Markdown]: {{site.pub-pkg}}/markdown
+[`dart doc` directives]: {{site.repo.dart.org}}/dartdoc/blob/main/doc/directives.md
 [Effective Dart: Documentation]: /effective-dart/documentation
 
 ## Gerar documentos de API {:#generate}

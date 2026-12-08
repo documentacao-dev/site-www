@@ -26,14 +26,15 @@ Por exemplo, algumas regras são mais apropriadas para pacotes Dart comuns,
 e outras são feitas para aplicativos Flutter.
 :::
 
-<a id="predefined-rule-sets"></a>
+<FragmentTarget id="predefined-rule-sets" />
+
 ## Conjuntos {:#sets}
 
 Para evitar a necessidade de selecionar individualmente regras compatíveis do linter,
 considere começar com um conjunto de regras do linter,
 que os seguintes pacotes fornecem:
 
-<a id="lints"></a>
+<FragmentTarget id="lints" />
 
 [lints][]
 : Contém dois conjuntos de regras mantidos pela equipe do Dart.
@@ -47,7 +48,7 @@ que os seguintes pacotes fornecem:
   use o conjunto de regras do pacote [`flutter_lints`](#flutter_lints),
   que se baseia em `lints`.
 
-<a id="flutter_lints"></a>
+<FragmentTarget id="flutter_lints" />
 
 [flutter_lints][]
 : Contém o conjunto `flutter`,
@@ -69,7 +70,8 @@ confira o [tópico `#lints`]({{site.pub-pkg}}?q=topic:lints) no pub.dev.
 
 [enabling and disabling linter rules]: /tools/analysis#enabling-linter-rules
 
-<a id="maturity-levels"></a>
+<FragmentTarget id="maturity-levels" />
+
 ## Status
 
 Cada regra tem um status ou nível de maturidade:

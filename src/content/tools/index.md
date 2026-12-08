@@ -29,7 +29,7 @@ As seguintes ferramentas suportam a linguagem Dart em todas as plataformas.
 * [Ferramentas de linha de comando](#cli)
 
 
-### DartPad {:#dartpad}
+### DartPad
 
 <img src="/assets/img/dartpad-hello.png" alt="DartPad Hello World" width="200px" align="right" />
 
@@ -40,7 +40,8 @@ Ele suporta as bibliotecas principais do Dart,
 exceto bibliotecas de VM como `dart:io`.
 
 
-<a id="ides-and-editors"></a>
+<FragmentTarget id="ides-and-editors" />
+
 ### IDEs e editores {:#editors}
 
 Existem plugins Dart para estas IDEs comumente usadas.

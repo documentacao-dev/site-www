@@ -72,7 +72,7 @@ $ dart format -o none --set-exit-if-changed bin/my_app.dart
 Muitos editores com suporte a Dart podem formatar
 seu código automaticamente ao salvar um arquivo.
 
-### VS Code {:#vs-code}
+### VS Code
 
 Para ativar a formatação ao salvar no [VS Code](/tools/vs-code),
 adicione a seguinte entrada ao seu arquivo `settings.json`:
@@ -156,6 +156,34 @@ um comentário marcador no topo do arquivo, antes de qualquer outro código:
 As opções configuráveis do formatador exigem
 uma [versão da linguagem][language version] de pelo menos 3.7.
 A opção `trailing_commas` exige pelo menos 3.8.
+:::
+
+#### Desabilitar a formatação {:#disable-formatting}
+
+Para desabilitar a formatação de uma região do código,
+adicione `// dart format off` antes da região e
+`// dart format on` depois dela para reabilitar a formatação.
+Os comentários de marcação precisam ser exatamente iguais,
+e as regiões não podem se sobrepor nem ficar aninhadas.
+
+<?code-excerpt "misc/lib/tools/dart_format.dart (disable-formatting)"?>
+```dart
+void main() {
+  // dart format off
+  const matrix = [
+    [ 1,  0,  0],
+    [ 0, -1,  0],
+    [-3,  4, 12],
+  ];
+  // dart format on
+
+  print(matrix);
+}
+```
+
+:::version-note
+O formatador respeita os comentários `// dart format off` e `// dart format on`
+apenas em arquivos com uma [versão da linguagem][language version] de pelo menos 3.7.
 :::
 
 ## Saiba mais {:#learn-more}

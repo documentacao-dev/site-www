@@ -792,8 +792,8 @@ fizemos as seguintes mudanças neste site:
 * Atualizamos e simplificamos o conteúdo sobre [plataformas suportadas][supported platforms].
 * Consolidamos vários conteúdos do [`dart format`][].
 * Atualizamos vários lugares para sugerir o [`package:web`][] em vez de `dart:html`.
-* Deixamos de recomendar o [`dart:html`][] e o [`dart:io`][] para fazer requisições HTTP,
-  em favor do `package:http`.
+* Deixamos de recomendar o `dart:html` e o [`dart:io`][] para fazer requisições HTTP,
+  em favor do [`package:http`][Fetch data from the internet].
 * Documentamos [como suprimir diagnósticos em um arquivo pubspec][suppressing diagnostics in a pubspec file].
 * Adicionamos conteúdo sobre [criar][creating] e [ignorar][ignoring] avisos de segurança em um arquivo pubspec.
 * Documentamos [como migrar para longe de uma versão de pacote retraída][retract].
@@ -819,7 +819,6 @@ fizemos as seguintes mudanças neste site:
 [supported platforms]: /get-dart
 [`dart format`]: /tools/dart-format
 [`package:web`]: /interop/js-interop/package-web
-[`dart:html`]: /libraries/dart-html#using-http-resources-with-httprequest
 [`dart:io`]: /libraries/dart-io#http-client
 [suppressing diagnostics in a pubspec file]: /tools/analysis#suppressing-diagnostics-in-a-pubspec-file
 [ignoring]: /tools/pub/pubspec#ignored_advisories

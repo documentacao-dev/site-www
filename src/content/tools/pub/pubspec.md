@@ -195,7 +195,7 @@ Pense na descrição como o discurso de vendas do seu pacote. Os usuários a vee
 quando [navegam pelos pacotes.]({{site.pub-pkg}})
 A descrição é texto puro: sem markdown ou HTML.
 
-### Homepage {:#homepage}
+### Homepage
 
 Deve ser uma URL que aponte para o site do seu pacote.
 Para [pacotes hospedados](/tools/pub/dependencies#hosted-packages),
@@ -262,13 +262,18 @@ executables:
   fvm:
 ```
 
-Depois que o pacote for ativado com `dart pub global activate`,
-digitar `slidy` executa `bin/main.dart`.
-Digitar `fvm` executa `bin/fvm.dart`.
+Depois que você instalar o pacote globalmente com [`dart install`][], digitar `slidy`
+executa `bin/main.dart` e digitar `fvm` executa `bin/fvm.dart`.
+Você também pode executar os executáveis declarados diretamente, sem instalar o pacote,
+usando [`dart run <package>@`][remote-run].
 Se você não especificar o valor, ele é inferido a partir da chave.
 
 Para mais informações, consulte
-[pub global](/tools/pub/cmd/pub-global#running-a-script-from-your-path).
+[Empacotamento e distribuição de ferramentas CLI do Dart][Packaging and distributing Dart CLI tools].
+
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 
 
 ### Plataformas {:#platforms}
@@ -321,7 +326,7 @@ O suporte à entrada `platforms` foi adicionado no Dart 2.16.
 [plugin declarations]: {{site.flutter-docs}}/development/packages-and-plugins/developing-packages#plugin-platforms
 
 
-### Publish_to {:#publish_to}
+### Publish_to
 
 O padrão usa o [site pub.dev.]({{site.pub}}) Especifique `none` para impedir
 que um pacote seja publicado. Essa configuração pode ser usada para especificar um
@@ -333,7 +338,7 @@ publish_to: none
 ```
 
 
-### Funding {:#funding}
+### Funding
 
 Os autores de pacotes podem usar a propriedade `funding` para especificar uma lista de URLs que
 fornecem informações sobre como os usuários podem ajudar a financiar o desenvolvimento do pacote.
@@ -350,7 +355,7 @@ página do pacote. O objetivo é ajudar os usuários a financiar o desenvolvimen
 de suas dependências.
 
 
-### False_secrets {:#false_secrets}
+### False_secrets
 
 Quando você tenta [publicar um pacote][publish a package],
 o pub faz uma busca por possíveis vazamentos de
@@ -395,7 +400,7 @@ revogar as credenciais que vazarem por acidente.
 O Dart 2.15 adicionou suporte ao campo `false_secrets`.
 :::
 
-### Screenshots {:#screenshots}
+### Screenshots
 
 Os pacotes podem mostrar seus widgets ou outros elementos visuais
 usando capturas de tela exibidas na página deles no pub.dev.
@@ -469,7 +474,7 @@ abrindo um pull request que edite o [arquivo `topics.yaml`][`topics.yaml` file] 
 
 [`topics.yaml` file]: {{site.repo.dart.org}}/pub-dev/blob/master/doc/topics.yaml
 
-### Ignored_advisories {:#ignored_advisories}
+### Ignored_advisories
 
 Se um pacote tiver uma dependência afetada por um alerta de segurança,
 o pub avisa sobre o alerta durante a resolução de dependências.
@@ -491,7 +496,7 @@ ignored_advisories:
 Para mais informações, confira
 [Alertas de segurança](/tools/pub/security-advisories).
 
-### Hooks {:#hooks}
+### Hooks
 
 Para configurar hooks específicos do pacote, como hooks de build nativo ou de link,
 use o campo `hooks`.

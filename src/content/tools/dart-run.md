@@ -5,8 +5,8 @@ description: Ferramenta de linha de comando para executar um programa Dart.
 ---
 
 O comando `dart run` permite executar, a partir da linha de comando,
-um programa Dart localizado em um arquivo, no pacote atual
-ou em uma das dependências do pacote atual.
+um programa Dart localizado em um arquivo, no pacote atual,
+em uma das dependências do pacote atual ou em um pacote remoto.
 Este comando oferece funcionalidades que antes estavam no `pub run`
 e na ferramenta da Dart VM.
 
@@ -29,18 +29,20 @@ O suporte à execução de executáveis de pacotes remotos foi introduzido no Da
 :::
 
 Para executar um executável de um pacote remoto sem adicioná-lo como dependência
-ou instalá-lo, especifique o nome do pacote seguido do símbolo `@`.
+ou instalá-lo globalmente, especifique o nome do pacote seguido do símbolo `@`.
 
-Por exemplo:
+Por exemplo, o comando a seguir resolve o [`package:dhttpd`][] no [pub.dev][],
+seleciona a versão estável mais recente compatível com o seu Dart SDK ativo
+e compila e executa o executável padrão do pacote:
 
 ```console
 $ dart run dhttpd@
 ```
 
-O Dart resolve o pacote no pub.dev, baixa-o se necessário,
-e compila e executa o executável padrão dele.
-
+O Dart faz cache do executável nativo compilado para as execuções seguintes.
 Use esta forma para ferramentas pontuais e utilitários temporários.
+Para uma ferramenta que você usa com frequência,
+instale-a globalmente com [`dart install`][] no lugar.
 
 A sintaxe completa é:
 
@@ -48,9 +50,41 @@ A sintaxe completa é:
 dart run <PACKAGE>[:<EXECUTABLE>]@[<DESCRIPTOR>] [args]
 ```
 
-A parte `:<EXECUTABLE>` especifica o executável a ser executado.
-A parte `@[<DESCRIPTOR>]` especifica a versão do pacote ou a restrição de versão.
-As duas partes são opcionais.
+O símbolo `@` é obrigatório para indicar um pacote remoto,
+enquanto `:<EXECUTABLE>` e `<DESCRIPTOR>` são opcionais:
+
+- `:<EXECUTABLE>` seleciona um executável declarado na seção
+  [`executables`][] do arquivo `pubspec.yaml`.
+  Se você omitir `:<EXECUTABLE>`, o `dart run` executa a entrada
+  que corresponde a `<PACKAGE>`.
+- `<DESCRIPTOR>` especifica um [descritor de pacote][package descriptor],
+  como uma restrição de versão ou uma fonte de dependência em YAML no formato flow
+  (por exemplo, um repositório Git, um caminho local ou um servidor de pacotes customizado).
+  Coloque entre aspas os descritores YAML para que o shell os trate como um único argumento.
+
+Por exemplo, os comandos a seguir executam um pacote com restrição de versão e argumentos,
+um executável que não é o padrão e um pacote Git:
+
+```console
+$ dart run dhttpd@^4.0.0 --path doc/api
+$ dart run coverage:test_with_coverage@
+$ dart run "pubviz@{git: https://github.com/kevmoo/pubviz.git}"
+```
+
+:::note
+O Dart compila executáveis de pacotes remotos antecipadamente (AOT)
+em binários nativos independentes.
+Ao executar um pacote remoto,
+o `dart run` não oferece suporte a opções da Dart VM nem a
+[flags de depuração][debugging flags] (como `--observe` e `--enable-asserts`).
+:::
+
+[`package:dhttpd`]: {{site.pub-pkg}}/dhttpd
+[pub.dev]: {{site.pub}}
+[`dart install`]: /tools/dart-install
+[`executables`]: /tools/pub/pubspec#executables
+[package descriptor]: /tools/pub/dependencies#package-descriptors
+[debugging flags]: #debugging
 
 {% render 'tools/dart-tool-note.md' %}
 

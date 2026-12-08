@@ -7,7 +7,7 @@ description: Use dart pub add para adicionar uma dependência.
 _Add_ é um dos comandos da [ferramenta pub](/tools/pub/cmd).
 
 ```plaintext
-$ dart pub add [{dev|override}:]<package>[:<descriptor>] [[{dev|override}:]<package>[:<descriptor>] ...] [options]
+$ dart pub add [{dev|override}:]<package>[@<descriptor>] [[{dev|override}:]<package>[@<descriptor>] ...] [options]
 ```
 
 Este comando adiciona os pacotes especificados ao `pubspec.yaml` como dependências
@@ -33,9 +33,9 @@ em `dependencies` no seu `pubspec.yaml`.
 Você também pode especificar uma restrição ou um intervalo de restrições:
 
 ```console
-$ dart pub add foo:2.0.0
-$ dart pub add foo:'^2.0.0'
-$ dart pub add foo:'>=2.0.0 <3.0.1'
+$ dart pub add foo@2.0.0
+$ dart pub add "foo@^2.0.0"
+$ dart pub add "foo@>=2.0.0 <3.0.1"
 ```
 
 Se o pacote especificado já for uma dependência no seu `pubspec.yaml`,
@@ -51,7 +51,7 @@ em vez de como uma dependência regular.
 
 ```console
 $ dart pub add dev:foo           # adds newest compatible stable version of foo
-$ dart pub add dev:foo:^2.0.0    # adds specified constraint of foo
+$ dart pub add "dev:foo@^2.0.0"  # adds specified constraint of foo
 $ dart pub add foo dev:bar       # adds regular dependency foo and dev dependency bar simultaneously
 ```
 
@@ -74,7 +74,7 @@ e usar a versão `1.0.0` do pacote,
 execute o seguinte comando:
 
 ```console
-$ dart pub add override:foo:1.0.0
+$ dart pub add override:foo@1.0.0
 ```
 
 Isso adiciona a sobreposição ao seu arquivo `pubspec.yaml`:
@@ -84,18 +84,23 @@ dependency_overrides:
   foo: 1.0.0
 ```
 
-<a id="source-descriptor" aria-hidden="true"></a>
+<FragmentTarget id="source-descriptor" />
 
 ## Descritor de pacote {:#package-descriptor}
 
 Para especificar a versão ou a [fonte da dependência][dependency source] ao adicionar uma dependência,
-use a sintaxe de [descritor de pacote][package descriptor] depois do nome do pacote e de dois-pontos.
+use a sintaxe de [descritor de pacote][package descriptor] depois do nome do pacote e de um símbolo `@`.
 Por exemplo, o comando a seguir adiciona `package:foo` como uma dependência de desenvolvimento
-usando um repositório git como fonte da dependência:
+usando um repositório Git como fonte da dependência:
 
 ```console
-$ dart pub add dev:foo:"{git: https://github.com/foo/foo}"
+$ dart pub add "dev:foo@{git: https://github.com/foo/foo}"
 ```
+
+:::version-note
+O Dart 3.12 introduziu o `@` como o separador de descritor preferido para `dart pub add`.
+O separador antigo, dois-pontos (`:`), continua suportado por compatibilidade.
+:::
 
 A sintaxe de descritor permite que você
 adicione vários pacotes de diferentes fontes como dependências e

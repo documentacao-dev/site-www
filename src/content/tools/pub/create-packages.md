@@ -240,13 +240,11 @@ colocando o código de teste no diretório `test` no
 topo do pacote.
 
 Se você criar quaisquer ferramentas de linha de comando destinadas ao consumo público,
-coloque-as no diretório `bin`, que é público.
-Habilite executar uma ferramenta da linha de comando, usando
-[`dart pub global activate`](/tools/pub/cmd/pub-global#activating-a-package).
-Listar a ferramenta na
-seção [`executables`](/tools/pub/pubspec#executables)
-do pubspec permite que um usuário a execute diretamente sem chamar
-[`dart pub global run`](/tools/pub/cmd/pub-global#running-a-script-using-dart-pub-global-run).
+coloque-as no diretório `bin`, que é público,
+e liste-as na seção [`executables`][`executables` section] do arquivo `pubspec.yaml`.
+Os usuários podem então instalar uma ferramenta globalmente usando [`dart install`][]
+ou executá-la diretamente sem instalá-la usando [`dart run <package>@`][remote-run].
+Para mais detalhes, consulte [Empacotando e distribuindo ferramentas de linha de comando do Dart][Packaging and distributing Dart CLI tools].
 
 É útil se você incluir um exemplo de como usar sua biblioteca.
 Isso vai no diretório `example` no topo do pacote.
@@ -259,6 +257,11 @@ site [pub.dev]({{site.pub}}), como `README.md` e `CHANGELOG.md`, são
 descritos em [Publicando um pacote](/tools/pub/publishing).
 Para mais informações sobre como organizar um diretório de pacote,
 veja as [convenções de layout de pacotes do pub](/tools/pub/package-layout).
+
+[`executables` section]: /tools/pub/pubspec#executables
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 
 ## Documentando uma biblioteca {:#documenting-a-library}
 

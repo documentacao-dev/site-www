@@ -10,11 +10,7 @@ category: releases
 layout: blog
 ---
 
-<DashImage
-  src="images/dart3-13.webp"
-  alt="Dart 3.13 release banner animation with the Dart logo."
-  caption="Announcing Dart 3.13"
-/>
+<DashImage src="images/dart3-13.webp" alt="Dart 3.13 release banner animation with the Dart logo." caption="Announcing Dart 3.13" />
 
 Estamos muito animados em anunciar o Dart 3.13!
 
@@ -286,22 +282,14 @@ void foo() {}
 O pub.dev renderiza a região de código especificada diretamente
 na documentação gerada.
 
-<DashImage
-  src="images/pub-doc-callout-example.webp"
-  alt="The cupertino_ui documentation on pub.dev displaying a 'callout-box' element with a blue border alongside an embedded '{@example}' code block."
-  caption="The cupertino_ui documentation on pub.dev displaying a `<callout-box>` with a blue border alongside an embedded `{@example}` code block."
-/>
+<DashImage src="images/pub-doc-callout-example.webp" alt="The cupertino_ui documentation on pub.dev displaying a 'callout-box' element with a blue border alongside an embedded '{@example}' code block." caption="The cupertino_ui documentation on pub.dev displaying a `<callout-box>` with a blue border alongside an embedded `{@example}` code block." />
 
 Nos bastidores, o pub.dev também implantou um
 índice de hash de dois níveis para a busca de arquivos do dartdoc.
 Essa atualização acelera drasticamente a renderização da documentação para
 pacotes grandes com mais de 100 mil arquivos gerados.
 
-<DashImage
-  src="images/pub-latency-blob-index.webp"
-  alt="Chart showing Docs Request Latency drop after deploying the new blob index."
-  caption="Docs Request Latency drop after deploying the new blob index."
-/>
+<DashImage src="images/pub-latency-blob-index.webp" alt="Chart showing Docs Request Latency drop after deploying the new blob index." caption="Docs Request Latency drop after deploying the new blob index." />
 
 **Saiba mais:** [documentação da classe `CupertinoActivityIndicator`](https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoActivityIndicator-class.html)
 

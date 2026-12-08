@@ -228,7 +228,7 @@ class RadioButtonWidget extends Widget {
 Adicione comentários de documentação apenas quando eles fornecerem contexto, ressalvas ou detalhes de uso
 que não são imediatamente óbvios pelo contexto ao redor.
 
-<a id="prefer-starting-function-or-method-comments-with-third-person-verbs" aria-hidden="true"></a>
+<FragmentTarget id="prefer-starting-function-or-method-comments-with-third-person-verbs" />
 
 ### PREFIRA começar comentários de funções ou métodos com verbos na terceira pessoa se o propósito principal for um efeito colateral {:#prefer-starting-comments-of-a-function-or-method-with-third-person-verbs-if-its-main-purpose-is-a-side-effect}
 
@@ -360,6 +360,62 @@ class Chunk {
 
 ### CONSIDERE incluir exemplos de código em comentários de documentação {:#consider-including-code-samples-in-doc-comments}
 
+As pessoas generalizam bem a partir de exemplos,
+então até um único exemplo de código torna uma API mais fácil de aprender.
+
+Para exemplos de código Dart em um pacote,
+considere manter o código em um arquivo externo
+e incorporá-lo com a diretiva `{@example}`.
+Os arquivos referenciados podem ficar no seu [diretório `example`][`example` directory]
+ou no diretório `test/`.
+Você pode formatar arquivos Dart externos com `dart format`,
+analisá-los com `dart analyze`
+e verificá-los com testes.
+Essa abordagem ajuda a evitar erros de digitação
+e impede que os exemplos saiam de sincronia com a sua API.
+
+Marque uma região do trecho em um arquivo de exemplo:
+
+<?code-excerpt "../../example/hello_world.dart" replace="/examples\/effective_dart\///g"?>
+```dart title="example/hello_world.dart"
+import 'package:greeter/greeter.dart';
+
+void main() {
+  // #region main
+  final message = greet('Dash');
+  print(message); // Hello, Dash!
+  assert(message == 'Hello, Dash!'); // #hide
+  // #endregion
+}
+```
+
+Depois, incorpore esse trecho em uma linha própria no seu comentário de documentação,
+usando a diretiva `{@example}`:
+
+<?code-excerpt "greeter/greeter.dart"?>
+```dart title="lib/greeter.dart" tag=good
+/// A greeting message for [name].
+///
+/// {@example /example/hello_world.dart#main}
+String greet(String name) => 'Hello, $name!';
+```
+
+Quando o `dart doc` gera a documentação da sua API,
+ele substitui `{@example}` por um bloco de código delimitado.
+Uma `/` no início resolve o caminho a partir da raiz do pacote,
+e `#<region>` extrai apenas as linhas entre
+`#region <region>` e `#endregion`
+(removendo a indentação comum e as linhas `#hide`).
+Para a sintaxe completa,
+consulte a [documentação da diretiva `{@example}`][example-directive].
+
+:::version-note
+[`dart doc`][] oferece suporte à diretiva `{@example}` a partir do Dart 3.13.
+:::
+
+Como alternativa mais simples,
+você pode incluir um bloco de código delimitado diretamente em um comentário de documentação:
+
 <?code-excerpt "docs_good.dart (code-sample)"?>
 ````dart tag=good
 /// The lesser of two numbers.
@@ -370,8 +426,16 @@ class Chunk {
 num min(num a, num b) => ...
 ````
 
-Os humanos são ótimos em generalizar a partir de exemplos, então mesmo um único exemplo de código
-torna uma API mais fácil de aprender.
+Trechos de código inline não são formatados nem analisados pelas ferramentas do Dart,
+então funcionam melhor nos casos a seguir:
+
+* Trechos rápidos e autocontidos para ilustrar algo.
+* Pseudocódigo ou código que propositalmente não compila.
+* Diagramas ou ilustrações em ASCII.
+* Código que não é Dart e que suas ferramentas não formatam nem analisam.
+
+[`example` directory]: /tools/pub/package-layout#examples
+[example-directive]: {{site.repo.dart.org}}/dartdoc/blob/main/doc/directives.md#example
 
 ### FAÇA usar colchetes em comentários de documentação para se referir a identificadores no escopo {:#do-use-square-brackets-in-doc-comments-to-refer-to-in-scope-identifiers}
 
@@ -468,7 +532,7 @@ class ToggleComponent {}
 class ToggleComponent {}
 ```
 
-## Markdown {:#markdown}
+## Markdown
 
 Você pode usar a maioria das formatações [markdown][] nos seus comentários de documentação e
 o `dart doc` as processará de acordo com o [pacote markdown.][markdown package.]

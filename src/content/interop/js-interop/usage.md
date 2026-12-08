@@ -335,7 +335,7 @@ a mesma API JS só para omitir argumentos `null`.
 Se você declarar um parâmetro com um valor padrão explícito,
 o compilador avisa que ele ignora esse valor.
 
-## `@JS()` {:#js}
+## `@JS()`
 
 A anotação [`@JS()`][`@JS()`] informa ao compilador que uma declaração é
 um membro ou tipo de interop JS e, opcionalmente, a renomeia ou a coloca em um namespace no JS:
@@ -417,7 +417,8 @@ Tenha em mente estas regras de namespace:
 
 [`@JS()`]: {{site.dart-api}}/dart-js_interop/JS-class.html
 
-<a id="exporting-dart-functions-and-objects-to-js" aria-hidden="true"></a>
+<FragmentTarget id="exporting-dart-functions-and-objects-to-js" />
+
 ## Exportar funções e objetos do Dart para o JS {:#export}
 
 As seções anteriores mostram como chamar membros JS a partir do Dart.

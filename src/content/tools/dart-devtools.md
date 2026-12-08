@@ -50,7 +50,7 @@ em vez disso, elas podem usar ferramentas do navegador, como o [Chrome DevTools.
 O Flutter inspector funciona apenas para aplicações Flutter;
 outras aplicações web devem usar ferramentas do navegador, como o Chrome DevTools.
 
-<a id="using-devtools-with-a-command-line-apps" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-command-line-apps" />
 
 ## Aplicações de linha de comando {:#command-line-apps}
 
@@ -93,8 +93,6 @@ Quando você acessar essa URL no Chrome,
 a interface do Dart DevTools aparece,
 exibindo informações sobre a aplicação de destino.
 Clique em **Debugger** para começar a depurar a aplicação.
-
-<a id="command-line-apps" aria-hidden="true"></a>
 
 ## Configurações de depuração no VS Code {:#vs-code-debug-configurations}
 
@@ -147,7 +145,7 @@ Substitua `"main.dart"` pelo caminho do arquivo principal da sua aplicação.
 
 4. No DevTools, visualize a timeline, a memória e a performance da sua aplicação em execução.
 
-<a id="using-devtools-with-a-flutter-app" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-flutter-app" />
 
 ## Aplicações Flutter {:#flutter-apps}
 
@@ -155,7 +153,7 @@ Para detalhes sobre como usar o DevTools com uma aplicação Flutter em qualquer
 (incluindo web), consulte a
 [documentação do DevTools no flutter.dev.][Flutter devtools]
 
-<a id="using-devtools-with-a-non-flutter-web-app" aria-hidden="true"></a>
+<FragmentTarget id="using-devtools-with-a-non-flutter-web-app" />
 
 ## Outras aplicações web {:#other-web-apps}
 

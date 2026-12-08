@@ -259,7 +259,7 @@ Em vez disso, o fluxo de trabalho típico é:
 4. Altere o seu pubspec para apontar para a versão, agora hospedada, do dependente.
 5. Publique também o seu pacote principal, se quiser.
 
-<a id="sdk" aria-hidden="true"></a>
+<FragmentTarget id="sdk" />
 
 ### Pacotes SDK {:#sdk-packages}
 
@@ -283,23 +283,30 @@ Se for `flutter`, a dependência é satisfeita desde que:
 
 Se for um identificador desconhecido, a dependência é sempre considerada não satisfeita.
 
-<a id="source-descriptors" aria-hidden="true"></a>
+<FragmentTarget id="source-descriptors" />
 
 ## Descritores de pacote {:#package-descriptors}
 
 Vários comandos da [ferramenta `dart`][dart-tool], como
-[`dart pub add`][pub-add] e [`dart pub unpack`][pub-unpack],
-aceitam um _descritor de pacote_ depois do nome do pacote
-para especificar a versão ou a fonte da dependência de um pacote.
+[`dart install`][], [`dart run <package>@`][remote-run], [`dart pub add`][pub-add]
+e [`dart pub unpack`][pub-unpack], aceitam um _descritor de pacote_ depois do nome
+do pacote e de um símbolo `@`, para especificar a versão ou a fonte da dependência de um pacote.
+
+:::version-note
+O Dart 3.12 padronizou o `@` como separador preferido do descritor em `dart install`,
+`dart run`, `dart pub add` e `dart pub unpack`.
+Por compatibilidade, `dart pub add` e `dart pub unpack`
+também aceitam dois-pontos (`:`) como separador.
+:::
 
 A forma mais simples de um descritor de pacote é
 uma [restrição de versão](#version-constraints),
 assumindo a fonte padrão do [site pub.dev][pubsite].
 Por exemplo, o comando a seguir usa um descritor `^1.2.3`
-para [adicionar uma dependência][pub-add] do `package:foo` com a restrição `^1.2.3`.
+para [adicionar uma dependência][pub-add] do `package:foo` com a restrição `^1.2.3`:
 
 ```console
-dart pub add foo:^1.2.3
+$ dart pub add "foo@^1.2.3"
 ```
 
 Para especificar uma [fonte de dependência](#dependency-sources) personalizada,
@@ -310,10 +317,16 @@ mas usando [YAML em estilo flow][flow-style]:
 {<source>: <descriptor>, [version: <constraint>]}
 ```
 
+Coloque entre aspas os argumentos que contêm descritores YAML em estilo flow
+(como `"foo@{path: ../foo}"`) ou operadores de shell como `^`, `<` ou `>`,
+para que o shell os passe como um único argumento em macOS, Linux e Windows.
+
 As subseções a seguir mostram a sintaxe do descritor de pacote
 para cada tipo de [fonte de dependência](#dependency-sources) do pub.
 
 [dart-tool]: /tools/dart-tool
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 [pub-add]: /tools/pub/cmd/pub-add
 [pub-unpack]: /tools/pub/cmd/pub-unpack
 [flow-style]: https://yaml.org/spec/1.2.2/#chapter-7-flow-style-productions

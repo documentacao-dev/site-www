@@ -13,7 +13,7 @@ acesse a aba **Versions** de um pacote no [site pub.dev]({{site.pub}}).
 _Unpack_ é um dos comandos da [ferramenta pub](/tools/pub/cmd).
 
 ```plaintext
-$ dart pub unpack <package>[:<descriptor>] [--[no-]resolve] [--output=<output directory>] [--[no-]force] [other options]
+$ dart pub unpack <package>[@<descriptor>] [--[no-]resolve] [--output=<output directory>] [--[no-]force] [other options]
 ```
 
 Este comando baixa o `<package>` especificado e
@@ -28,13 +28,19 @@ $ dart pub unpack http
 ```
 
 Para mudar a fonte ou a versão do pacote baixado,
-adicione um [descritor de pacote][package descriptor] depois do nome do pacote e de dois-pontos.
+adicione um [descritor de pacote][package descriptor] depois do nome do pacote e de um símbolo `@`.
 Por exemplo, o comando a seguir baixa a versão `1.2.0`
 do `package:http` do site pub.dev:
 
 ```console
-$ dart pub unpack http:1.2.0
+$ dart pub unpack http@1.2.0
 ```
+
+:::version-note
+O Dart 3.12 introduziu o `@` como o separador preferido dos descritores
+de `dart pub unpack`.
+O separador antigo, dois-pontos (`:`), continua suportado por compatibilidade.
+:::
 
 Para saber mais sobre como configurar a fonte da dependência,
 consulte a documentação sobre [descritores de pacote][package descriptor].
@@ -72,7 +78,7 @@ Por exemplo, o comando a seguir descompacta a
 versão `1.2.0` do `package:http` no diretório `local_http_copies`.
 
 ```console
-$ dart pub unpack http:1.2.0 -o local_http_copies
+$ dart pub unpack http@1.2.0 -o local_http_copies
 ```
 
 

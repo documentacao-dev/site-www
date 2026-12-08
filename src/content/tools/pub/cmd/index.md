@@ -54,7 +54,8 @@ Os subcomandos do Pub se enquadram nas seguintes categorias:
 * [Implantando pacotes e apps](#deploying-packages-and-apps)
 
 
-<a id="managing-apps"></a>
+<FragmentTarget id="managing-apps" />
+
 ### Gerenciando dependências de pacotes {:#managing-package-dependencies}
 
 O Pub fornece vários subcomandos para gerenciar os
@@ -104,13 +105,12 @@ ou qualquer modificação do pubspec.
 
 ### Executando apps de linha de comando {:#running-command-line-apps}
 
-O subcomando [`global`](/tools/pub/cmd/pub-global) permite que você
-torne um pacote globalmente disponível,
+O subcomando legado [`global`][] torna um pacote globalmente disponível,
 para que você possa executar scripts do diretório `bin` desse pacote.
-Para executar scripts globalmente disponíveis, você deve
-[adicionar o diretório `bin` do cache do sistema ao seu path][add-path].
 
-[add-path]: /tools/pub/cmd/pub-global#running-a-script-from-your-path
+Em vez disso, use [`dart install`][] para instalar ferramentas de linha de comando globalmente
+como executáveis nativos independentes, ou [`dart run <package>@`][remote-run] para executar
+executáveis de pacotes remotos sem instalá-los.
 
 ### Implantando pacotes e apps {:#deploying-packages-and-apps}
 
@@ -128,11 +128,12 @@ veja [Uploaders](/tools/pub/publishing#uploaders).
 
 #### Apps de linha de comando {:#command-line-apps}
 
-Para qualquer pacote que contenha scripts (qualquer coisa sob o diretório `bin/`),
-considere adicionar a tag `executables` ao arquivo pubspec.
-Quando um script está listado em `executables`, os usuários podem executar
-[`dart pub global activate`](/tools/pub/cmd/pub-global#activating-a-package)
-para torná-lo diretamente disponível na linha de comando.
+Para qualquer pacote que defina ferramentas de linha de comando na pasta `bin/`,
+adicione uma seção [`executables`][] ao arquivo `pubspec.yaml`.
+Quando você listar um script em `executables`,
+os usuários podem instalá-lo globalmente usando [`dart install`][]
+ou executá-lo diretamente usando [`dart run <package>@`][remote-run].
+Para mais detalhes, consulte [Empacotando e distribuindo ferramentas de linha de comando do Dart][Packaging and distributing Dart CLI tools].
 
 
 ## Opções globais {:#global-options}
@@ -163,4 +164,10 @@ O padrão depende se você está usando este comando em um terminal.
 Em um terminal, `--color` é o padrão,
 caso contrário, `--no-color` é o padrão.
 Use `--no-color` para desabilitar cor em todos os ambientes.
+
+[`global`]: /tools/pub/cmd/pub-global
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[`executables`]: /tools/pub/pubspec#executables
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 

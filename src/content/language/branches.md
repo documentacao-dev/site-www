@@ -21,7 +21,7 @@ Você também pode manipular o fluxo de controle em Dart usando:
 - [Loops][loops], como `for` e `while`
 - [Exceções][exceptions], como `try`, `catch` e `throw`
 
-## If {:#if}
+## If
 
 O Dart suporta instruções `if` com cláusulas `else` opcionais.
 A condição entre parênteses após `if` deve ser
@@ -41,7 +41,7 @@ if (isRaining()) {
 Para aprender como usar `if` em um contexto de expressão,
 confira [Expressões condicionais][conditional expressions].
 
-### If-case {:#if-case}
+### If-case
 
 As instruções `if` do Dart suportam cláusulas `case` seguidas de um [pattern][pattern]:
 
@@ -79,7 +79,8 @@ Cláusulas case em instruções if exigem uma
 [versão da linguagem][language version] de pelo menos 3.0.
 :::
 
-<a id="switch"></a>
+<FragmentTarget id="switch" />
+
 ## Instruções switch {:#switch-statements}
 
 Uma instrução `switch` avalia uma expressão de valor contra uma série de cases.
@@ -114,7 +115,7 @@ switch (command) {
 }
 ```
 
-<a id="switch-share"></a>
+<FragmentTarget id="switch-share" />
 
 Cases vazios passam para o próximo case, permitindo que cases compartilhem um corpo.
 Para um case vazio que não passa adiante,
@@ -258,7 +259,8 @@ A verificação de exaustividade avisaria você sobre o subtipo faltante.
 Isso permite usar Dart de um jeito um tanto
 [funcional, no estilo de tipos de dados algébricos](https://en.wikipedia.org/wiki/Algebraic_data_type).
 
-<a id="when"></a>
+<FragmentTarget id="when" />
+
 ## Cláusula guard {:#guard-clause}
 
 Para definir uma cláusula guard opcional após uma cláusula `case`, use a keyword `when`.

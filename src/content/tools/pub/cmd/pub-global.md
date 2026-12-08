@@ -6,16 +6,15 @@ description: Use dart pub global para executar scripts Dart hospedados no site p
 
 :::version-note
 **Comando legado:** o suporte a `dart pub global` é legado.
-[`dart install`][] é a alternativa recomendada, compilada AOT,
-que gera binários autocontidos,
-oferece suporte a hooks de build nativos (`hook/build.dart`)
-e inicia mais rápido.
-Observe que `dart install` exige **Dart 3.10 ou posterior**.
+
+* Para instalar ferramentas de linha de comando globalmente como binários independentes, compilados AOT, com suporte a hooks de build nativos (`hook/build.dart`), use [`dart install`][] (introduzido no Dart 3.10), junto com `dart installed` e `dart uninstall`.
+* Para executar um executável de um pacote remoto sem instalá-lo, use [`dart run <package>@`][remote-run] (introduzido no Dart 3.12).
 
 **Nota de migração:** `dart install` coloca os binários
 em `$DART_DATA_HOME/install/bin/` (em vez de `~/.pub-cache/bin/`).
 Certifique-se de que o seu `PATH` esteja atualizado de acordo.
-Além disso, como `dart install` cria executáveis nativos,
+Além disso, como `dart install` e `dart run <package>@`
+criam executáveis nativos,
 você não pode mais passar opções da VM Dart em tempo de execução.
 :::
 
@@ -39,8 +38,9 @@ $ webdev serve
 Se isso não funcionar, talvez seja necessário
 [configurar seu PATH](#running-a-script-from-your-path).
 
-Para executar um script Dart dentro de um pacote, ou de um
-pacote do qual o seu pacote depende, consulte [dart run](/tools/dart-run).
+Para executar um script Dart dentro de um pacote,
+de um pacote do qual o seu pacote depende,
+ou de um pacote remoto, consulte [`dart run`][].
 
 ## Ativar um pacote {:#activating-a-package}
 
@@ -186,6 +186,10 @@ este recurso. Você ainda pode executar o script usando `dart pub global run`.
 $ dart pub global run <package>:<executable> [args...]
 ```
 
+:::note
+[`dart run <package>[:<executable>]@`][remote-run] é uma alternativa mais recente ao `dart pub global run` para executáveis declarados no arquivo `pubspec.yaml`.
+:::
+
 Mesmo que um script não esteja configurado para ser executado pela linha de comando,
 você ainda pode usar `dart pub global run`.
 O comando a seguir executa o script `bin/bar.dart` do
@@ -297,5 +301,7 @@ o executável já existente não será substituído.
 {% render 'pub-problems.md' %}
 
 [`dart install`]: /tools/dart-install
+[`dart run`]: /tools/dart-run
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 [system cache]: /resources/glossary#pub-system-cache
 [webdev]: /tools/webdev

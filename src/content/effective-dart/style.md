@@ -106,7 +106,8 @@ extension SmartIterable<T> on Iterable<T> {
 
 [extensions]: /language/extension-methods
 
-<a id="do-name-libraries-and-source-files-using-lowercase_with_underscores"></a>
+<FragmentTarget id="do-name-libraries-and-source-files-using-lowercase_with_underscores" />
+
 ### FAÇA nomear pacotes, diretórios e arquivos-fonte usando `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
 
 {% render 'linter-rule-mention.md', rules:'file_names, package_names' %}
@@ -282,7 +283,7 @@ var tvSet = Television();
 var mrRogers = 'hello, neighbor';
 ```
 
-<a id="prefer-using-_-__-etc-for-unused-callback-parameters" aria-hidden="true"></a>
+<FragmentTarget id="prefer-using-_-__-etc-for-unused-callback-parameters" />
 
 ### PREFIRA usar curingas para parâmetros de callback não usados {:#prefer-using-wildcards-for-unused-callback-parameters}
 
@@ -498,7 +499,8 @@ palavras, faça os mesmos tipos de modificação que faria se estivesse formatan
 trabalham juntos, às vezes de forma iterativa,
 para produzir código bonito.
 
-<a id="avoid-lines-longer-than-80-characters"></a>
+<FragmentTarget id="avoid-lines-longer-than-80-characters" />
+
 ### PREFIRA linhas com 80 caracteres ou menos {:#prefer-lines-80-characters-or-fewer}
 
 {% render 'linter-rule-mention.md', rules:'lines_longer_than_80_chars' %}
@@ -528,7 +530,8 @@ menores pode alterar o programa.
 
 [configure]: /tools/dart-format#page-width
 
-<a id="do-use-curly-braces-for-all-flow-control-structures"></a>
+<FragmentTarget id="do-use-curly-braces-for-all-flow-control-structures" />
+
 ### FAÇA usar chaves em todas as estruturas de controle de fluxo {:#do-use-curly-braces-for-all-flow-control-statements}
 
 {% render 'linter-rule-mention.md', rules:'curly_braces_in_flow_control_structures' %}

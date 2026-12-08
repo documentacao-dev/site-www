@@ -106,7 +106,8 @@ Por exemplo:
 enableFlags(bold: true, hidden: false);
 ```
 
-<a id="default-parameters"></a>
+<FragmentTarget id="default-parameters" />
+
 Para definir um valor padrão para um parâmetro nomeado diferente de `null`,
 use `=` para especificar um valor padrão.
 O valor especificado deve ser uma constante em tempo de compilação.
@@ -210,7 +211,7 @@ String say(String from, String msg, [String device = 'carrier pigeon']) {
 assert(say('Bob', 'Howdy') == 'Bob says Howdy with a carrier pigeon');
 ```
 
-<a id="the-main-function" aria-hidden="true"></a>
+<FragmentTarget id="the-main-function" />
 
 ### Modificadores de parâmetro {:#parameter-modifiers}
 
@@ -443,7 +444,7 @@ void main() {
 }
 ```
 
-## Tear-offs {:#tear-offs}
+## Tear-offs
 
 Quando você se refere a uma função, método ou construtor nomeado sem parênteses,
 o Dart cria um _tear-off_. Trata-se de um closure que recebe os mesmos

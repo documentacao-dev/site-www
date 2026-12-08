@@ -324,7 +324,7 @@ vezes, nomeie seus membros baseado em *o que* eles fazem para o chamador, não *
 fazem.
 
 
-<a id="avoid-starting-a-method-name-with-get" aria-hidden="true"></a>
+<FragmentTarget id="avoid-starting-a-method-name-with-get" />
 
 ### EVITE iniciar um nome de método com `get` {:#avoid-starting-a-function-or-method-name-with-get}
 
@@ -624,7 +624,7 @@ dando à classe um nome óbvio como `IterableBase`. Se o autor da classe
 não faz isso, é melhor assumir que você *não* deve estender a classe.
 Caso contrário, mudanças posteriores podem quebrar seu código.
 
-<a id="do-document-if-your-class-supports-being-extended" aria-hidden="true"></a>
+<FragmentTarget id="do-document-if-your-class-supports-being-extended" />
 
 ### FAÇA usar modificadores de classe para controlar se sua classe pode ser estendida {:#do-use-class-modifiers-to-control-if-your-class-can-be-extended}
 
@@ -658,7 +658,7 @@ interfaces implícitas exceto para classes que são claramente destinadas a sere
 implementadas. Caso contrário, você pode introduzir um acoplamento que o autor não
 pretende, e eles podem quebrar seu código sem perceber.
 
-<a id="do-document-if-your-class-supports-being-used-as-an-interface" aria-hidden="true"></a>
+<FragmentTarget id="do-document-if-your-class-supports-being-used-as-an-interface" />
 
 ### FAÇA usar modificadores de classe para controlar se sua classe pode ser uma interface {:#do-use-class-modifiers-to-control-if-your-class-can-be-an-interface}
 
@@ -669,8 +669,8 @@ Embora seja ideal que todas as bibliotecas usem esses modificadores para impor a
 desenvolvedores ainda podem encontrar casos onde eles não são aplicados. Nesses casos, tenha cuidado com
 problemas de implementação não intencionais.
 
-<a id="do-use-mixin-to-define-a-mixin-type" aria-hidden="true"></a>
-<a id="avoid-mixing-in-a-class-that-isnt-intended-to-be-a-mixin" aria-hidden="true"></a>
+<FragmentTarget id="do-use-mixin-to-define-a-mixin-type" />
+<FragmentTarget id="avoid-mixing-in-a-class-that-isnt-intended-to-be-a-mixin" />
 
 ### PREFIRA definir um `mixin` puro ou `class` pura a um `mixin class` {:#prefer-defining-a-pure-mixin-or-pure-class-to-a-mixin-class}
 

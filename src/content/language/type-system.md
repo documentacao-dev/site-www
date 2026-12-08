@@ -130,7 +130,8 @@ seguinte hierarquia de tipos:
 
 <img src="/assets/img/language/type-hierarchy.png" class="diagram-wrap" alt="a hierarchy of animals where the supertype is Animal and the subtypes are Alligator, Cat, and HoneyBadger. Cat has the subtypes of Lion and MaineCoon">
 
-<a name="use-proper-return-types"></a>
+<FragmentTarget id="use-proper-return-types" />
+
 ### Use tipos de retorno sound ao sobrescrever métodos {:#use-sound-return-types-when-overriding-methods}
 
 O tipo de retorno de um método em uma subclasse deve ser o mesmo tipo ou um
@@ -177,7 +178,8 @@ class HoneyBadger extends Animal {
 }
 ```
 
-<a name="use-proper-param-types"></a>
+<FragmentTarget id="use-proper-param-types" />
+
 ### Use tipos de parâmetro sound ao sobrescrever métodos {:#use-sound-parameter-types-when-overriding-methods}
 
 O parâmetro de um método sobrescrito deve ter o mesmo tipo
@@ -616,7 +618,8 @@ Para mais informações, veja
 [Use tipos de retorno sound ao sobrescrever métodos](#use-proper-return-types)
 e [Use tipos de parâmetro sound ao sobrescrever métodos](#use-proper-param-types).
 
-<a id="covariant-keyword" aria-hidden="true"></a>
+<FragmentTarget id="covariant-keyword" />
+
 #### Parâmetros covariant {:#covariant-parameters}
 
 Alguns padrões de código (raramente usados) dependem de restringir um tipo

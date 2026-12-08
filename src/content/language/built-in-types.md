@@ -174,7 +174,7 @@ const msUntilRetry = secondsUntilRetry * msPerSecond;
 
 Para mais informações, veja [Números em Dart][dart-numbers].
 
-<a id="digit-separators"></a>
+<FragmentTarget id="digit-separators" />
 
 Você pode usar um ou mais sublinhados (`_`) como separadores de dígitos
 para tornar literais numéricos longos mais legíveis.
@@ -207,7 +207,7 @@ var s3 = 'It\'s easy to escape the string delimiter.';
 var s4 = "It's even easier to use the other delimiter.";
 ```
 
-<a id="string-interpolation"></a>
+<FragmentTarget id="string-interpolation" />
 
 Você pode colocar o valor de uma expressão dentro de uma string usando
 `${`*`expression`*`}`. Se a expressão for um identificador, você pode omitir
