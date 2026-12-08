@@ -1,19 +1,20 @@
 ---
+ia-translate: true
 title: dart run
-description: Command-line tool for running a Dart program.
+description: Ferramenta de linha de comando para executar um programa Dart.
 ---
 
-The `dart run` command supports running a Dart program—located in a file,
-in the current package, in one of the dependencies of the current package,
-or in a remote package—from the command line.
-This command provides functionality that was previously in `pub run`
-and the Dart VM tool.
+O comando `dart run` permite executar, a partir da linha de comando,
+um programa Dart localizado em um arquivo, no pacote atual,
+em uma das dependências do pacote atual ou em um pacote remoto.
+Este comando oferece funcionalidades que antes estavam no `pub run`
+e na ferramenta da Dart VM.
 
 ```plaintext
 dart run [options] [<DART_FILE> | <PACKAGE_TARGET>] [args]
 ```
 
-Here's an example of creating a new app and running it:
+Aqui está um exemplo de criação de um novo aplicativo e sua execução:
 
 ```console
 $ dart create myapp
@@ -21,49 +22,48 @@ $ cd myapp
 $ dart run
 ```
 
-## Run an executable from a remote package
+## Execute um executável de um pacote remoto {:#run-an-executable-from-a-remote-package}
 
 :::version-note
-Support for running remote package executables was introduced in Dart 3.12.
+O suporte à execução de executáveis de pacotes remotos foi introduzido no Dart 3.12.
 :::
 
-To run an executable from a remote package without adding it as a dependency
-or installing it globally, specify the package name followed by an `@` symbol.
+Para executar um executável de um pacote remoto sem adicioná-lo como dependência
+ou instalá-lo globalmente, especifique o nome do pacote seguido do símbolo `@`.
 
-For example, the following command
-resolves [`package:dhttpd`][] from [pub.dev][],
-selects the latest stable version compatible with your active Dart SDK,
-and compiles and runs the package's default executable:
+Por exemplo, o comando a seguir resolve o [`package:dhttpd`][] no [pub.dev][],
+seleciona a versão estável mais recente compatível com o seu Dart SDK ativo
+e compila e executa o executável padrão do pacote:
 
 ```console
 $ dart run dhttpd@
 ```
 
-Dart caches the compiled native executable for subsequent runs.
-Use this form for one-off tools and temporary utilities.
-For a tool you use regularly,
-install it globally with [`dart install`][] instead.
+O Dart faz cache do executável nativo compilado para as execuções seguintes.
+Use esta forma para ferramentas pontuais e utilitários temporários.
+Para uma ferramenta que você usa com frequência,
+instale-a globalmente com [`dart install`][] no lugar.
 
-The complete syntax is:
+A sintaxe completa é:
 
 ```plaintext
 dart run <PACKAGE>[:<EXECUTABLE>]@[<DESCRIPTOR>] [args]
 ```
 
-The `@` symbol is required to indicate a remote package,
-while `:<EXECUTABLE>` and `<DESCRIPTOR>` are optional:
+O símbolo `@` é obrigatório para indicar um pacote remoto,
+enquanto `:<EXECUTABLE>` e `<DESCRIPTOR>` são opcionais:
 
-- `:<EXECUTABLE>` selects an executable declared in the
-  [`executables`][] section of the `pubspec.yaml` file.
-  If you omit `:<EXECUTABLE>`, `dart run` executes the entry
-  matching `<PACKAGE>`.
-- `<DESCRIPTOR>` specifies a [package descriptor][],
-  such as a version constraint or a flow-style YAML dependency source
-  (for example, a Git repository, local path, or custom package server).
-  Quote YAML descriptors so your shell passes them as a single argument.
+- `:<EXECUTABLE>` seleciona um executável declarado na seção
+  [`executables`][] do arquivo `pubspec.yaml`.
+  Se você omitir `:<EXECUTABLE>`, o `dart run` executa a entrada
+  que corresponde a `<PACKAGE>`.
+- `<DESCRIPTOR>` especifica um [descritor de pacote][package descriptor],
+  como uma restrição de versão ou uma fonte de dependência em YAML no formato flow
+  (por exemplo, um repositório Git, um caminho local ou um servidor de pacotes customizado).
+  Coloque entre aspas os descritores YAML para que o shell os trate como um único argumento.
 
-For example, the following commands run a version-constrained package
-with arguments, a non-default executable, and a Git package:
+Por exemplo, os comandos a seguir executam um pacote com restrição de versão e argumentos,
+um executável que não é o padrão e um pacote Git:
 
 ```console
 $ dart run dhttpd@^4.0.0 --path doc/api
@@ -72,11 +72,11 @@ $ dart run "pubviz@{git: https://github.com/kevmoo/pubviz.git}"
 ```
 
 :::note
-Dart compiles remote package executables ahead-of-time (AOT)
-into standalone native binaries.
-When running a remote package,
-`dart run` doesn't support Dart VM options or [debugging flags][]
-(such as `--observe` and `--enable-asserts`).
+O Dart compila executáveis de pacotes remotos antecipadamente (AOT)
+em binários nativos independentes.
+Ao executar um pacote remoto,
+o `dart run` não oferece suporte a opções da Dart VM nem a
+[flags de depuração][debugging flags] (como `--observe` e `--enable-asserts`).
 :::
 
 [`package:dhttpd`]: {{site.pub-pkg}}/dhttpd
@@ -88,100 +88,99 @@ When running a remote package,
 
 {% render 'tools/dart-tool-note.md' %}
 
-## Running a Dart file
+## Executando um arquivo Dart {:#running-a-dart-file}
 
-You can run a Dart file by passing its relative path:
+Você pode executar um arquivo Dart passando o caminho relativo dele:
 
 ```console
 $ dart run tool/debug.dart
 ```
 
-## Running a program that's in a package
+## Executando um programa que está em um pacote {:#running-a-program-thats-in-a-package}
 
-The instructions in this section assume that
-you're executing the `dart run` command
-from the directory that's at the top of a Dart package
-(the _current package_).
-For information on the directory structure of Dart packages, see
-[package layout conventions](/tools/pub/create-packages).
+As instruções desta seção supõem que
+você está executando o comando `dart run`
+a partir do diretório que fica no topo de um pacote Dart
+(o _pacote atual_).
+Para informações sobre a estrutura de diretórios dos pacotes Dart, consulte
+[convenções de layout de pacote](/tools/pub/create-packages).
 
-### In a depended-on package
+### Em um pacote do qual você depende {:#in-a-depended-on-package}
 
-You can run programs that are
-distributed in the `bin` directory of any package
-that the current package depends on.
-To run such a program,
-specify the depended-on package name and the program name.
-You can omit the program name if it's the same as the package name.
+Você pode executar programas distribuídos no diretório `bin` de qualquer pacote
+do qual o pacote atual depende.
+Para executar esse tipo de programa,
+especifique o nome do pacote do qual você depende e o nome do programa.
+Você pode omitir o nome do programa se ele for igual ao nome do pacote.
 
-For example, say you're in the top directory of a package
-that depends on the `bar` package.
-To run the main program that's in the `bar` package (`bin/bar.dart`),
-you can use this command:
+Por exemplo, suponha que você esteja no diretório superior de um pacote
+que depende do pacote `bar`.
+Para executar o programa principal que está no pacote `bar` (`bin/bar.dart`),
+você pode usar este comando:
 
 ```console
 $ dart run bar
 ```
 
-If the program name doesn't match the package name,
-use the form `<package name>:<program name>`. For example,
-to run the program `bin/baz.dart` that's in the `bar` package,
-use this command:
+Se o nome do programa não corresponder ao nome do pacote,
+use a forma `<package name>:<program name>`. Por exemplo,
+para executar o programa `bin/baz.dart` que está no pacote `bar`,
+use este comando:
 
 ```console
 $ dart run bar:baz
 ```
 
-The `bin` directory is the only place with visible programs.
-All other directories in the depended-on package are private.
+O diretório `bin` é o único lugar com programas visíveis.
+Todos os outros diretórios do pacote do qual você depende são privados.
 
-### In the current package
+### No pacote atual {:#in-the-current-package}
 
-When the current directory matches the package name
-(that is, you're in the directory that matches
-the `name` property in the pubspec),
-then you can omit the package name.
-If the program name matches the package name
-(that is, it's the main program),
-then you can also omit the program name.
+Quando o diretório atual corresponde ao nome do pacote
+(ou seja, você está no diretório que corresponde
+à propriedade `name` no pubspec),
+você pode omitir o nome do pacote.
+Se o nome do programa corresponder ao nome do pacote
+(ou seja, se for o programa principal),
+você também pode omitir o nome do programa.
 
-Here's the shortest form of `dart run`,
-which runs the main program for the current package.
-For example, if you're in the top directory of the `foo` package,
-this command runs `bin/foo.dart`:
+Aqui está a forma mais curta de `dart run`,
+que executa o programa principal do pacote atual.
+Por exemplo, se você estiver no diretório superior do pacote `foo`,
+este comando executa `bin/foo.dart`:
 
 ```console
 $ dart run
 ```
 
-If the program name doesn't match the package name,
-then add a colon and the program name.
-For example, this command runs `bin/baz.dart` in the current package:
+Se o nome do programa não corresponder ao nome do pacote,
+adicione dois-pontos e o nome do programa.
+Por exemplo, este comando executa `bin/baz.dart` no pacote atual:
 
 ```console
 $ dart run :baz
 ```
 
-To run a program that's in the current package but not in the `bin` directory,
-pass a relative path (as shown before):
+Para executar um programa que está no pacote atual, mas não no diretório `bin`,
+passe um caminho relativo (como mostrado antes):
 
 ```console
 $ dart run tool/debug.dart
 ```
 
-## Supplying arguments to main()
+## Passando argumentos para main() {:#supplying-arguments-to-main}
 
-To supply [arguments to the `main()` function][args],
-put them at the end of the command:
+Para passar [argumentos para a função `main()`][args],
+coloque-os no final do comando:
 
 ```console
 $ dart run tool/debug.dart arg1 arg2
 ```
 
-When you're running the main program for the current package,
-add the package name.
-Here's an example of running `bin/foo.dart` with arguments
-while you're in the top directory of the `foo` package:
+Quando você executa o programa principal do pacote atual,
+adicione o nome do pacote.
+Aqui está um exemplo de execução de `bin/foo.dart` com argumentos
+enquanto você está no diretório superior do pacote `foo`:
 
 ```console
 $ dart run foo arg1 arg2
@@ -189,36 +188,36 @@ $ dart run foo arg1 arg2
 
 [args]: /language/functions#the-main-function
 
-## Debugging
+## Depuração {:#debugging}
 
-To enable debugging,
-add one or more of these common debugging options
-to your `dart run` command:
+Para habilitar a depuração,
+adicione uma ou mais destas opções comuns de depuração
+ao seu comando `dart run`:
 
-- To enable [`assert` statements][assert],
-  add the `--enable-asserts` flag:
+- Para habilitar as [instruções `assert`][assert],
+  adicione a flag `--enable-asserts`:
 
   ```console
   $ dart run --enable-asserts tool/debug.dart
   ```
 
-- To enable debugging and performance analysis
-  through [Dart DevTools](/tools/dart-devtools),
-  add the `--observe` flag:
+- Para habilitar a depuração e a análise de desempenho
+  pelo [Dart DevTools](/tools/dart-devtools),
+  adicione a flag `--observe`:
 
   ```console
   $ dart run --observe tool/debug.dart
   ```
 
-  To learn more about debugging with Dart DevTools,
-  see [Using DevTools with a command-line app][].
+  Para saber mais sobre depuração com o Dart DevTools,
+  consulte [Usando o DevTools com uma aplicação de linha de comando][Using DevTools with a command-line app].
 
-To learn more about other debugging options, run `dart run --help`.
+Para saber mais sobre outras opções de depuração, execute `dart run --help`.
 
 [assert]: /language/error-handling#assert
 [Using DevTools with a command-line app]: /tools/dart-devtools#command-line-apps
 
-## Enabling experimental features
+## Habilitando recursos experimentais {:#enabling-experimental-features}
 
-To enable new features and enhancements that are currently in development,
-use [experiment flags](/tools/experiment-flags).
+Para habilitar novos recursos e melhorias que estão em desenvolvimento,
+use as [experiment flags](/tools/experiment-flags).

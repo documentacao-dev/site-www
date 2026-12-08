@@ -1,57 +1,58 @@
 ---
-title: JS interop usage
-breadcrumb: Usage
-description: How to declare and use JS interop members.
+ia-translate: true
+title: Uso da interop JS
+breadcrumb: Uso
+description: Como declarar e usar membros de interop JS.
 prevpage:
   url: /interop/js-interop/
-  title: JS interop
+  title: Interop JS
 nextpage:
   url: /interop/js-interop/js-types
-  title: JS types
+  title: Tipos JS
 ---
 
-The `dart:js_interop` library lets you call JavaScript APIs and interact with
-JS values by using idiomatic Dart syntax.
-To access a JavaScript API from Dart, expose it in the [global JS scope][] and
-use the following mechanisms:
+A biblioteca `dart:js_interop` permite chamar APIs JavaScript e interagir com
+valores JS usando sintaxe idiomática do Dart.
+Para acessar uma API JavaScript a partir do Dart, exponha-a no [escopo global do JS][global JS scope] e
+use os seguintes mecanismos:
 
-- Declare [`external` interop members](#interop-members) to call JS APIs and
-  receive JS values.
-- Use or declare [interop types](#interop-types) to provide Dart types and
-  interfaces for JS values.
-- Use [conversion functions][] to convert values between Dart and JS, unless an
-  interop signature uses [allowed primitive types][contains a primitive type].
+- Declare [membros de interop `external`](#interop-members) para chamar APIs JS e
+  receber valores JS.
+- Use ou declare [tipos de interop](#interop-types) para fornecer tipos e
+  interfaces do Dart para valores JS.
+- Use [funções de conversão][conversion functions] para converter valores entre Dart e JS, a menos que uma
+  assinatura de interop use [tipos primitivos permitidos][contains a primitive type].
 
 [global JS scope]: https://developer.mozilla.org/docs/Glossary/Global_scope
 [conversion functions]: /interop/js-interop/js-types#conversions
 [contains a primitive type]: /interop/js-interop/js-types#requirements-on-external-declarations-and-function-tojs
 
-## Interop types
+## Tipos de interop {:#interop-types}
 
-When interacting with a JS value, you need to provide a Dart type for it.
-You can do this by using or declaring an interop type.
-Interop types are either a [JS type][] provided by Dart or
-an [extension type][] wrapping an interop type.
+Ao interagir com um valor JS, você precisa fornecer um tipo Dart para ele.
+Você pode fazer isso usando ou declarando um tipo de interop.
+Tipos de interop são um [tipo JS][JS type] fornecido pelo Dart ou
+um [extension type][extension type] que envolve um tipo de interop.
 
-Interop types allow you to provide an interface for a JS value and
-let you declare interop APIs for its members.
-You also use them in the signatures of other interop APIs:
+Tipos de interop permitem fornecer uma interface para um valor JS e
+declarar APIs de interop para os membros dele.
+Você também os usa nas assinaturas de outras APIs de interop:
 
 ```dart
 extension type Window(JSObject _) implements JSObject {}
 ```
 
-The `Window` extension type is an interop type for an arbitrary `JSObject`
-instance.
-The compiler doesn't provide a [runtime guarantee][] that a `Window` value is
-actually a JS [`Window`][] object,
-and defining multiple interop interfaces for the same underlying JS value
-doesn't cause a conflict.
-If you want to verify that a `Window` value is actually a JS `Window` object,
-you can [check the type of the JS value through interop][].
+O extension type `Window` é um tipo de interop para uma instância arbitrária de
+`JSObject`.
+O compilador não oferece uma [garantia em tempo de execução][runtime guarantee] de que um valor `Window`
+seja de fato um objeto [`Window`][] do JS,
+e definir várias interfaces de interop para o mesmo valor JS subjacente
+não causa conflito.
+Se você quiser verificar se um valor `Window` é de fato um objeto `Window` do JS,
+pode [verificar o tipo do valor JS por meio da interop][check the type of the JS value through interop].
 
-You can also declare your own interop type for the JS types that
-Dart provides by wrapping them:
+Você também pode declarar seu próprio tipo de interop para os tipos JS que
+o Dart fornece, envolvendo-os:
 
 ```dart
 extension type Array._(JSArray<JSAny?> _) implements JSArray<JSAny?> {
@@ -59,13 +60,13 @@ extension type Array._(JSArray<JSAny?> _) implements JSArray<JSAny?> {
 }
 ```
 
-In most cases, declare an interop type by using
-the `JSObject` type as the [representation type][] when
-interacting with JS objects that don't have an interop type provided by Dart.
+Na maioria dos casos, declare um tipo de interop usando
+o tipo `JSObject` como [tipo de representação][representation type] ao
+interagir com objetos JS que não têm um tipo de interop fornecido pelo Dart.
 
-Also, make interop types [implement][] their representation type so
-that you can use them where an API expects the representation type,
-like in many APIs provided by [`package:web`][].
+Além disso, faça os tipos de interop [implementar][implement] o tipo de representação deles para que
+você possa usá-los onde uma API espera o tipo de representação,
+como em muitas APIs fornecidas pelo [`package:web`][`package:web`].
 
 [JS type]: /interop/js-interop/js-types
 [extension type]: /language/extension-types
@@ -76,23 +77,23 @@ like in many APIs provided by [`package:web`][].
 [implement]: /language/extension-types#implements
 [`package:web`]: {{site.pub-pkg}}/web
 
-## Interop members
+## Membros de interop {:#interop-members}
 
-Interop members declared with the [`external`][] keyword provide an idiomatic
-syntax for JS members, letting you write a Dart type signature for their
-arguments and return values.
-The compiler places [restrictions][] on the types that you can use in the
-signature of these members.
-The combination of where you declare an interop member, its name,
-what kind of Dart member it is, and any [renames](#js) determines
-which JS API it corresponds to.
+Membros de interop declarados com a palavra-chave [`external`][`external`] oferecem uma
+sintaxe idiomática para membros JS, permitindo escrever uma assinatura de tipo Dart para
+seus argumentos e valores de retorno.
+O compilador impõe [restrições][restrictions] aos tipos que você pode usar na
+assinatura desses membros.
+A combinação de onde você declara um membro de interop, seu nome,
+qual tipo de membro Dart ele é e quaisquer [renomeações](#js) determina
+a qual API JS ele corresponde.
 
 [`external`]: /language/functions#external
 [restrictions]: /interop/js-interop/js-types#requirements-on-external-declarations-and-function-tojs
 
-### Top-level interop members
+### Membros de interop de nível superior {:#top-level-interop-members}
 
-Consider the following JS members:
+Considere os seguintes membros JS:
 
 ```js
 globalThis.name = 'global';
@@ -101,7 +102,7 @@ globalThis.isNameEmpty = function() {
 }
 ```
 
-You can write interop members for them as shown in the following example:
+Você pode escrever membros de interop para eles, como mostrado no exemplo a seguir:
 
 ```dart
 @JS()
@@ -114,22 +115,22 @@ external set name(String value);
 external bool isNameEmpty();
 ```
 
-Here, the global scope exposes the `name` property and `isNameEmpty` function.
-To access them, you use top-level interop members.
-To get and set the `name` property, declare and use
-an interop getter and setter with the same name.
-To use the `isNameEmpty` function, declare and call
-an interop function with the same name.
-You can declare top-level interop getters, setters, methods, and fields.
-Interop fields are equivalent to getter and setter pairs.
+Aqui, o escopo global expõe a propriedade `name` e a função `isNameEmpty`.
+Para acessá-las, você usa membros de interop de nível superior.
+Para obter e definir a propriedade `name`, declare e use
+um getter e um setter de interop com o mesmo nome.
+Para usar a função `isNameEmpty`, declare e chame
+uma função de interop com o mesmo nome.
+Você pode declarar getters, setters, métodos e campos de interop de nível superior.
+Campos de interop são equivalentes a pares de getter e setter.
 
-Declare top-level interop members with the [`@JS()`](#js) annotation to
-distinguish them from other `external` top-level members,
-such as those that use the `dart:ffi` library.
+Declare membros de interop de nível superior com a anotação [`@JS()`](#js) para
+distingui-los de outros membros `external` de nível superior,
+como os que usam a biblioteca `dart:ffi`.
 
-### Interop type members
+### Membros de tipos de interop {:#interop-type-members}
 
-Consider the following JS `Time` class:
+Considere a seguinte classe `Time` do JS:
 
 ```js
 class Time {
@@ -168,8 +169,8 @@ class Time {
 globalThis.Time = Time;
 ```
 
-You can write an interop interface for the `Time` class as shown in the
-following example:
+Você pode escrever uma interface de interop para a classe `Time`, como mostrado no
+exemplo a seguir:
 
 ```dart
 extension type Time._(JSObject _) implements JSObject {
@@ -187,27 +188,27 @@ extension type Time._(JSObject _) implements JSObject {
 }
 ```
 
-Within an interop type, you can declare several different types of
-`external` interop members.
+Dentro de um tipo de interop, você pode declarar vários tipos diferentes de
+membros de interop `external`.
 
-### Constructors
+### Construtores {:#constructors}
 
-Positional constructors create a new JS object by calling `new` on the
-extension type's JS name:
+Construtores posicionais criam um novo objeto JS chamando `new` no
+nome JS do extension type:
 
 ```dart
 final time = Time(0, 0); // Calls `new Time(0, 0)`
 final midnight = Time.onlyHours(0); // Calls `new Time(0)`
 ```
 
-Unnamed constructors, named constructors, and `factory` constructors with
-positional parameters all follow the same JS invocation semantics.
+Construtores sem nome, construtores nomeados e construtores `factory` com
+parâmetros posicionais seguem a mesma semântica de invocação JS.
 
-### Object literal constructors
+### Construtores de objeto literal {:#object-literal-constructors}
 
-To create a JS [object literal][] with specific properties, declare a
-constructor (with or without the `factory` keyword) that takes only named
-parameters matching the JS property names:
+Para criar um [objeto literal][object literal] do JS com propriedades específicas, declare um
+construtor (com ou sem a palavra-chave `factory`) que receba apenas parâmetros
+nomeados correspondentes aos nomes das propriedades JS:
 
 ```dart
 extension type Options._(JSObject o) implements JSObject {
@@ -220,21 +221,20 @@ final full = Options(a: 0, b: 1); // Creates `{a: 0, b: 1}`
 final partial = Options(a: 0); // Creates `{a: 0}`
 ```
 
-Only the arguments you pass are included as properties on the created JS
-object.
-You can then read or modify those properties through `external`
-instance members.
+Apenas os argumentos que você passa são incluídos como propriedades no objeto JS
+criado.
+Você pode ler ou modificar essas propriedades por meio de membros de instância `external`.
 
 :::note
-Unlike the legacy `package:js` package,
-object literal constructors in the `dart:js_interop` library
-don't use the `@anonymous` or [`@JS()`](#js) annotations.
+Diferente do pacote legado `package:js`,
+os construtores de object literal na biblioteca `dart:js_interop`
+não usam as anotações `@anonymous` nem [`@JS()`](#js).
 :::
 
-### Static members
+### Membros estáticos {:#static-members}
 
-Like constructors, `static` methods, getters, setters, and fields use the
-extension type's JS name:
+Assim como os construtores, métodos `static`, getters, setters e campos usam o
+nome JS do extension type:
 
 ```dart
 final dinner = Time.dinnerTime; // Gets `Time.dinnerTime`
@@ -242,10 +242,10 @@ final dinner = Time.dinnerTime; // Gets `Time.dinnerTime`
 final diff = Time.getTimeDifference(t1, t2);
 ```
 
-### Instance members
+### Membros de instância {:#instance-members}
 
-Instance methods, getters, setters, and fields get, set, or invoke properties
-on a JS object instance:
+Métodos, getters, setters e campos de instância obtêm, definem ou invocam propriedades em
+uma instância de objeto JS:
 
 ```dart
 final time = Time(0, 0);
@@ -256,10 +256,10 @@ time.minutes = dinnerTime.minutes;
 print(time.isDinnerTime()); // true
 ```
 
-### Operators
+### Operadores {:#operators}
 
-Interop types support only two `external` interop operators: `[]` and `[]=`,
-which map to JavaScript's [property accessors][]:
+Tipos de interop suportam apenas dois operadores de interop `external`: `[]` e `[]=`,
+que correspondem aos [acessadores de propriedade][property accessors] do JavaScript:
 
 ```dart
 extension type Array(JSArray<JSNumber> _) implements JSArray<JSNumber> {
@@ -271,22 +271,22 @@ final first = array[0]; // Reads `array[0]`
 array[0] = 42.toJS; // Sets `array[0] = 42`
 ```
 
-The `dart:js_interop` library exposes other JS operators through
-[utility functions][].
+A biblioteca `dart:js_interop` expõe outros operadores JS por meio de
+[funções utilitárias][utility functions].
 
-Interop types can also declare [non-`external` members][], such as the
-`isMidnight` method in the `Time` example.
+Tipos de interop também podem declarar [membros não-`external`][non-`external` members], como o
+método `isMidnight` no exemplo de `Time`.
 
 [object literal]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Object_initializer
 [property accessors]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Property_accessors#bracket_notation
 [utility functions]: {{site.dart-api}}/dart-js_interop/JSAnyOperatorExtension.html
 [non-`external` members]: /language/extension-types#members
 
-### Extension members on interop types
+### Membros de extension em tipos de interop {:#extension-members-on-interop-types}
 
-You can also write `external` members in [extensions][] of interop types,
-including extensions on a generic type parameter bounded by an interop type,
-as shown in the following example:
+Você também pode escrever membros `external` em [extensions][extensions] de tipos de interop,
+incluindo extensions sobre um parâmetro de tipo genérico limitado por um tipo de interop,
+como mostrado no exemplo a seguir:
 
 ```dart
 extension on Array {
@@ -298,63 +298,62 @@ extension <T extends JSObject> on T {
 }
 ```
 
-Calling the `push` method behaves the same as if
-you declared it directly in the `Array` extension type.
-Similarly, calling the `clone` method on any subtype of the `JSObject` type
-invokes the JS `clone` method
-and preserves the receiver's static type `T`.
-Extensions can have `external` instance members and operators but
-can't have `external` `static` members or constructors.
-Like with interop types, you can
-write any non-`external` members in the extension.
-Extensions are useful when an interop type doesn't
-expose the `external` member you need and you don't want to
-create a new interop type.
+Chamar o método `push` se comporta da mesma forma que se você
+o tivesse declarado diretamente no extension type `Array`.
+De modo semelhante, chamar o método `clone` em qualquer subtipo do tipo `JSObject`
+invoca o método `clone` do JS
+e preserva o tipo estático `T` do receptor.
+Extensions podem ter membros de instância e operadores `external`, mas
+não podem ter membros `static` nem construtores `external`.
+Assim como nos tipos de interop, você pode
+escrever quaisquer membros não-`external` na extension.
+Extensions são úteis quando um tipo de interop não
+expõe o membro `external` de que você precisa e você não quer
+criar um novo tipo de interop.
 
 [extensions]: /language/extension-methods
 
-### Parameters
+### Parâmetros {:#parameters}
 
-An `external` interop method can contain only positional and optional
-arguments.
-This restriction exists because JS members take only positional arguments.
-The only exception is object literal constructors,
-which accept only named arguments.
+Um método `external` de interop pode conter apenas argumentos posicionais e opcionais.
+Essa restrição existe porque membros JS recebem apenas argumentos posicionais.
+A única exceção são os construtores de object literal,
+que aceitam apenas argumentos nomeados.
 
-Unlike with non-`external` methods, the compiler omits optional arguments
-instead of replacing them with their default values.
-For example, consider the following method:
+Diferente dos métodos não-`external`, o compilador omite argumentos opcionais
+em vez de substituí-los pelos valores padrão.
+Por exemplo, considere o seguinte método:
 
 ```dart
 external int push(JSAny? any, [JSAny? any2]);
 ```
 
-Calling `array.push(0.toJS)` in Dart results in
-a JS invocation of `array.push(0)` rather than `array.push(0, null)`.
-This behavior avoids having to write multiple interop members for
-the same JS API to omit `null` arguments.
-If you declare a parameter with an explicit default value,
-the compiler warns you that it ignores the value.
+Chamar `array.push(0.toJS)` no Dart resulta em
+uma invocação JS de `array.push(0)`, e não de `array.push(0, null)`.
+Esse comportamento evita a necessidade de escrever vários membros de interop para
+a mesma API JS só para omitir argumentos `null`.
+Se você declarar um parâmetro com um valor padrão explícito,
+o compilador avisa que ele ignora esse valor.
 
-## `@JS()`
+## `@JS()` {:#js}
 
-The [`@JS()`][] annotation tells the compiler that a declaration is
-a JS interop member or type, and optionally renames or namespaces it in JS:
+A anotação [`@JS()`][`@JS()`] informa ao compilador que uma declaração é
+um membro ou tipo de interop JS e, opcionalmente, a renomeia ou a coloca em um namespace no JS:
 
-- On top-level declarations, the `@JS()` annotation is required (with or
-  without a string value) to distinguish them from other `external`
-  declarations like those in the `dart:ffi` library.
-- On interop types and extension members, the `@JS()` annotation is optional
-  when the Dart name matches the JS name, because the compiler infers JS
-  interop from the representation type or `on` type.
+- Em declarações de nível superior, a anotação `@JS()` é obrigatória (com ou sem um valor
+  string) para distingui-las de outras declarações `external`,
+  como as da biblioteca `dart:ffi`.
+- Em tipos de interop e membros de extension, a anotação `@JS()` é opcional
+  quando o nome no Dart é igual ao nome no JS, porque o compilador infere a
+  interop JS a partir do tipo de representação ou do tipo `on`.
 
-### Rename interop members and types
+### Renomear membros e tipos de interop {:#rename-interop-members-and-types}
 
-Pass a constant string to the `@JS()` annotation
-when the Dart name needs to differ from the JS name.
-For example, you might overload a JS method with multiple Dart signatures,
-define multiple interop types for the same JS interface,
-or bind a JS identifier like `$a` that isn't a valid Dart name:
+Passe uma string constante para a anotação `@JS()`
+quando o nome no Dart precisar ser diferente do nome no JS.
+Por exemplo, você pode sobrecarregar um método JS com várias assinaturas no Dart,
+definir vários tipos de interop para a mesma interface JS,
+ou vincular um identificador JS como `$a` que não é um nome válido no Dart:
 
 ```dart
 extension type Array._(JSArray<JSAny?> _) implements JSArray<JSAny?> {
@@ -364,9 +363,9 @@ extension type Array._(JSArray<JSAny?> _) implements JSArray<JSAny?> {
 }
 ```
 
-Both the `push` and `pushString` methods invoke `push` in JS.
+Os métodos `push` e `pushString` invocam `push` no JS.
 
-You can also rename an interop type:
+Você também pode renomear um tipo de interop:
 
 ```dart
 @JS('Date')
@@ -376,18 +375,18 @@ extension type JSDate._(JSObject _) implements JSObject {
 }
 ```
 
-Because constructors always invoke the enclosing extension type's JS name,
-you can't place a `@JS()` annotation on an `external` constructor or factory
-of an interop extension type.
-Annotate the extension type declaration instead.
+Como os construtores sempre invocam o nome JS do extension type que os contém,
+você não pode colocar uma anotação `@JS()` em um construtor ou factory `external`
+de um extension type de interop.
+Anote a declaração do extension type.
 
-### Namespace a library
+### Colocar uma biblioteca em um namespace {:#namespace-a-library}
 
-Place the `@JS()` annotation on a `library` directive
-to add a namespace prefix to all top-level interop members, interop types,
-and `static` interop members in that library.
-You can also use `.`-delimited namespaces on libraries, top-level
-members, and interop types:
+Coloque a anotação `@JS()` em uma diretiva `library` para adicionar um prefixo de namespace a todos os
+membros de interop de nível superior, tipos de interop e membros `static` de interop
+nessa biblioteca.
+Você também pode usar namespaces separados por `.` em bibliotecas, membros de
+nível superior e tipos de interop:
 
 ```dart
 @JS('library1.library2')
@@ -407,32 +406,31 @@ extension type JSType._(JSObject _) implements JSObject {
 }
 ```
 
-Keep these namespacing rules in mind:
+Tenha em mente estas regras de namespace:
 
-- A Dart `library` name (such as `library interop_library;`) is never used as a
-  JS namespace unless you provide a non-empty string in `@JS('...')`.
-- You can also use `.`-delimited names in `@JS()` annotations on interop type
-  members and extension members.
-- If you omit the value in `@JS()` or pass an empty string, the compiler uses
-  the declaration's Dart name.
+- Um nome de `library` do Dart (como `library interop_library;`) nunca é usado como
+  namespace do JS, a menos que você forneça uma string não vazia em `@JS('...')`.
+- Você também pode usar nomes separados por `.` nas anotações `@JS()` de membros de
+  tipos de interop e de membros de extension.
+- Se você omitir o valor em `@JS()` ou passar uma string vazia, o compilador usa
+  o nome Dart da declaração.
 
 [`@JS()`]: {{site.dart-api}}/dart-js_interop/JS-class.html
 
 <FragmentTarget id="exporting-dart-functions-and-objects-to-js" />
 
-## Export Dart functions and objects to JS {:#export}
+## Exportar funções e objetos do Dart para o JS {:#export}
 
-The preceding sections show how to call JS members from Dart.
-It's also useful to export Dart code so that you can call it from JS.
-To export a Dart function to JS, first convert it by using the
-[`Function.toJS`][] getter (which also converts any returned `Future` into a
-`JSPromise`), or by using the `toJSVarArgs` getter for synchronous variadic
-callbacks.
-Then, pass the wrapped function to JS through an interop member.
-At that point, JS code can call the function.
+As seções anteriores mostram como chamar membros JS a partir do Dart.
+Também é útil exportar código Dart para que você possa chamá-lo a partir do JS.
+Para exportar uma função Dart para o JS, primeiro converta-a usando o
+getter [`Function.toJS`][`Function.toJS`] (que também converte qualquer `Future` retornado em um
+`JSPromise`), ou usando o getter `toJSVarArgs` para callbacks variádicos síncronos.
+Depois, passe a função encapsulada para o JS por meio de um membro de interop.
+A partir daí, o código JS pode chamar a função.
 
-For example, the following code exports synchronous, asynchronous, and variadic
-Dart functions to global JS properties and calls them from JS:
+Por exemplo, o código a seguir exporta funções Dart síncronas, assíncronas e variádicas
+para propriedades globais do JS e as chama a partir do JS:
 
 ```dart
 import 'dart:js_interop';
@@ -469,16 +467,15 @@ await globalThis.asyncFunction('Dash');
 globalThis.joinAll('a', 'b', 'c'); // 'a, b, c'
 ```
 
-Functions that you export this way have type [restrictions][] similar to
-those of interop members.
+Funções exportadas dessa forma têm [restrições][restrictions] de tipo semelhantes
+às dos membros de interop.
 
-Sometimes it's useful to export an entire Dart interface so that
-JS can interact with a Dart object.
-To do this, mark the Dart class as exportable by using the [`@JSExport`][]
-annotation and wrap instances of that class by using the
-[`createJSInteropWrapper`][] function.
-For a more detailed explanation of this technique, including how to
-mock JS values, refer to [How to mock JavaScript interop objects][].
+Às vezes, é útil exportar uma interface Dart inteira para que
+o JS possa interagir com um objeto Dart.
+Para isso, marque a classe Dart como exportável usando a anotação [`@JSExport`][`@JSExport`]
+e envolva instâncias dessa classe usando a função [`createJSInteropWrapper`][`createJSInteropWrapper`].
+Para uma explicação mais detalhada dessa técnica, incluindo como
+fazer mock de valores JS, consulte [Como fazer mock de objetos de interop JavaScript][How to mock JavaScript interop objects].
 
 [`Function.toJS`]: {{site.dart-api}}/dart-js_interop/FunctionToJSExportedDartFunction/toJS.html
 [restrictions]: /interop/js-interop/js-types#requirements-on-external-declarations-and-function-tojs
@@ -486,46 +483,45 @@ mock JS values, refer to [How to mock JavaScript interop objects][].
 [`createJSInteropWrapper`]: {{site.dart-api}}/dart-js_interop/createJSInteropWrapper.html
 [How to mock JavaScript interop objects]: /interop/js-interop/mock
 
-## `dart:js_interop` and `dart:js_interop_unsafe`
+## `dart:js_interop` e `dart:js_interop_unsafe` {:#dart-js_interop-and-dart-js_interop_unsafe}
 
-The [`dart:js_interop`][] library contains the core members you need,
-including the `@JS()` annotation, JS types, conversion functions, and various
-utility functions.
-Utility functions include the following:
+A biblioteca [`dart:js_interop`][`dart:js_interop`] contém os membros principais de que você precisa,
+incluindo a anotação `@JS()`, os tipos JS, as funções de conversão e várias
+funções utilitárias.
+As funções utilitárias incluem:
 
-- [`globalContext`][]: Represents the global scope that
-  the compilers use to find interop members and types.
-- [Helpers to inspect the type of JS values][]: Examine the underlying
-  JavaScript value of an interop type.
-- [JS operators][utility functions]: Expose JavaScript operators as utility
-  members.
-- [`dartify`][] and [`jsify`][]: Check the type of certain JS values and
-  convert them from JS values to Dart values or from Dart values to JS values.
-  Prefer using the specific conversion when you know the type of the JS value,
-  as the extra type checking might be expensive.
-- [`importModule`][]: Imports modules dynamically as a `JSObject` instance.
-- [`isA`][]: Checks whether a JS interop value is
-  an instance of the JS type specified by the type argument.
-- `jsIdentical`: Checks whether two JS values are identical
-  by using JavaScript's `===` strict equality semantics.
+- [`globalContext`][`globalContext`]: representa o escopo global que
+  os compiladores usam para encontrar membros e tipos de interop.
+- [Helpers para inspecionar o tipo de valores JS][Helpers to inspect the type of JS values]: examinam o
+  valor JavaScript subjacente de um tipo de interop.
+- [Operadores JS][utility functions]: expõem operadores JavaScript como membros utilitários.
+- [`dartify`][`dartify`] e [`jsify`][`jsify`]: verificam o tipo de certos valores JS e
+  os convertem de valores JS para valores Dart ou de valores Dart para valores JS.
+  Prefira usar a conversão específica quando você souber o tipo do valor JS,
+  pois a verificação extra de tipo pode ser custosa.
+- [`importModule`][`importModule`]: importa módulos dinamicamente como uma instância de `JSObject`.
+- [`isA`][`isA`]: verifica se um valor de interop JS é
+  uma instância do tipo JS especificado pelo argumento de tipo.
+- `jsIdentical`: verifica se dois valores JS são idênticos
+  usando a semântica de igualdade estrita `===` do JavaScript.
 
-The [`dart:js_interop_unsafe`][] library contains members that allow
-you to look up properties dynamically.
-For example, you can access the `log` property on `console` by using a string:
+A biblioteca [`dart:js_interop_unsafe`][`dart:js_interop_unsafe`] contém membros que permitem
+buscar propriedades dinamicamente.
+Por exemplo, você pode acessar a propriedade `log` de `console` usando uma string:
 
 ```dart
 JSFunction f = console['log'] as JSFunction;
 ```
 
-Instead of declaring an interop member named `log`,
-you can use a string to access the property.
-The `dart:js_interop_unsafe` library also provides functions to
-dynamically check for, get, set, and call properties.
+Em vez de declarar um membro de interop chamado `log`,
+você pode usar uma string para acessar a propriedade.
+A biblioteca `dart:js_interop_unsafe` também fornece funções para
+verificar, obter, definir e chamar propriedades dinamicamente.
 
 :::tip
-Avoid using `dart:js_interop_unsafe` if possible.
-It makes security compliance more difficult to guarantee and
-might lead to violations, which is why it can be "unsafe".
+Evite usar `dart:js_interop_unsafe` quando possível.
+Ele dificulta garantir a conformidade com requisitos de segurança e
+pode levar a violações, e por isso pode ser "unsafe".
 :::
 
 [`dart:js_interop`]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html

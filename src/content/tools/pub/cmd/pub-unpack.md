@@ -1,80 +1,81 @@
 ---
+ia-translate: true
 title: dart pub unpack
-description: Downloads a package and unpacks its contents in place.
+description: Baixa um pacote e descompacta seu conteúdo no próprio lugar.
 ---
 
 :::version-note
-The `unpack` subcommand was introduced in Dart 3.4.
-To download the archive of a package with an earlier SDK,
-visit the **Versions** tab of a package on the [pub.dev site]({{site.pub}}).
+O subcomando `unpack` foi introduzido no Dart 3.4.
+Para baixar o arquivo de um pacote com um SDK anterior,
+acesse a aba **Versions** de um pacote no [site pub.dev]({{site.pub}}).
 :::
 
-_Unpack_ is one of the commands of the [pub tool](/tools/pub/cmd).
+_Unpack_ é um dos comandos da [ferramenta pub](/tools/pub/cmd).
 
 ```plaintext
 $ dart pub unpack <package>[@<descriptor>] [--[no-]resolve] [--output=<output directory>] [--[no-]force] [other options]
 ```
 
-This command downloads the specified `<package>` and
-extracts its contents to a `<package>-<version>` directory.
+Este comando baixa o `<package>` especificado e
+extrai o seu conteúdo para um diretório `<package>-<version>`.
 
-For example, the following command downloads and extracts the
-latest stable version of `package:http` from the [pub.dev site]({{site.pub}}),
-to the current directory:
+Por exemplo, o comando a seguir baixa e extrai a
+versão estável mais recente do `package:http` do [site pub.dev]({{site.pub}}),
+para o diretório atual:
 
 ```console
 $ dart pub unpack http
 ```
 
-To change the source or version of the downloaded package,
-add a [package descriptor][] after the package name and an `@` symbol.
-For example, the following command downloads the `1.2.0` release
-of `package:http` from the pub.dev site:
+Para mudar a fonte ou a versão do pacote baixado,
+adicione um [descritor de pacote][package descriptor] depois do nome do pacote e de um símbolo `@`.
+Por exemplo, o comando a seguir baixa a versão `1.2.0`
+do `package:http` do site pub.dev:
 
 ```console
 $ dart pub unpack http@1.2.0
 ```
 
 :::version-note
-Dart 3.12 introduced `@` as the preferred descriptor separator
-for `dart pub unpack`.
-The legacy colon (`:`) separator remains supported for backward compatibility.
+O Dart 3.12 introduziu o `@` como o separador preferido dos descritores
+de `dart pub unpack`.
+O separador antigo, dois-pontos (`:`), continua suportado por compatibilidade.
 :::
 
-To learn more about configuring the dependency source,
-check out the documentation on [package descriptors][package descriptor].
+Para saber mais sobre como configurar a fonte da dependência,
+consulte a documentação sobre [descritores de pacote][package descriptor].
 
 [package descriptor]: /tools/pub/dependencies#package-descriptors
 
-## Options
+## Opções {:#options}
 
-For options that apply to all pub commands, check out
-[Global options](/tools/pub/cmd#global-options).
+Para opções que se aplicam a todos os comandos do pub, veja
+[Opções globais](/tools/pub/cmd#global-options).
 
-### `--force` or `-f` {:#force-option}
+### `--force` ou `-f` {:#force-option}
 
-Overwrite existing folders that conflict
-with the package folder or its contents during extraction.
+Sobrescreve pastas existentes que conflitam
+com a pasta do pacote ou com o seu conteúdo durante a extração.
 
 ### `--[no-]resolve` {:#resolve-option}
 
-By default, `dart pub get` runs automatically to complete
-package resolution after downloading and unpacking a package.
-To disable automatic resolution,
-specify the `--no-resolve` flag:
+Por padrão, `dart pub get` é executado automaticamente para concluir
+a resolução do pacote depois de baixar e descompactar um pacote.
+Para desativar a resolução automática,
+especifique a flag `--no-resolve`:
 
 ```console
 $ dart pub unpack http --no-resolve
 ```
 
-### `--output=<dir>` or `-o <dir>` {:#output-option}
+### `--output=<dir>` ou `-o <dir>` {:#output-option}
 
-By default, extract the package to the current directory (`.`).
-To change the directory the package is extracted to,
-specify the desired output directory with the `--output` option.
+Por padrão, o pacote é extraído para o diretório atual (`.`).
+Para mudar o diretório em que o pacote é extraído,
+especifique o diretório de saída desejado com a opção `--output`.
 
-For example, the following command unpacks the
-`1.2.0` release of `package:http` to the `local_http_copies` directory.
+Por exemplo, o comando a seguir descompacta a
+versão `1.2.0` do `package:http` no diretório `local_http_copies`.
 
 ```console
 $ dart pub unpack http@1.2.0 -o local_http_copies
