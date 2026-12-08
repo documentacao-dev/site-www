@@ -153,7 +153,7 @@ final class _PageHeaderOptionsState extends State<PageHeaderOptions> {
   @override
   Component build(BuildContext _) => Dropdown(
     id: _optionsId,
-    toggle: const Button(icon: 'more_vert', title: 'View page options.'),
+    toggle: const Button(icon: 'more_vert', title: 'Ver opções da página.'),
     content: nav(
       classes: 'dropdown-menu',
       attributes: const {'role': 'menu'},
@@ -163,7 +163,7 @@ final class _PageHeaderOptionsState extends State<PageHeaderOptions> {
             if (_isShareSupported)
               Button(
                 icon: 'share',
-                content: 'Share page',
+                content: 'Compartilhar página',
                 onClick: () {
                   web.window.navigator.share(_shareData).toDart.ignore();
                 },
@@ -171,7 +171,7 @@ final class _PageHeaderOptionsState extends State<PageHeaderOptions> {
             else
               Button(
                 icon: _copied ? 'check' : 'link',
-                content: _copied ? 'Link copied!' : 'Copy link',
+                content: _copied ? 'Link copiado!' : 'Copiar link',
                 onClick: _copyLink,
               ),
           ]),
@@ -179,8 +179,8 @@ final class _PageHeaderOptionsState extends State<PageHeaderOptions> {
             li([
               Button(
                 icon: _markdownCopyState.icon,
-                content: 'Copy as Markdown',
-                title: 'Copy this page as Markdown to your clipboard.',
+                content: 'Copiar como Markdown',
+                title: 'Copiar esta página como Markdown para a área de transferência.',
                 attributes: {
                   'aria-describedby': _copyStatusId,
                   // Native `disabled` drops focus and closes the

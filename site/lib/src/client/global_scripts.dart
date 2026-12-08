@@ -39,9 +39,9 @@ void _setUpCopyButtons() {
     final label = pendingResets[button]?.label ?? button.textContent ?? '';
     try {
       await web.window.navigator.clipboard.writeText(text).toDart;
-      button.textContent = 'Copied!';
+      button.textContent = 'Copiado!';
     } catch (_) {
-      button.textContent = 'Failed to copy';
+      button.textContent = 'Falha ao copiar';
     }
 
     pendingResets.remove(button)?.timer.cancel();

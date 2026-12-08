@@ -294,10 +294,10 @@ $incompatibleLintsText
                 DashMarkdown(
                   content:
                       '''
-## Enable
+## Ativar {:#enable}
 
-To enable the `${lint.id}` rule, add `${lint.id}` under
-**linter > rules** in your [`analysis_options.yaml`](/tools/analysis) file:
+Para ativar a regra `${lint.id}`, adicione `${lint.id}` em
+**linter > rules** no seu arquivo [`analysis_options.yaml`](/tools/analysis):
 
 ```yaml title="analysis_options.yaml"
 linter:
@@ -305,8 +305,8 @@ linter:
     - ${lint.id}
 ```
 
-If you're instead using the YAML map syntax to configure linter rules,
-add `${lint.id}: true` under **linter > rules**:
+Se você usa a sintaxe de mapa YAML para configurar as regras do linter,
+adicione `${lint.id}: true` em **linter > rules**:
 
 ```yaml title="analysis_options.yaml"
 linter:

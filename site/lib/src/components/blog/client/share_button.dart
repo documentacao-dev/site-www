@@ -29,7 +29,7 @@ class ShareButton extends StatelessComponent {
       id: 'share-menu-${url.hashCode}',
       toggle: const Button(
         icon: 'share',
-        title: 'Share this post',
+        title: 'Compartilhar este post',
       ),
       content: div(classes: 'dropdown-menu', [
         ul([
@@ -45,7 +45,7 @@ class ShareButton extends StatelessComponent {
                   },
                   [
                     const MaterialIcon('content_copy'),
-                    const .text('Copy link'),
+                    const .text('Copiar link'),
                   ],
                 );
               },
@@ -68,7 +68,7 @@ class ShareButton extends StatelessComponent {
                     },
                   ),
                 ]),
-                const .text('Share on X'),
+                const .text('Compartilhar no X'),
               ],
             ),
           ]),
@@ -86,7 +86,7 @@ class ShareButton extends StatelessComponent {
                     },
                   ),
                 ]),
-                const .text('Share on Bluesky'),
+                const .text('Compartilhar no Bluesky'),
               ],
             ),
           ]),
@@ -104,7 +104,7 @@ class ShareButton extends StatelessComponent {
                     },
                   ),
                 ]),
-                const .text('Share on LinkedIn'),
+                const .text('Compartilhar no LinkedIn'),
               ],
             ),
           ]),
