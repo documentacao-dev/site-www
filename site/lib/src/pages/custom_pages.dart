@@ -39,8 +39,8 @@ MemoryPage get _glossaryPage => MemoryPage.builder(
       'title': 'Glossary',
       'showBreadcrumbs': false,
       'description':
-          'A glossary reference for terminology '
-          'used across dart.dev.',
+          'Um glossário de referência dos termos '
+          'usados em todo o dartbrasil.dev.',
       'showToc': false,
       'bodyClass': 'glossary-page',
     },
@@ -132,7 +132,7 @@ List<MemoryPage> get _diagnosticMemoryPages {
                   'Details about the \'$previousDiagnosticName\' diagnostic '
                   'produced by the Dart analyzer.',
               'canonical':
-                  'https://dart.dev/tools/diagnostics/${diagnostic.id}',
+                  'https://dartbrasil.dev/tools/diagnostics/${diagnostic.id}',
               'redirectTo': '/tools/diagnostics/${diagnostic.id}',
               'sitemap': false,
             },
