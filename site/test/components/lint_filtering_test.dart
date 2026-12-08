@@ -102,7 +102,9 @@ void main() {
 
       expectVisibleLength(5);
 
-      await tester.click(find.componentWithText(FilterChip, 'Correção disponível'));
+      await tester.click(
+        find.componentWithText(FilterChip, 'Correção disponível'),
+      );
 
       expectVisibleLength(4);
       expectCardVisible('fixable_lint', true);
@@ -128,7 +130,10 @@ void main() {
 
       // Opens the menu
       await tester.click(
-        find.ancestor(of: find.text('Conjunto de regras'), matching: find.tag('button')),
+        find.ancestor(
+          of: find.text('Conjunto de regras'),
+          matching: find.tag('button'),
+        ),
       );
       // Selects the "Core" option
       await tester.click(
